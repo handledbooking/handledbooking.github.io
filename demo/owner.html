@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Owner dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" id="fav" href="">
+<style>
+:root{--bg:#0D0C0F;--card:#17151B;--soft:#1F1C24;--ink:#FFFFFF;--mut:#B9B4C0;--line:#2A2630;--acc:#EA0A0B;--acc2:#C80809;--sage:#FF44BB;--ok:#3DDC97;--bad:#FF5A5F;--warn:#F5B84A;--serif:"Barlow Condensed",system-ui,sans-serif;--r:12px;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,.mark{font-family:var(--serif);text-transform:uppercase;letter-spacing:.01em}a{color:#FF44BB}
+.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}.mark img{height:24px;width:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--acc2)}.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.alt:hover{background:var(--soft)}.btn.sm{padding:6px 12px;font-size:13px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.login{max-width:380px;margin:60px auto}.login h1{margin:0 0 4px;font-size:24px}.login label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+.err{color:var(--bad);font-size:14px;margin-top:10px}.mut{color:var(--mut)}.small{font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}.stat b{display:block;font-size:22px;font-family:var(--serif)}.stat span{font-size:12px;color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.bar input{max-width:260px}
+.chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font:inherit;font-size:13px}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}@media(max-width:860px){.grid{grid-template-columns:1fr}.detail.empty{display:none}}
+.list{display:flex;flex-direction:column;gap:8px}
+.lead{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
+.lead:hover,.lead.sel{border-color:var(--acc)}.lead.sel{box-shadow:inset 3px 0 0 var(--acc)}
+.lead .l1{display:flex;justify-content:space-between;gap:8px}.lead b{font-size:15px}.lead .l2{font-size:13px;color:var(--mut);margin-top:2px}
+.st{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.st.new{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}.st.contacted{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.st.booked{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.st.completed{background:#e8e8e0;color:#555}.st.lost{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.detail{position:sticky;top:76px}.detail h2{margin:0;font-size:22px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.row span:first-child{color:var(--mut);flex:none}.row span:last-child{text-align:right;font-weight:600}
+.q{margin:18px 0 8px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.photos a{display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--soft)}.photos img{width:100%;height:100%;object-fit:cover}
+.ai{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;font-size:14px}.ai ul{margin:6px 0 0;padding-left:18px}
+.msg{border-left:3px solid var(--line);padding:4px 0 8px 10px;margin-bottom:6px;font-size:13px}.msg.sent{border-color:var(--ok)}.msg.failed{border-color:var(--bad)}.msg.skipped{opacity:.7}
+.msg pre{white-space:pre-wrap;font:inherit;margin:4px 0 0;background:var(--soft);padding:6px 8px;border-radius:8px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}.empty h1{font-size:22px;margin:0 0 8px}
+.views{display:flex;gap:6px;margin-bottom:14px}.views .chip{font-weight:700;padding:8px 16px}
+.stat small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.stat.hero{background:color-mix(in srgb,var(--ok) 10%,var(--card));border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}.stat.hero b{color:var(--ok)}
+.warnbox{background:color-mix(in srgb,var(--warn) 12%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));color:var(--warn);border-radius:var(--r);padding:10px 14px;font-size:14px;margin-bottom:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.tbl th{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}.tbl td+td,.tbl th+th{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.sum{width:100%;min-height:150px;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--soft)}
+.appt{display:flex;gap:8px;flex-wrap:wrap}.appt input{flex:1;min-width:130px}
+.msg.received{border-color:var(--acc)}.msg.scheduled{border-left-style:dashed;border-color:var(--sage)}.msg.skipped .why{color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="mark"><img id="b-logo" alt=""><span id="b-name">Leads</span></span>
+  <span id="who" class="small mut"></span>
+</div></header>
+<main class="wrap" id="app"><div class="empty">Loading…</div></main>
+
+<script src="business.js"></script>
+<script type="module">
+// Demo / not set up yet: no database to sign in to, so show the brand and say so instead of loading the login system.
+{ const B0 = globalThis.BUSINESS;
+  if (!B0.supabase || !B0.supabase.url || !B0.supabase.publishableKey) {
+    document.title = "Owner dashboard – " + B0.name; document.getElementById("fav").href = B0.favicon || B0.logo;
+    document.getElementById("b-logo").src = B0.logo; document.getElementById("b-name").textContent = "Leads";
+    document.getElementById("app").innerHTML = `<div class="card empty"><h1>Your leads will show up here</h1><p class="mut">Every build a customer sends lands on this page: their services, vehicle, photos, shop and drop-off time. It switches on once your account is set up.</p></div>`;
+    await new Promise(() => {}); // stop here quietly: nothing below can run without a database
+  }
+}
+// Load Supabase's library from a CDN, with a second CDN as backup.
+let createClient;
+for (const src of ["https://esm.sh/@supabase/supabase-js@2.119.2", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm"]) {
+  try { ({ createClient } = await import(src)); break; } catch (e) { console.warn("could not load", src, e); }
+}
+if (!createClient) {
+  document.getElementById("app").innerHTML = '<div class="card empty">Couldn’t load the login system. Check your internet connection and refresh the page.</div>';
+  throw new Error("supabase-js unavailable");
+}
+
+// Public values: safe in a page. What a signed-in user can see is limited by the database's security rules.
+const B = globalThis.BUSINESS;
+const SUPABASE_URL = B.supabase.url;
+const SUPABASE_PUBLISHABLE_KEY = B.supabase.publishableKey;
+document.title = "Owner dashboard – " + B.name;
+document.getElementById("fav").href = B.logo;
+document.getElementById("b-logo").src = B.logo;
+document.getElementById("b-name").textContent = (B.shortName || B.name) + " · Leads";
+if (B.colors && B.colors.red) document.documentElement.style.setProperty("--acc", B.colors.red);
+if (B.colors && B.colors.pink) document.documentElement.style.setProperty("--sage", B.colors.pink);
+const sb = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const STATUSES = ["new", "contacted", "booked", "completed", "lost"];
+const ADDON = { pet: "Pet hair", stain: "Stains", odor: "Odor", clay: "Clay / decon", head: "Headlights" };
+const KIND = { owner_alert: "New-quote alert to you", owner_deposit: "Deposit-paid alert to you", deposit_link: "Deposit link to customer", deposit_paid: "Deposit receipt to customer", owner_booked: "Booking alert to you", owner_reply_forward: "Reply forwarded to you", estimate: "Estimate text", booking_confirm: "Booking confirmation", followup_1d: "Follow-up (1 day)", followup_3d: "Follow-up (3 days)", reminder: "Appointment reminder", review_request: "Thank-you + review request", reply: "Customer replied", opt_out: "Customer opted out (STOP)", opt_in: "Customer opted back in" };
+// Only Stripe checkout links are ever shown as payment links.
+const isStripeLink = (u) => /^https:\/\/checkout\.stripe\.com\//.test(String(u || ""));
+const when = (d) => new Date(d).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+let leads = [], filter = "all", search = "", selected = null, timer = null;
+let view = location.hash === "#results" ? "results" : "leads", month = null;
+
+const money = (v) => (v == null ? "" : "$" + Math.round(v).toLocaleString("en-US"));
+// Same wording as the customer texts: a range, "+" when some items are priced at the shop; no price = inspection only.
+const price = (l) => (l.estimate_low != null ? `${money(l.estimate_low)}–${money(l.estimate_high)}${l.custom_quote ? "+" : ""}` : l.custom_quote ? "Quote at the shop" : "—");
+const vehicle = (l) => { const m = (l.vehicle_model || "").match(/^\s*((?:19|20)\d\d)\s*(.*)$/); return [...(m ? [m[1], l.vehicle_make, m[2]] : [l.vehicle_make, l.vehicle_model])].filter(Boolean).join(" ") + (l.vehicle_body ? ` · ${l.vehicle_body}` : ""); };
+const ago = (d) => { const s = (Date.now() - new Date(d)) / 1000; return s < 60 ? "just now" : s < 3600 ? Math.floor(s / 60) + " min ago" : s < 86400 ? Math.floor(s / 3600) + " h ago" : new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
+const secs = (n) => (n == null ? "—" : n < 60 ? n + " sec" : Math.floor(n / 60) + " min " + (n % 60) + " sec");
+
+// ---------- login ----------
+function showLogin(msg = "") {
+  clearInterval(timer); $("#who").innerHTML = "";
+  $("#app").innerHTML = `<form class="card login" id="lf"><h1>Owner login</h1><p class="mut small">See every quote request, its photos and the texts sent.</p>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+    <div class="err" id="le">${esc(msg)}</div>
+    <button class="btn" style="width:100%;margin-top:14px">Log in</button>
+    <p class="small" style="text-align:center;margin-bottom:0"><a href="#" id="fp">Forgot password?</a></p></form>`;
+  $("#lf").onsubmit = async (e) => {
+    e.preventDefault(); $("#le").textContent = "";
+    const { error } = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
+    if (error) $("#le").textContent = error.message === "Invalid login credentials" ? "Wrong email or password." : error.message;
+  };
+  $("#fp").onclick = async (e) => {
+    e.preventDefault(); const email = $("#em").value.trim();
+    if (!email) { $("#le").textContent = "Type your email first."; return; }
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/owner" });
+    $("#le").textContent = error ? error.message : "Check your email for a reset link.";
+  };
+}
+
+function showNewPassword() {
+  $("#app").innerHTML = `<form class="card login" id="np"><h1>Set a new password</h1><label for="p1">New password</label><input id="p1" type="password" minlength="10" autocomplete="new-password" required><div class="err" id="ne"></div><button class="btn" style="width:100%;margin-top:14px">Save password</button></form>`;
+  $("#np").onsubmit = async (e) => { e.preventDefault(); const { error } = await sb.auth.updateUser({ password: $("#p1").value }); if (error) $("#ne").textContent = error.message; else start(); };
+}
+
+// ---------- data ----------
+async function load() {
+  const { data, error } = await sb.from("leads").select("*").order("created_at", { ascending: false }).limit(500);
+  if (error) throw error;
+  leads = data;
+}
+
+async function start() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return showLogin();
+  $("#who").innerHTML = `${esc(session.user.email)} · <a href="#" id="so">Sign out</a>`;
+  $("#so").onclick = async (e) => { e.preventDefault(); await sb.auth.signOut(); };
+  const { data: me } = await sb.from("owners").select("user_id").eq("user_id", session.user.id).maybeSingle();
+  if (!me) { $("#app").innerHTML = `<div class="card login"><h1>Almost there</h1><p>This login works, but it isn't set up as an owner yet, so no leads are shown. Add it to the owners list (see SETUP.md, step "Owner login").</p></div>`; return; }
+  try { await load(); } catch (e) { $("#app").innerHTML = `<div class="card empty">Couldn't load leads: ${esc(e.message)}</div>`; return; }
+  const want = Number(location.hash.slice(1)); if (want) selected = want;
+  render();
+  if (location.hash === "#results") { view = "results"; render(); }
+  clearInterval(timer); timer = setInterval(async () => { if (view !== "leads") return; try { await load(); render(true); } catch {} }, 60000);
+}
+
+function nav() {
+  return `<div class="views"><button class="chip ${view === "leads" ? "on" : ""}" data-v="leads">Leads</button><button class="chip ${view === "results" ? "on" : ""}" data-v="results">Results</button></div>`;
+}
+function bindNav() {
+  document.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => { view = b.dataset.v; history.replaceState(null, "", view === "results" ? "#results" : (selected ? "#" + selected : "#")); render(); }));
+}
+
+// ---------- results ----------
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
+const lastMonths = () => Array.from({ length: 12 }, (_, i) => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() - i, 1); });
+const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "—");
+
+/** Plain-text summary for texting or sharing (also the wording of the monthly results text). */
+function summary(r) {
+  const top = (r.by_source || [])[0];
+  return [
+    `${r.month} results, ${B.name} instant quotes:`,
+    `- ${r.quotes} quote requests (typical time to quote: ${secs(r.median_quote_seconds)})`,
+    `- ${r.booked} booked (${pct(r.booked, r.quotes)} of quotes)`,
+    `- ${r.jobs_completed} jobs completed: ${money(r.revenue)}${r.jobs_missing_price ? ` (${r.jobs_missing_price} still need${r.jobs_missing_price === 1 ? "s" : ""} a final price)` : ""}`,
+    `- ${r.won_after_followup} booked after an automatic follow-up text`,
+    `- ${r.review_requests} Google review requests sent`,
+    top ? `- Top source: ${top.source} (${top.quotes} quotes, ${top.booked} booked)` : null,
+  ].filter(Boolean).join("\n");
+}
+
+async function results() {
+  month = month || ymd(new Date());
+  $("#app").innerHTML = nav() + `<div class="bar"><select id="mo" style="width:auto">${lastMonths().map((d) => `<option value="${ymd(d)}" ${ymd(d) === month ? "selected" : ""}>${d.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</option>`).join("")}</select></div><div id="rs" class="card empty">Loading results…</div>`;
+  bindNav();
+  $("#mo").onchange = (e) => { month = e.target.value; results(); };
+  const { data: r, error } = await sb.rpc("results_report", { p_month: month });
+  if (error || !r) { $("#rs").textContent = "Couldn't load results: " + (error ? error.message : "no data"); return; }
+  const table = (rows, cols) => rows.length ? `<table class="tbl"><tr>${cols.map((c) => `<th>${c[0]}</th>`).join("")}</tr>${rows.map((x) => `<tr>${cols.map((c) => `<td>${c[1](x)}</td>`).join("")}</tr>`).join("")}</table>` : `<p class="mut small">No quotes this month yet.</p>`;
+  $("#rs").outerHTML = `<div id="rs">
+    ${r.jobs_missing_price ? `<div class="warnbox">${r.jobs_missing_price} completed job${r.jobs_missing_price > 1 ? "s have" : " has"} no final price yet. Add ${r.jobs_missing_price > 1 ? "them" : "it"} on the lead so revenue is accurate.</div>` : ""}
+    <div class="stats">
+      <div class="stat hero"><b>${money(r.revenue) || "$0"}</b><span>Revenue from completed jobs</span><small>${r.jobs_completed} job${r.jobs_completed === 1 ? "" : "s"}${r.average_job ? ` · avg ${money(r.average_job)}` : ""}</small></div>
+      <div class="stat"><b>${r.quotes}</b><span>Quote requests</span><small>${r.quotes_with_photos} with photos</small></div>
+      <div class="stat"><b>${r.booked}</b><span>Booked</span><small>${pct(r.booked, r.quotes)} of quotes · ${r.lost} lost</small></div>
+      <div class="stat"><b>${secs(r.median_quote_seconds)}</b><span>Typical time to quote</span><small>customer starts to price</small></div>
+      <div class="stat hero"><b>${r.won_after_followup}</b><span>Booked after a follow-up text</span><small>${money(r.won_after_followup_revenue) || "$0"} completed so far</small></div>
+      <div class="stat"><b>${money(r.booked_upcoming_value) || "$0"}</b><span>Booked, coming up</span><small>estimated, all upcoming jobs</small></div>
+      <div class="stat"><b>${r.review_requests}</b><span>Review requests sent</span><small>${r.customer_replies} customer replies</small></div>
+    </div>
+    <div class="two">
+      <div class="card"><div class="q" style="margin-top:0">Where quotes came from</div>${table(r.by_source, [["Source", (x) => esc(x.source)], ["Quotes", (x) => x.quotes], ["Booked", (x) => `${x.booked} (${pct(x.booked, x.quotes)})`]])}</div>
+      <div class="card"><div class="q" style="margin-top:0">By service</div>${table(r.by_service, [["Service", (x) => esc(x.service)], ["Quotes", (x) => x.quotes], ["Booked", (x) => x.booked], ["Revenue", (x) => money(x.revenue) || "$0"]])}</div>
+    </div>
+    <div class="card" style="margin-top:14px"><div class="q" style="margin-top:0">Summary to share</div><textarea class="sum" id="sum" readonly>${esc(summary(r))}</textarea>
+      <button class="btn sm" id="cp" style="margin-top:8px">Copy summary</button> <span class="small mut" id="cpm"></span>
+      <p class="small mut" style="margin-bottom:0">Revenue counts jobs marked <b>completed</b> this month with a final price. "Booked after a follow-up text" counts quotes that booked after an automatic follow-up went out.</p></div>
+  </div>`;
+  $("#cp").onclick = async () => { try { await navigator.clipboard.writeText($("#sum").value); $("#cpm").textContent = "Copied"; } catch { $("#sum").select(); $("#cpm").textContent = "Selected: press Copy"; } };
+}
+
+// ---------- screens ----------
+function stats() {
+  const now = new Date(), day = new Date(now.getFullYear(), now.getMonth(), now.getDate()), week = new Date(day - 6 * 864e5);
+  const q = leads.filter((l) => l.quote_seconds).map((l) => l.quote_seconds).sort((a, b) => a - b);
+  const median = q.length ? q[Math.floor(q.length / 2)] : null;
+  return `<div class="stats">
+    <div class="stat"><b>${leads.filter((l) => new Date(l.created_at) >= day).length}</b><span>Quotes today</span></div>
+    <div class="stat"><b>${leads.filter((l) => new Date(l.created_at) >= week).length}</b><span>Last 7 days</span></div>
+    <div class="stat"><b>${leads.filter((l) => l.status === "booked").length}</b><span>Booked, not done</span></div>
+    <div class="stat"><b>${median ? secs(median) : "—"}</b><span>Typical time to quote</span></div></div>`;
+}
+
+function visible() {
+  const s = search.toLowerCase();
+  return leads.filter((l) => (filter === "all" || l.status === filter) && (!s || [l.name, l.phone, l.email, l.vehicle_make, l.vehicle_model, l.service_name, l.area].join(" ").toLowerCase().includes(s)));
+}
+
+function render(keepScroll) {
+  if (view === "results") return results();
+  const list = visible();
+  const counts = Object.fromEntries(STATUSES.map((s) => [s, leads.filter((l) => l.status === s).length]));
+  $("#app").innerHTML = nav() + stats() + `<div class="bar">
+      ${["all", ...STATUSES].map((s) => `<button class="chip ${filter === s ? "on" : ""}" data-f="${s}">${s === "all" ? "All " + leads.length : s[0].toUpperCase() + s.slice(1) + " " + counts[s]}</button>`).join("")}
+      <input id="sq" type="search" placeholder="Search name, phone, vehicle…" value="${esc(search)}"><button class="btn alt sm" id="rf">Refresh</button></div>
+    <div class="grid"><div class="list">${list.length ? list.map((l) => `<button class="lead ${l.id === selected ? "sel" : ""}" data-id="${l.id}">
+        <div class="l1"><b>${esc(l.name)}</b><span class="st ${esc(l.status)}">${esc(l.status)}</span></div>
+        <div class="l2">${esc(l.service_name || l.service)} · ${esc(vehicle(l) || "Vehicle n/a")}</div>
+        <div class="l2"><b style="color:var(--ink);font-size:14px">${price(l)}</b> · ${ago(l.created_at)}${l.photo_paths?.length ? ` · ${l.photo_paths.length} photo${l.photo_paths.length > 1 ? "s" : ""}` : ""}${l.appointment_day ? ` · ${esc(l.appointment_day)} ${esc(l.appointment_slot || "")}` : ""}</div></button>`).join("")
+      : `<div class="card empty">${leads.length ? "No leads match." : "No quote requests yet. They'll appear here the moment a customer finishes a quote."}</div>`}</div>
+      <div class="detail ${selected ? "" : "empty"}" id="dt">${selected ? "" : `<div class="card empty">Pick a lead to see details.</div>`}</div></div>`;
+  bindNav();
+  document.querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => { filter = b.dataset.f; render(); }));
+  document.querySelectorAll("[data-id]").forEach((b) => (b.onclick = () => { selected = +b.dataset.id; history.replaceState(null, "", "#" + selected); render(); if (innerWidth < 860) $("#dt").scrollIntoView({ behavior: "smooth" }); }));
+  const sq = $("#sq"); sq.oninput = () => { search = sq.value; const pos = sq.selectionStart; render(); const n = $("#sq"); n.focus(); n.setSelectionRange(pos, pos); };
+  $("#rf").onclick = async () => { await load(); render(); };
+  if (selected) detail(selected, keepScroll);
+}
+
+async function detail(id) {
+  const l = leads.find((x) => x.id === id);
+  if (!l) { $("#dt").innerHTML = `<div class="card empty">That lead isn't in this list.</div>`; return; }
+  const ai = l.ai_report;
+  const sms = `sms:${l.phone}?body=${encodeURIComponent(`Hi ${l.name.split(" ")[0]}, it's ${B.name} about your ${l.service_name ? l.service_name.split(" · ")[0] : ""} quote. `)}`;
+  $("#dt").innerHTML = `<div class="card">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h2>${esc(l.name)}</h2><div class="mut small">Lead #${l.id} · ${new Date(l.created_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}</div></div>
+      <select id="ss" style="width:auto">${STATUSES.map((s) => `<option ${s === l.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+    <div class="acts"><a class="btn" href="tel:${esc(l.phone)}">Call</a><a class="btn alt" href="${esc(sms)}">Text</a>${l.email ? `<a class="btn alt" href="mailto:${esc(l.email)}">Email</a>` : ""}</div>
+    <div class="row"><span>Phone</span><span>${esc(l.phone)}${l.sms_consent ? " · OK to text" : " · no text consent"}${l.sms_opted_out ? " · opted out" : ""}</span></div>
+    ${l.email ? `<div class="row"><span>Email</span><span>${esc(l.email)}</span></div>` : ""}
+    <div class="row"><span>Build</span><span>${esc(l.service_name || l.service)}</span></div>
+    <div class="row"><span>Vehicle</span><span>${esc(vehicle(l) || "—")}</span></div>
+    <div class="row"><span>Estimate shown</span><span>${price(l)}</span></div>
+    ${l.deposit ? `<div class="row"><span>Deposit</span><span>${money(l.deposit)} · ${l.deposit_status === "paid" ? `<b style="color:var(--ok)">Paid</b>${l.deposit_paid_at ? " " + esc(when(l.deposit_paid_at)) : ""}` : l.deposit_status === "link_sent" && isStripeLink(l.deposit_link) ? `Not paid yet · <a href="${esc(l.deposit_link)}" target="_blank" rel="noopener">payment link</a>` : "Not requested yet"}</span></div>` : ""}
+    <div class="row"><span>Shop</span><span>${esc(l.area || "—")}</span></div>
+    <div class="row"><span>Appointment</span><span>${l.appointment_day ? esc(l.appointment_day + " · " + (l.appointment_slot || "")) : l.wants_text_later ? "Wants the estimate sent, not booked" : "Not booked"}</span></div>
+    <div class="row"><span>Time to quote</span><span>${secs(l.quote_seconds)}</span></div>
+    <div class="row"><span>Came from</span><span>${esc(l.source || "—")}</span></div>
+    <div class="q">Set or change appointment</div><div class="appt"><input type="date" id="adt" value="${esc(l.appointment_date || "")}"><input type="text" id="asl" placeholder="Time, e.g. 2:00 PM" value="${esc(l.appointment_slot || "")}"><button class="btn sm" id="asv">Save</button></div>
+    <div class="small mut" id="amsg">${l.sms_consent && !l.sms_opted_out ? "The customer gets a reminder text at 5 PM the day before." : "No reminder text: this customer didn't agree to texts."}</div>
+    <div class="q">Final price charged</div><div class="appt"><input type="number" id="fp" min="0" max="99999" step="1" inputmode="decimal" placeholder="e.g. 260" value="${esc(l.final_price ?? "")}"><button class="btn sm" id="fps">Save price</button></div>
+    <div class="small" id="fpm">${l.status === "completed" && l.final_price == null ? `<b style="color:var(--warn)">Add the final price so this job counts in your Results.</b>` : `<span class="mut">Counts toward Results once the job is marked completed.</span>`}</div>
+    ${l.note ? `<div class="q">Customer note</div><div class="ai">${esc(l.note)}</div>` : ""}
+    ${ai ? `<div class="q">Photo review (${esc(ai.confidence)} confidence)</div><div class="ai">${esc(ai.summary)}<ul>${(ai.findings || []).map((f) => `<li><b>${esc(f.area)}:</b> ${esc(f.issue)} (${esc(f.severity)})</li>`).join("")}${ai.vehicle_seen ? `<li>Vehicle in photos: ${esc(ai.vehicle_seen)}${ai.vehicle_matches === false ? " (doesn't match what they picked)" : ""}</li>` : ""}</ul></div>` : ""}
+    <div class="q">Photos (${(l.photo_paths || []).length})</div><div class="photos" id="ph">${(l.photo_paths || []).length ? (l.photo_paths || []).map(() => `<a><span></span></a>`).join("") : `<span class="mut small">No photos uploaded.</span>`}</div>
+    <div class="q">Your notes</div><textarea id="nt" rows="3" placeholder="Parts to order, what you quoted on the phone, follow-up date…">${esc(l.owner_notes || "")}</textarea>
+    <button class="btn sm" id="ns" style="margin-top:8px">Save notes</button> <span class="small mut" id="nm"></span>
+    <div class="q">Texts</div><div id="ms" class="small mut">Loading…</div></div>`;
+
+  $("#ss").onchange = async (e) => {
+    const { error } = await sb.from("leads").update({ status: e.target.value }).eq("id", l.id);
+    if (error) return alert("Couldn't change status: " + error.message);
+    try { await load(); } catch { l.status = e.target.value; }
+    render();
+    const now = leads.find((x) => x.id === l.id);
+    if (now && now.status === "completed" && now.final_price == null) setTimeout(() => { const fp = $("#fp"); if (fp) { fp.focus(); fp.scrollIntoView({ block: "center", behavior: "smooth" }); } }, 50);
+  };
+  $("#fps").onclick = async () => {
+    const raw = $("#fp").value.trim(), v = raw === "" ? null : Number(raw);
+    if (v !== null && (!isFinite(v) || v < 0 || v >= 100000)) { $("#fpm").textContent = "Enter a price between $0 and $99,999."; return; }
+    const { error } = await sb.from("leads").update({ final_price: v }).eq("id", l.id);
+    if (error) { $("#fpm").textContent = "Couldn't save: " + error.message; return; }
+    l.final_price = v; $("#fpm").innerHTML = `<span class="mut">Saved${l.status === "completed" ? " · counted in Results" : " · counts once the job is marked completed"}.</span>`;
+  };
+  $("#asv").onclick = async () => {
+    const date = $("#adt").value, slot = $("#asl").value.trim();
+    if (!date) { $("#amsg").textContent = "Pick a date first."; return; }
+    const patch = { appointment_date: date, appointment_slot: slot || null, appointment_day: new Date(date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) };
+    if (["new", "contacted"].includes(l.status)) patch.status = "booked";
+    const { error } = await sb.from("leads").update(patch).eq("id", l.id);
+    if (error) { $("#amsg").textContent = "Couldn't save: " + error.message; return; }
+    Object.assign(l, patch); render();
+  };
+  $("#ns").onclick = async () => {
+    const { error } = await sb.from("leads").update({ owner_notes: $("#nt").value }).eq("id", l.id);
+    $("#nm").textContent = error ? "Couldn't save: " + error.message : "Saved";
+    if (!error) l.owner_notes = $("#nt").value;
+  };
+
+  if ((l.photo_paths || []).length) {
+    const { data } = await sb.storage.from("lead-photos").createSignedUrls(l.photo_paths, 3600);
+    if (selected === l.id) $("#ph").innerHTML = (data || []).map((p) => (p.signedUrl ? `<a href="${esc(p.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(p.signedUrl)}" alt="Customer photo" loading="lazy"></a>` : "")).join("");
+  }
+  const { data: msgs } = await sb.from("messages").select("*").eq("lead_id", l.id).order("created_at");
+  if (selected === l.id) $("#ms").innerHTML = (msgs || []).length ? msgs.map((m) => `<div class="msg ${m.status}"><b>${esc(KIND[m.kind] || m.kind.replace(/_/g, " "))}</b> · ${m.status === "scheduled" ? "due " + when(m.scheduled_for) : m.status === "received" ? when(m.created_at) : esc(m.status) + " · " + ago(m.created_at)}${m.direction === "out" && m.to_addr && m.status !== "scheduled" ? " · to " + esc(m.to_addr) : ""}${m.error ? `<div class="why" style="${m.status === "failed" ? "color:var(--bad)" : ""}">${esc(m.error)}</div>` : ""}${m.body ? `<pre>${esc(m.body)}</pre>` : m.status === "scheduled" ? `<div class="mut">Written when it's sent, so it uses the latest details.</div>` : ""}</div>`).join("") : "No texts yet.";
+}
+
+sb.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") return showNewPassword();
+  if (event === "SIGNED_IN" || event === "SIGNED_OUT") start();
+});
+start();
+</script>
+</body>
+</html>
