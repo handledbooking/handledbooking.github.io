@@ -16,7 +16,7 @@ globalThis.BUSINESS = {
   // ---------- Contact (Handled's own, so owners who tap "call" reach us) ----------
   phone: "+17703154960",
   phoneDisplay: "(770) 315-4960",
-  email: "ballparkllc@gmail.com",
+  email: "handledbooking@gmail.com",
   website: "../",
   socials: {},
   reviewUrl: "",
