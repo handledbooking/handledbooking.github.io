@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<!-- Built from Handled/engine/index.html by scripts/update-clients.mjs. Edit the engine copy, not this one: the double-brace values come from business.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tinting Chicago · XPEL Window Tint · Instant Price + Booking</title>
+<meta name="description" content="See your XPEL window tint price by car and book a time at Tinting Chicago: Harlem Ave, Grand Ave, Palatine or Naperville.">
+<!-- Share previews (Instagram, TikTok, texts). The image path is relative so it works on any address; at launch, make it the full final address. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tinting Chicago">
+<meta property="og:title" content="Your exact tint price. Booked at your location.">
+<meta property="og:description" content="XPEL window tint, PPF and wraps at 4 Chicagoland locations. See your price and book.">
+<meta property="og:image" content="photos/hero.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="photos/hero.svg">
+<meta name="theme-color" content="#050A1E">
+<meta name="robots" content="noindex, nofollow"><!-- hidden from Google while it's a preview: set searchEngines: true in business.js at launch -->
+<link rel="icon" href="photos/favicon.svg">
+<!-- Motion (motion.js) hides the hero for a moment so it can animate in. If the motion files never load, it shows anyway after 3 seconds. -->
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-pre");setTimeout(function(){document.documentElement.classList.remove("motion-pre")},3000)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0C0F;--card:#17151B;--card2:#1F1C24;--line:#2A2630;--pink:#FF44BB;--red:#EA0A0B;--text:#FFFFFF;--muted:#B9B4C0;--ok:#3DDC97;--bad:#FF5A5F;
+ --head:"Barlow Condensed",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif;--r:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--pink)}
+button{font:inherit;color:inherit;cursor:pointer}
+.ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.15em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1,h2,h3,.cond{font-family:var(--head);text-transform:uppercase;letter-spacing:.01em;line-height:1.02;margin:0}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(13,12,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.logo img{height:26px;width:auto}
+.call{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:999px;font-size:14px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:70% 50%;opacity:.9}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,12,15,.9) 12%,rgba(13,12,15,.55) 50%,rgba(13,12,15,.1) 85%),linear-gradient(0deg,var(--bg),transparent 35%)}
+.hero .wrap{position:relative;z-index:1;padding-top:56px;padding-bottom:40px}
+/* wide screens show more of the photo: keep the left side dark so nothing in the photo sits behind the headline */
+@media(min-width:900px){.hero:after{background:linear-gradient(90deg,rgba(13,12,15,.97) 30%,rgba(13,12,15,.75) 48%,rgba(13,12,15,.1) 85%),linear-gradient(0deg,var(--bg),transparent 35%)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.hero h1{font-size:clamp(44px,9vw,88px);margin:14px 0 14px;max-width:11ch}
+.hero h1>span:not(.mw){display:block;color:var(--pink)}
+.hero p{color:var(--muted);max-width:46ch;margin:0 0 22px;font-size:17px}
+.chips-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(23,21,27,.8);padding:7px 12px;border-radius:999px;font-size:13px;color:#ddd}
+.pill .ic{color:var(--pink)}
+.soc{display:flex;gap:8px;margin-top:18px}
+.soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:#fff;background:rgba(23,21,27,.8)}
+
+/* the quote card */
+#build{padding:28px 0 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;max-width:760px;margin:0 auto;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+@media(min-width:700px){.card{padding:32px}}
+.prog{display:flex;gap:6px;margin-bottom:8px}.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}.prog i.on{background:var(--pink)}
+.stepname{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.card h2{font-size:clamp(30px,6vw,42px)}
+.sub{color:var(--muted);margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.svc{position:relative;text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:var(--r);padding:0;overflow:hidden;min-height:150px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.svc:hover{transform:translateY(-2px);border-color:var(--pink)}
+.svc .ph{position:absolute;inset:0;background-size:cover;background-position:center 75%;opacity:.85;transition:opacity .2s;z-index:0}
+.svc:hover .ph{opacity:1}
+.svc:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,12,15,.96) 0%,rgba(13,12,15,.9) 42%,rgba(13,12,15,.45) 66%,rgba(13,12,15,.05));z-index:1} /* fade sits on top of the photo, under the words */
+.svc .in{position:relative;z-index:2;padding:12px;flex:1;display:flex;flex-direction:column}
+.svc .in b{margin-top:auto;padding-top:10px} /* icon stays at the top, words and price sit at the bottom, so every tile lines up */
+.svc .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,68,187,.16);color:var(--pink);margin-bottom:8px}
+.svc b{display:block;font-family:var(--head);font-size:21px;text-transform:uppercase;line-height:1.05}
+.svc small{display:block;color:#d9d6de;text-shadow:0 1px 3px #000;font-size:12.5px;line-height:1.35;margin-top:3px}
+.svc em{display:inline-block;font-style:normal;font-weight:700;font-size:13px;color:var(--pink);margin-top:6px}
+.svc .cnt{position:absolute;z-index:3;top:10px;right:10px;background:var(--pink);color:#000;font-weight:800;font-size:12px;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.q{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 9px}
+.q span{text-transform:none;letter-spacing:0;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card2);padding:11px 15px;border-radius:12px;font-size:15px;min-height:46px;text-align:left;line-height:1.2}
+.chip small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.chip.on{border-color:var(--pink);background:rgba(255,68,187,.14);box-shadow:inset 0 0 0 1px var(--pink)}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.live{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:14px 16px;border-radius:var(--r);background:#0f0e12;border:1px solid var(--line)}
+.live span{color:var(--muted);font-size:14px}.live b{font-family:var(--head);font-size:28px;color:var(--pink)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:9px;margin-top:14px;padding:16px 20px;border-radius:14px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;min-height:54px}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;border:1px solid var(--line)}
+.btn.link{background:none;color:var(--muted);font-weight:500;min-height:auto;padding:10px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.lbl{display:block;font-weight:500;font-size:14px;margin:16px 0 6px}.lbl span{color:var(--muted);font-weight:400}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;background:#0f0e12;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-size:16px}
+input:focus,textarea:focus,.chip:focus-visible,.btn:focus-visible,.svc:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.err{color:var(--bad);font-size:14px;min-height:1px;margin-top:10px}
+.note{color:var(--muted);font-size:13.5px;margin-top:12px}
+.dep{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;border-radius:12px;background:#0f0e12;border:1px solid var(--line);font-size:14.5px;margin-top:14px}
+.dep .ic{color:var(--pink);margin-top:2px}
+.ok{display:flex;gap:10px;align-items:flex-start;padding:15px;border-radius:12px;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.4);margin-top:16px}
+.ok .ic{color:var(--ok);margin-top:3px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:16px}
+.consent input{margin-top:1px;width:22px;height:22px;flex:none;accent-color:var(--pink)}
+.hp{position:absolute;left:-9999px}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;cursor:pointer;position:relative}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .ic{width:28px;height:28px;color:var(--pink)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.thumbs div{position:relative}
+.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:10px}
+.thumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#000;color:#fff;font-size:14px;line-height:1}
+.combo{position:relative}
+.combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:15;margin:0;padding:6px;list-style:none;background:var(--card2);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.5);max-height:320px;overflow:auto}
+.combo-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:9px;cursor:pointer;min-height:44px}
+.combo-list li small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.combo-list li.on,.combo-list li:hover{background:rgba(255,68,187,.16)}
+.veh{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0f0e12;margin-bottom:4px}
+.veh span{color:var(--muted);font-size:14px}
+
+/* build */
+.total{text-align:center;padding:8px 0 6px}
+.total .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#000;background:var(--pink);padding:4px 10px;border-radius:999px}
+.total .price{font-family:var(--head);font-size:clamp(46px,11vw,72px);line-height:1;margin:12px 0 4px}
+.total .meta{color:var(--muted);font-size:14px}
+.items{margin-top:18px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px;border-top:1px solid var(--line);background:var(--card2)}
+.item:first-child{border-top:0}
+.item .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,68,187,.14);color:var(--pink)}
+.item b{display:block;font-size:15.5px}
+.item small{display:block;color:var(--muted);font-size:13px}
+.item .pr{text-align:right;font-weight:700;font-size:15px;white-space:nowrap}
+.item .pr.insp{color:var(--pink);font-size:13px}
+.item .act{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+.item .act button{border:1px solid var(--line);background:none;border-radius:8px;padding:9px 12px;min-height:40px;font-size:12.5px;color:var(--muted)}
+@media(max-width:520px){.item{grid-template-columns:auto 1fr}.item>div:last-child{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:8px}.item .pr{text-align:left}.item .act{margin-top:0}}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.days .chip{min-width:92px;text-align:center}
+.f{margin:0;padding-left:18px;color:#ddd;font-size:14.5px}.f li{margin:4px 0}
+
+/* sticky cart bar */
+.bar{position:fixed;left:0;right:0;bottom:var(--badge,0px);z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(13,12,15,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.bar.show{transform:none;visibility:visible}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .sum{flex:1;min-width:0}
+.bar .sum b{display:block;font-family:var(--head);font-size:24px;line-height:1}
+.bar .sum span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.bar .btn{width:auto;margin:0;padding:12px 18px;min-height:48px;font-size:16px}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--badge,0px));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--pink);color:#000;font-weight:700;padding:10px 16px;border-radius:999px;z-index:40;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.center{text-align:center}
+.spin{width:42px;height:42px;border:4px solid var(--line);border-top-color:var(--pink);border-radius:50%;margin:20px auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(34px,6vw,52px);margin-bottom:8px}
+section h2 em{font-style:normal;color:var(--pink)}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal button{display:block;width:100%;padding:0;border:0;margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--card);cursor:zoom-in}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.85);display:grid;place-items:center;backdrop-filter:blur(4px);transition:transform .2s,background .2s}
+.gal .play::after{content:"";margin-left:4px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+.gal button:hover .play{background:var(--pink);transform:translate(-50%,-60%) scale(1.08)}
+.gal button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gal button:hover img{transform:scale(1.04)}
+.gal .more{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.7);border-radius:999px;padding:3px 9px;font-size:12px}
+/* slideshow */
+#lightbox{position:fixed;inset:0;z-index:100;background:#050407;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px calc(20px + var(--badge,0px))}
+#lightbox[hidden]{display:none}
+#lightbox img,#lightbox video{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:10px;user-select:none;background:#000}
+#lightbox [hidden]{display:none}
+#lightbox .lb-cap{margin-top:12px;font-weight:700;text-align:center}
+#lightbox .lb-count{color:var(--muted);font-size:13px;margin-top:2px}
+#lightbox button{position:absolute;border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:50%;width:48px;height:48px;font-size:24px;line-height:1;display:grid;place-items:center}
+#lightbox button:hover{background:rgba(255,68,187,.35)}
+#lightbox .lb-close{top:12px;right:12px}
+#lightbox .lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#lightbox .lb-next{right:12px;top:50%;transform:translateY(-50%)}
+.gal .cap{position:absolute;left:0;right:0;bottom:0;text-align:left;color:#fff;padding:24px 12px 10px;font-size:13px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
+.steps3{display:grid;gap:12px;margin-top:22px}
+@media(min-width:760px){.steps3{grid-template-columns:repeat(3,1fr)}}
+.steps3 div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.steps3 b{font-family:var(--head);font-size:40px;color:var(--pink);line-height:1}
+.steps3 h3{font-size:24px;margin:6px 0 4px}
+.steps3 p{margin:0;color:var(--muted);font-size:14.5px}
+.locs{display:grid;gap:12px;margin-top:22px}
+@media(min-width:760px){.locs{grid-template-columns:1fr 1fr}}
+.loc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.loc .img{height:150px;background-size:cover;background-position:center}
+.loc .in{padding:18px}
+.loc h3{font-size:30px}
+.loc p{margin:6px 0;color:var(--muted);font-size:14.5px}
+.loc .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.loc .row a{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;border:1px solid var(--line);color:#fff;text-decoration:none;font-size:14px}
+.band{background:var(--pink);color:#000;overflow:hidden;white-space:nowrap;padding:12px 0;font-family:var(--head);font-size:26px;text-transform:uppercase;font-weight:800}
+.band div{display:inline-block;animation:mq 28s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+footer{padding:32px 0 120px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+footer img{height:22px;width:auto}
+footer a{display:inline-block;padding:11px 0}
+footer{padding-bottom:calc(28px + var(--badge,0px))}
+#app{scroll-margin-top:76px}
+
+/* motion (motion.js): smooth scrolling, entrances, spotlight, shine */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+.motion-pre .hero .wrap>*,.motion-pre #app{opacity:0}
+.mw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .08em;margin:0 -.02em -.08em}
+.mwi{display:inline-block;will-change:transform}
+.motion .band div{will-change:transform}
+.motion .steps3>div{position:relative;overflow:hidden}
+.motion .svc:after,.motion .steps3>div:after,.motion .loc:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .35s;
+ background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--pink) 24%,transparent),transparent 65%)}
+.motion .loc{position:relative}
+@media(hover:hover) and (pointer:fine){.motion .svc:hover:after,.motion .steps3>div:hover:after,.motion .loc:hover:after{opacity:1}}
+.motion #eyebrow{background:linear-gradient(105deg,var(--pink) 40%,#fff 50%,var(--pink) 60%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" id="logo" href="#"><img id="logo-img" src="photos/logo.svg" width="188" height="26" alt="Tinting Chicago"></a>
+  <a class="call" id="call"></a>
+</div></header>
+
+<main>
+<div class="hero"><div class="bg" id="hero-bg" style="background-image:url('photos/hero.svg')"></div><div class="wrap">
+  <div class="eyebrow" id="eyebrow">Harlem Ave, Chicago · Grand Ave, Chicago · Palatine · Naperville</div>
+  <h1 id="headline">Your exact tint price.<span>Booked at your location.</span></h1>
+  <p id="intro">Pick your car and your XPEL film, see your price, then pick one of our 4 Chicagoland locations and an open time. No form, no waiting for a call back.</p>
+  <div class="chips-row" id="trust"></div>
+  <div class="soc" id="soc"></div>
+</div></div>
+
+<section id="build" aria-label="Build your quote"><div class="wrap"><div class="card" id="app" aria-live="polite"></div></div></section>
+
+<div class="band" aria-hidden="true"><div id="band"></div></div>
+
+<section><div class="wrap">
+  <h2>How it <em>works</em></h2>
+  <div class="steps3">
+    <div><b>01</b><h3>Pick your film</h3><p>XPEL CS, XR or XR Plus. Front windows, all around, windshield or the back section.</p></div>
+    <div><b>02</b><h3>See your price</h3><p>The price for your car shows right away. Same price list as our website.</p></div>
+    <div><b>03</b><h3>Book a time</h3><p>Choose Harlem Ave, Grand Ave, Palatine or Naperville and an open time. You're booked.</p></div>
+  </div>
+</div></section>
+
+<section id="gal-sec"><div class="wrap">
+  <h2>Recent <em>builds</em></h2>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 id="locs-h">Two shops. <em>One crew.</em></h2>
+  <div class="locs" id="locs"></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <img id="foot-logo" alt="">
+  <div id="foot-legal"></div>
+  <div><a href="privacy.html">Privacy policy &amp; text message terms</a></div>
+</div></footer>
+
+<div class="bar" id="bar" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Recent builds slideshow" hidden>
+  <button class="lb-close" aria-label="Close slideshow" onclick="lbClose()">×</button>
+  <button class="lb-prev" aria-label="Previous" onclick="lbGo(-1)">‹</button>
+  <img alt="">
+  <video controls playsinline preload="none" hidden></video>
+  <div class="lb-cap"></div><div class="lb-count"></div>
+  <button class="lb-next" aria-label="Next" onclick="lbGo(1)">›</button>
+</div>
+
+<script src="business.js"></script>
+<script src="vehicles.js"></script>
+<script src="pricing.js"></script>
+<script src="lib/gsap.min.js" defer></script>
+<script src="lib/ScrollTrigger.min.js" defer></script>
+<script src="lib/lenis.min.js" defer></script>
+<script src="motion.js" defer></script>
+<script>
+var B=globalThis.BUSINESS,P=globalThis.Pricing;
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var ICONS={
+ phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+ instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+ tiktok:'<path d="M9 12a4 4 0 1 0 4 4V2c.5 2.6 2.4 4.6 5 5"/>',
+ facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+ bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',check:'<path d="M20 6 9 17l-5-5"/>',
+ camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+ card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',cart:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',arrow:'<path d="M5 12h14M13 5l7 7-7 7"/>',
+ tint:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15 15 5M9 19 21 9"/>',
+ wrap:'<path d="M4 16 6 9a3 3 0 0 1 3-2h6a3 3 0 0 1 3 2l2 7"/><path d="M3 16h18v3H3z"/><path d="M8 7l-1 9M16 7l1 9"/>',
+ wheel:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v7M12 15v7M2 12h7M15 12h7M5 5l5 5M14 14l5 5M19 5l-5 5M10 14l-5 5"/>',
+ tire:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ brake:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M18 5a9 9 0 0 1 0 14"/><path d="M7 9h.01M9 16h.01M15 8h.01"/>',
+ bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',
+ lift:'<path d="M3 21h18M7 21V10M17 21V10M5 10h14M12 3v7M9 6l3-3 3 3"/>',
+ wash:'<path d="M5 17h14l-1.5-5a2 2 0 0 0-2-1.5h-7A2 2 0 0 0 6.5 12z"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M8 4c0 1.5-1 2-1 3a1 1 0 0 0 2 0c0-1-1-1.5-1-3zM15 3c0 1.5-1 2-1 3a1 1 0 0 0 2 0c0-1-1-1.5-1-3z"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ film:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8 9h8M8 13h8"/>',
+ caliper:'<circle cx="12" cy="12" r="9"/><path d="M15 4.5A9 9 0 0 1 20 9v6h-4V8z"/>',
+ wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'};
+function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||ICONS.bolt)+'</svg>'}
+var SVC={};B.services.forEach(function(s){SVC[s.id]=s});
+var LOC={};B.locations.forEach(function(l){LOC[l.id]=l});
+
+/* ---------- Brand the page from business.js ---------- */
+/* Small copies of the photos (photos/sm/, 640px) for tiles, cards and the gallery; the hero keeps the full size. */
+function listJoin(l){return l.length<2?(l[0]||""):l.slice(0,-1).join(", ")+" or "+l[l.length-1]}
+function sm(p){return String(p||"").replace(/^photos\//,"photos/sm/")}
+(function brand(){var c=B.colors||{},r=document.documentElement.style;
+ [["bg","--bg"],["card","--card"],["line","--line"],["pink","--pink"],["red","--red"],["text","--text"],["muted","--muted"]].forEach(function(x){if(c[x[0]])r.setProperty(x[1],c[x[0]])});
+ $("#logo-img").src=B.logo;$("#foot-logo").src=B.logo;$("#foot-logo").alt=B.name;
+ $("#call").href="tel:"+B.phone;$("#call").innerHTML=ic("phone")+'<span>'+B.phoneDisplay+'</span>';
+ $("#hero-bg").style.backgroundImage="url('"+B.heroPhoto+"')";
+ $("#eyebrow").innerHTML=ic("pin")+esc(B.locations.map(function(l){return l.name}).concat(B.area?[B.area]:[]).join(" · "));
+ $("#headline").innerHTML=esc(B.headline[0])+'<span>'+esc(B.headline[1])+'</span>';
+ $("#intro").textContent=B.intro;
+ $("#trust").innerHTML=['<span class="pill">'+ic("bolt")+'Instant prices</span>','<span class="pill">'+ic("pin")+(B.locations.length>1?B.locations.length+' '+esc(B.area?B.area+' ':'')+'locations':esc(B.locations[0].name))+'</span>',B.hoursPill?'<span class="pill">'+ic("clock")+esc(B.hoursPill)+'</span>':''].join("");
+ var so=B.socials||{};$("#soc").innerHTML=["instagram","tiktok","facebook"].filter(function(k){return so[k]}).map(function(k){return '<a href="'+so[k]+'" target="_blank" rel="noopener" aria-label="'+k+'">'+ic(k)+'</a>'}).join("");
+ var band=B.slogan+" · "+B.services.map(function(s){return s.short}).join(" · ")+" · ";$("#band").textContent=band+band;
+ /* "Recent builds" only when the shop has photos; the locations heading fits one shop or several. */
+ if(!(B.photos||[]).length)$("#gal-sec").hidden=true;
+ var nl=B.locations.length;$("#locs-h").innerHTML=nl>1?(["","","Two","Three","Four","Five"][nl]||nl)+' shops. <em>One crew.</em>':'Come <em>see us</em>';
+ $("#gal").innerHTML=(B.photos||[]).map(function(p,i){var n=1+(p.more||[]).length;return '<button type="button" onclick="lbOpen('+i+')" aria-label="'+(p.video?'Play video: ':'Open slideshow: ')+esc(p.caption)+'"><img src="photos/sm/'+p.file+'" alt="" loading="lazy">'+(p.video?'<span class="play" aria-hidden="true"></span>':n>1?'<span class="more">'+n+' photos</span>':'')+'<span class="cap">'+esc(p.caption)+'</span></button>'}).join("");
+ $("#locs").innerHTML=B.locations.map(function(l,i){return '<div class="loc"><div class="img" style="background-image:url(\''+sm(l.photo||B.shopPhoto)+'\')"></div><div class="in"><h3>'+esc(l.name)+'</h3><p>'+ic("pin")+' '+esc(l.address)+'</p><p>'+ic("clock")+' '+esc(hoursText(l))+'</p><div class="row"><a href="tel:'+l.phone+'">'+ic("phone")+esc(l.phoneDisplay)+'</a><a href="'+l.map+'" target="_blank" rel="noopener">'+ic("pin")+'Directions</a></div></div></div>'}).join("");
+ $("#foot-legal").textContent=B.legalName+" · "+B.locations.map(function(l){return l.address}).join(" · ")+" · © "+new Date().getFullYear();
+})();
+function hm(h){var ap=h>=12?"PM":"AM",x=h%12||12;return x+(Math.round(h%1*60)?":"+String(Math.round(h%1*60)).padStart(2,"0"):":00")+" "+ap}
+function hoursText(l){var D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],open=[],i;for(i=1;i<=7;i++){var d=i%7;if(l.hours[d])open.push(d)}
+ /* Runs of days in a row with the same hours: "Mon–Fri 9–7 · Sat 8–6". Odd patterns fall back to "See hours". */
+ var t=function(h){return hm(h[0]).replace(":00","")+"–"+hm(h[1]).replace(":00","")},runs=[];
+ open.forEach(function(d){var r=runs[runs.length-1],h=l.hours[d];if(r&&r.t==t(h)&&(r.last%7)+1==(d==0?7:d)){r.last=d==0?7:d;r.end=d}else runs.push({t:t(h),start:d,end:d,last:d==0?7:d})});
+ if(open.length==7&&runs.length==1)return "Every day "+runs[0].t;
+ if(runs.length>2)return "See hours";
+ return runs.map(function(r){return(r.start==r.end?D[r.start]:D[r.start]+"–"+D[r.end])+" "+r.t}).join(" · ")}
+
+/* ---------- State ---------- */
+var STEPS=["Build","Details","Photos","Contact","Your build"],S=null,KEY=0;
+function fresh(){return{step:1,cart:[],draft:null,body:"Car",vehicle:"",loc:B.locations[0].id,note:"",ph:[],files:[],shrunk:null,ai:null,aiErr:"",busy:false,
+ name:"",phone:"",email:"",consent:false,day:null,slot:null,booked:false,later:false,t0:0,t1:0,leadId:0,leadToken:"",saving:false,saveErr:"",pending:null,failed:null,updErr:"",updBusy:false,bot:""}}
+S=fresh();
+function items(){return S.cart.map(function(c){return{service:SVC[c.service],answers:c.answers}})}
+function total(){return P.quoteBuild(items(),S.body)}
+function needsPhotos(){return S.cart.some(function(c){return SVC[c.service].photosHelp})}
+function money(n){return P.money(n)}
+/* How the whole build's price reads. Never "$0": an inspection-only build says so. */
+function totalText(t){if(!t.lo&&!t.open)return t.inspect?"Free inspection":"$0";if(t.open&&t.lo==t.hi)return "From "+money(t.lo);if(t.lo==t.hi)return money(t.lo);return money(t.lo)+" – "+money(t.hi)+(t.open?"+":"")}
+/* Deposit: B.deposit.percent of the priced items marked deposit:true, at least B.deposit.minimum (business.js). */
+function deposit(){var lo=0;S.cart.forEach(function(c){var s=SVC[c.service];if(!s.deposit)return;var q=P.quoteItem(s,c.answers,S.body);lo+=q.mode=="from"?q.from:q.lo});
+ return lo?Math.max(B.deposit.minimum,P.r5(lo*B.deposit.percent/100)):0}
+/* Cheapest starting price for a service tile. */
+function startPrice(s){if(s.tileText)return esc(s.tileText);if(s.mode=="inspect")return "Free inspection";var best=null;
+ var q=(s.questions||[]).filter(function(q){return !q.multi&&q.options.some(function(o){return o.add})})[0];
+ (q?q.options:[null]).forEach(function(o){var a={};if(o)a[q.id]=o.id;var r=P.quoteItem(s,a,"Car"),v=r.mode=="from"?r.from:r.lo;if(v&&(best==null||v<best))best=v});
+ return best?"From "+money(best):"Get a quote"}
+
+/* Motion (motion.js) is optional: without it the page scrolls the browser's own way and nothing animates. */
+function go(n){S.step=n;render();var a=$("#app"),M=window.Motion;if(a.getBoundingClientRect().top<0||n>1){if(M)M.scrollTo(a);else a.scrollIntoView({behavior:"smooth",block:"start"})}if(M)M.step(n)}
+function restart(){S=fresh();go(1)}
+function toast(t){var x=$("#toast");x.textContent=t;x.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove("show")},1800)}
+
+/* ---------- Step 2: one service's questions ---------- */
+function openService(id,key){var s=SVC[id],c=key!=null?S.cart.filter(function(x){return x.key==key})[0]:null,a={};
+ (s.questions||[]).forEach(function(q){a[q.id]=c?(q.multi?(c.answers[q.id]||[]).slice():c.answers[q.id]):(q.multi?[]:q.options[0].id)});
+ S.draft={service:id,answers:a,key:c?c.key:null};S.t0=S.t0||Date.now();
+ /* car already typed for an earlier service: let it pick this one's size too (tint after a lift kit) */
+ if(!c&&S.vehicle)pickFromCar(s,{make:"",model:S.vehicle,body:S.body});go(2)}
+function pickOpt(qid,oid){var s=SVC[S.draft.service],q=s.questions.filter(function(x){return x.id==qid})[0],a=S.draft.answers;
+ if(q.multi){var l=a[qid]||[],i=l.indexOf(oid);i<0?l.push(oid):l.splice(i,1);a[qid]=l}else a[qid]=oid;render()}
+function setBody(b){S.body=b;render()}
+function missing(){var s=SVC[S.draft.service];return (s.questions||[]).filter(function(q){return q.required&&!(S.draft.answers[q.id]||[]).length})[0]}
+function addDraft(){var m=missing();if(m){$("#err").textContent="Pick at least one: "+m.label.toLowerCase()+".";return}
+ var veh=$("#veh");if(veh)S.vehicle=veh.value.trim();
+ var d=S.draft,s=SVC[d.service];
+ if(s.needsModel&&!S.vehicle){$("#err").textContent="Add your year, make and model so we can price this for your truck.";$("#veh").focus();return}
+ if(d.key!=null){S.cart.forEach(function(c){if(c.key==d.key)c.answers=d.answers});toast("Updated "+P.itemShort(s,d.answers))}
+ else{S.cart.push({key:++KEY,service:d.service,answers:d.answers});toast("Added "+P.itemShort(s,d.answers))}
+ S.draft=null;go(S.name?5:1);syncBuild()}
+function removeItem(key){S.cart=S.cart.filter(function(c){return c.key!=key});if(!S.cart.length){S.day=S.slot=null;go(1)}else{render();syncBuild()}}
+
+/* ---------- Booking times from the chosen shop's hours ---------- */
+function openDays(){var l=LOC[S.loc],o=[],d=new Date();d.setHours(0,0,0,0);
+ for(var i=1;o.length<B.bookingDays&&i<21;i++){var x=new Date(d.getTime()+i*864e5);if(l.hours[x.getDay()])o.push(x)}return o}
+function dl(d){return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}
+function slotsFor(label){var d=openDays().filter(function(x){return dl(x)==label})[0];if(!d)return[];var h=LOC[S.loc].hours[d.getDay()],o=[];
+ for(var t=h[0];t<=h[1]-B.lastDropOffBeforeClose;t++)o.push(hm(t));return o}
+function setLoc(id){S.loc=id;if(S.day&&openDays().map(dl).indexOf(S.day)<0){S.day=null;S.slot=null}if(S.slot&&slotsFor(S.day).indexOf(S.slot)<0)S.slot=null;render()}
+function pickDay(d){S.day=d;if(S.slot&&slotsFor(d).indexOf(S.slot)<0)S.slot=null;render()}
+function pickSlot(t){S.slot=t;render()}
+function isoDay(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+
+/* ---------- Photos and the AI photo review (Netlify function at /api/analyze) ---------- */
+var API="/api/analyze";
+function addP(f){for(var i=0;i<f.length;i++){if(S.ph.length>=6){toast("6 photos max: extra ones left out");break}S.ph.push(URL.createObjectURL(f[i]));S.files.push(f[i])}S.shrunk=null;render()}
+function rmP(i){S.ph.splice(i,1);S.files.splice(i,1);S.shrunk=null;render()}
+/* Shrink each photo to 1280px JPEG in the browser so uploads are fast and stay under Netlify's size limit. */
+function shrink(file){return new Promise(function(res){var u=URL.createObjectURL(file),im=new Image();
+ im.onload=function(){var M=1280,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res({media_type:"image/jpeg",data:c.toDataURL("image/jpeg",.82).split(",")[1]})};
+ im.onerror=function(){URL.revokeObjectURL(u);res(null)};im.src=u})}
+function vehicleText(){return (S.vehicle?S.vehicle+" · ":"")+(B.bodies.filter(function(b){return b[0]==S.body})[0]||[0,S.body])[1]}
+function analyze(){S.ai=null;S.aiErr="";if(!S.files.length){go(4);return}
+ if(!online()){go(4);return}
+ S.busy=true;render();
+ Promise.all(S.files.map(shrink)).then(function(ps){ps=ps.filter(Boolean);S.shrunk=ps;if(!ps.length)throw new Error("We couldn’t open your photos. JPG or PNG photos work best.");
+  return tfetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({photos:ps,service:P.buildSummary(items()),vehicle:vehicleText(),note:S.note})})})
+ .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||"Photo review is unavailable right now.");return j})})
+ .then(function(j){S.ai=j})
+ .catch(function(err){S.aiErr=err&&err.name=="AbortError"?"Photo review took too long.":(err&&err.message)||"Photo review is unavailable right now."})
+ .then(function(){S.busy=false;go(4)})}
+function aiOk(){return S.ai&&S.ai.usable_photos}
+function aiBlock(){if(S.aiErr)return '<div class="dep">'+ic("info")+'<span>'+esc(S.aiErr)+' Our crew will look at your photos before confirming your price.</span></div>';
+ if(!aiOk())return "";var f=(S.ai.findings||[]).map(function(x){return '<li>'+esc(x.area?x.area+": "+x.issue:x.issue||x)+'</li>'}).join("");
+ return '<div class="q">From your photos</div>'+(S.ai.summary?'<p class="note" style="margin-top:0">'+esc(S.ai.summary)+'</p>':'')+(f?'<ul class="f">'+f+'</ul>':'')+'<div class="note">The shop confirms everything in person before any work starts.</div>'}
+
+/* ---------- Contact ---------- */
+function field(id,lab,type,val,ph,ac,opt){return '<label class="lbl" for="'+id+'">'+lab+(opt?' <span>(optional)</span>':'')+'</label><input type="'+type+'" id="'+id+'" placeholder="'+ph+'" autocomplete="'+ac+'"'+(type=="tel"?' inputmode="tel"':'')+' value="'+esc(val)+'">'}
+function lead(){var n=$("#nm").value.trim(),p=$("#ph").value.trim(),em=$("#em").value.trim(),e=$("#err");S.email=em;S.consent=$("#cs").checked;S.note=$("#nt").value.trim();
+ if(!n||!p){e.textContent="Add your name and mobile number so we can send your build.";return}
+ var dg=p.replace(/\D/g,"");if(!(dg.length==10||(dg.length==11&&dg[0]=="1"))){e.textContent="Enter a 10-digit US mobile number.";$("#ph").focus();return}
+ if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){e.textContent="That email address doesn’t look right.";$("#em").focus();return}
+ S.name=n;S.phone=p;S.t1=S.t1||Date.now();var bot=$("#hp").value;go(5);saveLead(bot)}
+
+/* ---------- Saving the lead (Netlify function at /api/lead) ---------- */
+var LEAD_API="/api/lead";
+/* Demo mode left on at a real website address would quietly drop every request: warn loudly. */
+function demoLive(host,demo){return !!demo&&!!host&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(host)&&!/\.localhost$/.test(host)}
+if(demoLive(location.hostname,B.demo)){console.error("business.js has demo: true on a live site: customer requests are NOT being sent.");document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.setAttribute("role","region");d.setAttribute("aria-label","Preview notice");d.textContent="Preview: requests on this page are not sent to the shop yet.";d.style.cssText="position:relative;z-index:99;background:#F5B84A;color:#000;font:700 13px/1.3 system-ui;padding:7px 12px;text-align:center";document.body.prepend(d)})}
+/* "Online" = there is a server to send to. In demo mode (business.js) nothing is sent and the page acts as if it was. */
+function online(){return !B.demo&&/^https?:$/.test(location.protocol)}
+function source(){var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source");if(s)return s.slice(0,60);
+ var r=(document.referrer||"").toLowerCase();return /tiktok/.test(r)?"TikTok":/instagram/.test(r)?"Instagram":/facebook|fb\./.test(r)?"Facebook":/google/.test(r)?"Google":/yelp/.test(r)?"Yelp":r?"Website":"Direct"}
+/* fetch with a time limit, so a bad connection can never leave the customer stuck on a spinner */
+function tfetch(url,opt,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||75000);opt.signal=c.signal;return fetch(url,opt).finally(function(){clearTimeout(t)})}
+function post(url,body){return tfetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var er=new Error(j.error||"Request failed");er.status=r.status;throw er}return j})})}
+/* Retry a dropped connection or a server error twice before giving up; a refusal (bad input, too many requests) is not retried. */
+function postRetry(url,body,n){n=n||0;return post(url,body).catch(function(err){if(n>=2||(err.status&&err.status<500))throw err;return new Promise(function(r){setTimeout(r,n?4000:1500)}).then(function(){return postRetry(url,body,n+1)})})}
+/* Has the customer's request really reached the shop? (A page opened as a file is only a preview, so it counts as sent.) */
+function sent(){return !online()||(S.leadId&&!S.pending&&!S.failed&&!S.updBusy)}
+function sendErr(){return S.saveErr||S.updErr}
+function retrySend(){if(S.saveErr){S.saveErr="";saveLead(S.bot)}else if(S.updErr){var p=S.failed;S.failed=null;S.updErr="";updateLead(p)}render()}
+function smsBody(){var t=total();return "Hi "+B.shortName+", this is "+S.name+". My build: "+P.buildSummary(items())+" for my "+vehicleText()+" ("+totalText(t)+")"+(S.booked?", drop-off "+S.day+" at "+S.slot+" at "+LOC[S.loc].name:"")+"."}
+function failBox(){var l=LOC[S.loc];return '<div class="dep" style="border-color:var(--bad)" role="alert">'+ic("info")+'<span><b>Your request didn’t go through yet.</b> <button class="btn alt" style="margin:8px 0" onclick="retrySend()">Try again</button>Or <a href="sms:'+l.phone+'?body='+encodeURIComponent(smsBody())+'">text us your build</a> or <a href="tel:'+l.phone+'">call '+l.phoneDisplay+'</a>.</span></div>'}
+function buildNote(){return (S.note?S.note+"\n\n":"")+"Build:\n"+S.cart.map(function(c){var s=SVC[c.service];return "- "+s.name+": "+P.answerLabels(s,c.answers).join(", ")+" · "+P.priceText(P.quoteItem(s,c.answers,S.body))}).join("\n")}
+function saveLead(bot){if(!online()||S.leadId||S.saving)return;S.bot=bot;S.saving=true;var me=S,t=total(),first=S.cart[0];
+ var photos=S.shrunk?Promise.resolve(S.shrunk):Promise.all(S.files.map(shrink)).then(function(ps){return S.shrunk=ps.filter(Boolean)});
+ photos.then(function(ps){return postRetry(LEAD_API,{action:"create",photos:ps,lead:{company:bot||"",name:S.name,phone:S.phone,email:S.email,sms_consent:S.consent,
+  service:first?first.service:"",service_name:P.buildSummary(items()),vehicle_make:"",vehicle_body:S.body,vehicle_model:S.vehicle,condition:"Normal",addons:[],area:"",address:"",note:buildNote(),
+  estimate_low:t.lo||null,estimate_high:t.lo?t.hi:null,custom_quote:t.open||t.inspect>0,deposit:deposit()||null,ai_report:aiOk()?S.ai:null,quote_seconds:S.t0&&S.t1?Math.max(1,Math.round((S.t1-S.t0)/1000)):null,maintenance:"None",source:source()}})})
+ .then(function(j){if(S!==me)return;S.saving=false;S.leadId=j.id;S.leadToken=j.token;S.saveErr="";if(S.pending){var p=S.pending;S.pending=null;updateLead(p)}else render()})
+ .catch(function(err){if(S!==me)return;S.saving=false;S.saveErr=err.message||"Request failed";render()})}
+function updateLead(patch){if(!online())return;if(!S.leadId){S.pending=Object.assign(S.pending||{},patch);if(S.saveErr){S.saveErr="";saveLead(S.bot)}return}
+ var me=S;S.updBusy=true;render();postRetry(LEAD_API,{action:"update",id:S.leadId,token:S.leadToken,patch:patch})
+ .then(function(j){if(S!==me)return;S.updBusy=false;if(j&&isStripeLink(j.deposit_url))S.depositUrl=j.deposit_url;render()})
+ .catch(function(err){if(S!==me)return;S.updBusy=false;S.failed=Object.assign({},S.failed||{},patch);S.updErr=err.message||"Request failed";render()})}
+function textLater(){S.later=true;render();updateLead({wants_text_later:true,area:LOC[S.loc].name})}
+/* The build as saved on the lead. Sent again whenever the customer changes the build after saving it. */
+function buildPatch(){var t=total();return{service_name:P.buildSummary(items()),note:buildNote(),estimate_low:t.lo||null,estimate_high:t.lo?t.hi:null,custom_quote:t.open||t.inspect>0,deposit:deposit()||null}}
+function syncBuild(){if(S.cart.length&&(S.leadId||S.saving||S.saveErr))updateLead(buildPatch())}
+function book(){if(!S.cart.length){go(1);return}if(!S.day||!S.slot){$("#err").textContent="Pick a day and a drop-off time first.";return}
+ S.booked=true;render();var d=openDays().filter(function(x){return dl(x)==S.day})[0];
+ updateLead({booked:true,area:LOC[S.loc].name,appointment_day:S.day,appointment_date:d?isoDay(d):undefined,appointment_slot:S.slot})}
+function qtime(){if(!S.t0||!S.t1)return "";var s=Math.max(1,Math.round((S.t1-S.t0)/1000)),m=Math.floor(s/60);return ((m?m+" min ":"")+(s%60||!m?s%60+" sec":"")).trim()}
+
+/* ---------- Rendering ---------- */
+function bar(){var h='<div class="prog" aria-hidden="true">',i;for(i=1;i<=5;i++)h+='<i class="'+(i<=S.step?'on':'')+'"></i>';return h+'</div><div class="stepname">Step '+S.step+' of 5 · '+STEPS[S.step-1]+'</div>'}
+function chipsQ(q,a){var sel=a[q.id];return '<div class="chips" role="group" aria-label="'+esc(q.label)+'">'+q.options.map(function(o){var on=q.multi?(sel||[]).indexOf(o.id)>=0:sel==o.id;
+ var price=o.add?(o.mode=="from"?"from ":"+")+money(o.add):"";return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="pickOpt(\''+q.id+'\',\''+o.id+'\')">'+esc(o.label)+(price||o.note?'<small>'+[price,o.note?esc(o.note):""].filter(Boolean).join(" · ")+'</small>':'')+'</button>'}).join("")+'</div>'}
+function vehicleBlock(need,size){return '<div class="q">Your vehicle</div><label class="lbl" for="veh" style="margin-top:0">Year, make &amp; model '+(need?'<span>(needed to price this)</span>':'<span>(start typing, we’ll find it)</span>')+'</label>'+
+ '<div class="combo"><input type="text" id="veh" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="veh-list" autocomplete="off" spellcheck="false" placeholder="Try: 2022 Charger, F-150, Tahoe…" value="'+esc(S.vehicle)+'" oninput="vehInput(this)" onkeydown="vehKey(event)" onblur="vehClose()"><ul id="veh-list" class="combo-list" data-lenis-prevent role="listbox" aria-label="Matching cars" hidden></ul></div>'+
+ (size?'<div class="q">Size <span>(set from your car, change it if it’s wrong)</span></div><div class="chips">'+B.bodies.map(function(b){var on=S.body==b[0];return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="setBody(\''+b[0]+'\')">'+esc(b[1])+'</button>'}).join("")+'</div>':'')}
+/* Car search box: suggestions narrow as you type (vehicles.js); picking one fills the car and sets the price size. */
+var VH={items:[],active:-1};
+function vehInput(el){S.vehicle=el.value;VH.items=globalThis.VehicleSearch?VehicleSearch.suggest(el.value,6):[];VH.active=-1;vehDraw()}
+function vehDraw(){var l=$("#veh-list"),b=$("#veh");if(!l||!b)return;
+ if(!VH.items.length){l.hidden=true;l.innerHTML="";b.setAttribute("aria-expanded","false");b.removeAttribute("aria-activedescendant");return}
+ l.innerHTML=VH.items.map(function(v,i){return '<li role="option" id="veh-o'+i+'" aria-selected="'+(i==VH.active)+'" class="'+(i==VH.active?'on':'')+'" onmousedown="event.preventDefault();vehPick('+i+')"><b>'+esc(v.label)+'</b><small>'+esc(v.body)+' size</small></li>'}).join("");
+ l.hidden=false;b.setAttribute("aria-expanded","true");if(VH.active>=0)b.setAttribute("aria-activedescendant","veh-o"+VH.active);else b.removeAttribute("aria-activedescendant")}
+function vehKey(e){var n=VH.items.length;
+ if(e.key=="ArrowDown"&&n){VH.active=(VH.active+1)%n;vehDraw();e.preventDefault()}
+ else if(e.key=="ArrowUp"&&n){VH.active=VH.active<=0?n-1:VH.active-1;vehDraw();e.preventDefault()}
+ else if(e.key=="Enter"&&VH.active>=0){e.preventDefault();vehPick(VH.active)}
+ else if(e.key=="Escape"){VH.items=[];vehDraw()}}
+function vehPick(i){var v=VH.items[i];if(!v)return;S.vehicle=v.label;if(B.bodies.some(function(b){return b[0]==v.body}))S.body=v.body;if(S.draft)pickFromCar(SVC[S.draft.service],v);VH.items=[];VH.active=-1;render();toast(v.make+" "+v.model+": "+v.body+" pricing")}
+/* A service question whose options name cars (models) or sizes (bodies), like tint's "Your vehicle": the car picked in the search box picks it. */
+function carPicks(s){return (s.questions||[]).filter(function(q){return q.options.some(function(o){return o.models||o.bodies})})[0]}
+function pickFromCar(s,v){var q=carPicks(s);if(!q)return;var m=(v.make+" "+v.model).toLowerCase(),best=null,len=0;
+ q.options.forEach(function(o){(o.models||[]).forEach(function(x){if(m.indexOf(x)>=0&&x.length>len){best=o;len=x.length}})});
+ if(!best)best=q.options.filter(function(o){return (o.bodies||[]).indexOf(v.body)>=0})[0];
+ if(best)S.draft.answers[q.id]=best.id}
+function vehClose(){setTimeout(function(){VH.items=[];vehDraw()},150)}
+
+function cust(){var h=bar();
+ if(S.busy)return h+'<div class="center"><div class="spin"></div><h2>Checking your photos…</h2><p class="sub">This usually takes 15–30 seconds.</p></div>';
+ if(S.step==1){var counts={};S.cart.forEach(function(c){counts[c.service]=(counts[c.service]||0)+1});
+  h+='<h2>What are we doing to your ride?</h2><p class="sub">'+(S.cart.length?'Add more or review your build. Everything goes in one request.':'Tap a service. Stack as many as you want: '+B.services.slice(0,3).map(function(s){return s.short.toLowerCase()}).join(', ')+', all of it.')+'</p><div class="grid">';
+  B.services.forEach(function(s){h+='<button class="svc" onclick="openService(\''+s.id+'\')">'+(s.image?'<div class="ph" style="background-image:url(\''+sm(s.image)+'\')"></div>':'')+(counts[s.id]?'<span class="cnt">'+counts[s.id]+'</span>':'')+'<div class="in"><div class="ico">'+ic(s.icon)+'</div><b>'+esc(s.name)+'</b><small>'+esc(s.blurb)+'</small><em>'+startPrice(s)+'</em></div></button>'});
+  h+='</div>';if(S.cart.length)h+='<button class="btn" onclick="next()">Review my build ('+S.cart.length+')'+ic("arrow")+'</button>';return h}
+ if(S.step==2&&S.draft){var s=SVC[S.draft.service],q=P.quoteItem(s,S.draft.answers,S.body),miss=missing();
+  h+='<h2>'+esc(s.name)+'</h2><p class="sub">'+esc(s.blurb)+'</p>';
+  if(s.sizeScaled||s.needsModel||!S.cart.length||carPicks(s))h+=vehicleBlock(s.needsModel,!!s.sizeScaled);
+  (s.questions||[]).forEach(function(x){h+='<div class="q">'+esc(x.label)+(x.multi?' <span>(pick any)</span>':'')+'</div>'+chipsQ(x,S.draft.answers)});
+  h+='<div class="live"><span>'+(q.mode=="inspect"?'We check it in person, free':q.mode=="from"?'Starting price, confirmed at the shop':'Your price')+'</span><b>'+(miss?'—':P.priceText(q))+'</b></div>';
+  return h+'<div class="err" id="err" role="alert"></div><button class="btn" onclick="addDraft()">'+ic(S.draft.key!=null?"check":"plus")+(S.draft.key!=null?'Update my build':'Add to my build')+'</button><button class="btn link" onclick="S.draft=null;go(S.name?5:1)">Back</button>'}
+ if(S.step==3){h+='<h2>Show us what we’re working with</h2><p class="sub">Photos of your wheels, brakes, damage or interior help us confirm your price faster. Optional.</p><label class="drop">'+ic("camera")+'<input type="file" accept="image/*" multiple onchange="addP(this.files)"><b>Add photos</b><small style="color:var(--muted)">Up to 6</small></label><div class="thumbs">'+S.ph.map(function(u,i){return '<div><img src="'+u+'" alt="Your photo '+(i+1)+'"><button onclick="rmP('+i+')" aria-label="Remove photo '+(i+1)+'">×</button></div>'}).join("")+'</div>';
+  return h+'<button class="btn" onclick="analyze()">'+(S.ph.length?'Use these photos':'Skip photos')+ic("arrow")+'</button><button class="btn link" onclick="go(1)">Back</button>'}
+ if(S.step==4)return h+'<h2>Where do we send your build?</h2><p class="sub">We text you the build and confirm your drop-off.</p>'+field("nm","Name","text",S.name,"First and last name","name")+field("ph","Mobile number","tel",S.phone,"("+String(B.phone).slice(2,5)+") 555-0123","tel")+field("em","Email","email",S.email,"For a copy of your build","email",1)+
+  '<label class="lbl" for="nt">Anything we should know? <span>(optional)</span></label><textarea id="nt" rows="2" maxlength="1000" placeholder="Color you want, rim style, when the noise started…">'+esc(S.note)+'</textarea>'+
+  '<label class="consent"><input type="checkbox" id="cs"'+(S.consent?' checked':'')+'><span>Text me my build, appointment reminders and updates from '+esc(B.name)+'. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Not required to get a quote. <a href="privacy.html" target="_blank" rel="noopener">Privacy &amp; text terms</a></span></label><input type="text" id="hp" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+  '<div class="err" id="err" role="alert"></div><button class="btn" onclick="lead()">See my build'+ic("arrow")+'</button><button class="btn link" onclick="go(needsPhotos()?3:1)">Back</button>';
+ return h+buildView()}
+function next(){go(needsPhotos()?3:4)}
+
+function buildView(){var t=total(),dep=deposit(),again='<button class="btn link" onclick="restart()">Start a new build</button>',done=S.booked||S.later,h='';
+ h+='<div class="total"><span class="tag">YOUR BUILD</span><div class="price">'+totalText(t)+'</div><div class="meta">'+S.cart.length+' item'+(S.cart.length==1?'':'s')+' · '+esc(vehicleText())+(qtime()?' · built in '+qtime():'')+'</div></div>';
+ h+='<div class="items">'+S.cart.map(function(c){var s=SVC[c.service],q=P.quoteItem(s,c.answers,S.body);
+  return '<div class="item"><div class="ico">'+ic(s.icon)+'</div><div><b>'+esc(P.itemShort(s,c.answers))+'</b><small>'+esc(P.answerLabels(s,c.answers).join(" · ")||s.name)+'</small></div><div><div class="pr'+(q.mode=="inspect"?' insp':'')+'">'+P.priceText(q)+'</div>'+(done?'':'<div class="act"><button onclick="openService(\''+c.service+'\','+c.key+')">Edit</button><button onclick="removeItem('+c.key+')" aria-label="Remove '+esc(P.itemShort(s,c.answers))+'">Remove</button></div>')+'</div></div>'}).join("")+'</div>';
+ if(t.open||t.inspect)h+='<div class="note">'+(t.open?'“+” means some items have a starting price; the shop confirms the final number. ':'')+(t.inspect?t.inspect+' item'+(t.inspect==1?' gets':'s get')+' a free inspection and a quote at the shop.':'')+'</div>';
+ if(!done)h+='<button class="btn alt" onclick="go(1)">'+ic("plus")+'Add another service</button>';
+ h+=aiBlock();
+ if(sendErr())h+=failBox();
+ if(done&&sendErr())return h+again;
+ if(done&&!sent())return h+'<div class="dep">'+ic("msg")+'<span>Sending your build…</span></div>'+again;
+ var l=LOC[S.loc];
+ if(S.booked)return h+'<div class="ok">'+ic("check")+'<span><b>You’re on the list, '+esc((S.name||"").split(" ")[0])+'.</b> Drop-off '+S.day+' at '+S.slot+' at our '+esc(l.name)+' shop, '+esc(l.address)+'. '+(dep?(isStripeLink(S.depositUrl)?'Pay your deposit to lock it in. We also texted you the link.':'We’ll text you to confirm and send your '+money(dep)+' deposit link.'):'We’ll text you to confirm.')+'</span></div>'+depositBlock(dep)+again;
+ if(S.later)return h+'<div class="ok">'+ic("msg")+'<span>Build sent. We’ll text it to '+esc(S.phone)+' and follow up.</span></div>'+again;
+ var D=openDays().map(dl);
+ h+='<div class="q">Which shop?</div><div class="chips">'+B.locations.map(function(x){var on=S.loc==x.id;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="setLoc(\''+x.id+'\')">'+esc(x.name)+'<small>'+esc(hoursText(x))+'</small></button>'}).join("")+'</div>';
+ h+='<div class="q">Drop-off day</div><div class="days">'+D.map(function(d){var on=S.day==d;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="pickDay(\''+d+'\')">'+d+'</button>'}).join("")+'</div>';
+ if(S.day)h+='<div class="q">Drop-off time <span>· we confirm by text</span></div><div class="chips">'+slotsFor(S.day).map(function(t){var on=S.slot==t;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="pickSlot(\''+t+'\')">'+t+'</button>'}).join("")+'</div>';
+ h+=dep?'<div class="dep">'+ic("card")+'<span><b>'+money(dep)+' deposit</b> holds your spot for the '+esc(listJoin(S.cart.map(function(c){return SVC[c.service]}).filter(function(v,i,l){return v&&v.deposit&&l.indexOf(v)===i}).map(function(v){return v.short.toLowerCase()}))||'bigger work')+'. You pay it securely through Stripe right after you request your time.</span></div>':'<div class="dep">'+ic("info")+'<span>No deposit needed. Pay when the work is done.</span></div>';
+ return h+'<div class="err" id="err" role="alert"></div><button class="btn" onclick="book()"'+(S.cart.length?'':' disabled')+'>'+(dep?'Request this drop-off ('+money(dep)+' deposit)':'Request this drop-off')+'</button><button class="btn alt" onclick="textLater()">'+ic("msg")+'Not ready? Text me this build</button>'+again}
+
+/* Only Stripe checkout links are ever shown as payment links. */
+function isStripeLink(u){return /^https:\/\/checkout\.stripe\.com\//.test(String(u||""))}
+/* After booking: the Stripe button (live), or what it will do (demo mode, no dead link). */
+function depositBlock(dep){if(!dep)return "";
+ if(isStripeLink(S.depositUrl))return '<a class="btn" href="'+esc(S.depositUrl)+'">'+ic("card")+'Pay '+money(dep)+' deposit</a><div class="note center">Secure checkout by Stripe. Card details never touch this site.</div>';
+ if(B.demo)return '<button class="btn" disabled>'+ic("card")+'Pay '+money(dep)+' deposit</button><div class="note center">Demo: in the live version this opens a secure Stripe checkout, and the shop sees the deposit marked paid.</div>';
+ return ""}
+/* Message for a customer coming back from Stripe (?deposit=paid / cancelled). */
+function depositNotice(search){var d=new URLSearchParams(search||"").get("deposit");
+ return d=="paid"?"Deposit received. You’re locked in, and we’ll text you a confirmation.":d=="cancelled"?"No charge was made. You can pay any time with the link we texted you.":""}
+/* Slideshow: every gallery photo in order (a car's extra photos right after it), opened at the one tapped. */
+var LB={list:[],i:0,back:null};
+function lbList(){var l=[];(B.photos||[]).forEach(function(p,g){[p.file].concat(p.more||[]).forEach(function(f,k){l.push({file:f,cap:p.caption,g:g,video:k?"":p.video||""})})});return l}
+function lbOpen(g){LB.list=lbList();LB.i=Math.max(0,LB.list.findIndex(function(x){return x.g==g}));LB.back=document.activeElement;$("#lightbox").hidden=false;document.body.style.overflow="hidden";lbShow();$("#lightbox .lb-close").focus()}
+/* A video item plays in the slideshow with sound (the tap that opened it allows that); if the phone refuses, it plays muted. */
+function lbShow(){var x=LB.list[LB.i],b=$("#lightbox"),im=b.querySelector("img"),v=b.querySelector("video");
+ v.pause();
+ if(x.video){im.hidden=true;im.removeAttribute("src");v.hidden=false;v.poster="photos/"+x.file;v.setAttribute("aria-label",x.cap);v.src=x.video;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(function(){})})}
+ else{v.hidden=true;v.removeAttribute("src");v.load();im.hidden=false;im.src="photos/"+x.file;im.alt=x.cap}
+ b.querySelector(".lb-cap").textContent=x.cap;b.querySelector(".lb-count").textContent=(LB.i+1)+" / "+LB.list.length;
+ var nx=LB.list[(LB.i+1)%LB.list.length];if(nx)(new Image()).src="photos/"+nx.file}
+function lbGo(d){if(!LB.list.length)return;LB.i=(LB.i+d+LB.list.length)%LB.list.length;lbShow()}
+function lbClose(){var v=$("#lightbox video");v.pause();v.removeAttribute("src");v.load();$("#lightbox").hidden=true;document.body.style.overflow="";if(LB.back&&LB.back.focus)LB.back.focus()}
+document.addEventListener("keydown",function(e){if($("#lightbox").hidden)return;if(e.key=="Escape")lbClose();else if(e.key=="ArrowRight")lbGo(1);else if(e.key=="ArrowLeft")lbGo(-1)});
+(function(){var x0=null,b=document.getElementById("lightbox");if(!b)return;
+ b.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+ b.addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)lbGo(dx<0?1:-1);x0=null});
+ b.addEventListener("click",function(e){if(e.target===b)lbClose()})})();
+function cartBar(){var b=$("#bar");if(!S.cart.length||S.step>=4||S.busy){b.classList.remove("show");return}
+ var t=total();b.innerHTML='<div class="in"><div class="sum"><b>'+totalText(t)+'</b><span>'+S.cart.length+' in your build · '+esc(P.buildSummary(items()))+'</span></div><button class="btn" onclick="next()">'+ic("cart")+'Review</button></div>';b.classList.add("show")}
+function render(){$("#app").innerHTML=cust();cartBar()}
+render();
+/* Netlify's free plan adds a "Powered by Netlify" badge pinned to the bottom of the screen. Keep the build bar,
+   slideshow and footer above it (--badge = how much of the bottom it covers), so it never sits on a button. */
+(function(){function fit(){var f=document.getElementById("nl-badge-frame"),h=0;if(f){var r=f.getBoundingClientRect();if(r.height&&getComputedStyle(f).display!="none")h=Math.max(0,Math.ceil(innerHeight-r.top))}document.documentElement.style.setProperty("--badge",h+"px")}
+ fit();addEventListener("resize",fit);if(window.MutationObserver)new MutationObserver(fit).observe(document.body,{childList:true});setTimeout(fit,1500)})();
+(function(){var n=depositNotice(location.search);if(!n)return;var d=document.createElement("div");d.className=/paid/.test(location.search)?"ok":"dep";d.style.cssText="max-width:760px;margin:0 auto 16px";d.innerHTML=ic(/paid/.test(location.search)?"check":"info")+"<span>"+esc(n)+"</span>";$("#app").parentNode.insertBefore(d,$("#app"));setTimeout(function(){d.scrollIntoView({block:"center"})},50);})();
+</script>
+</body>
+</html>
