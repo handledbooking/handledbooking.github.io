@@ -97,7 +97,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const STATUSES = ["new", "contacted", "booked", "completed", "lost"];
 const ADDON = { pet: "Pet hair", stain: "Stains", odor: "Odor", clay: "Clay / decon", head: "Headlights" };
-const KIND = { owner_alert: "New-quote alert to you", owner_deposit: "Deposit-paid alert to you", deposit_link: "Deposit link to customer", deposit_paid: "Deposit receipt to customer", owner_booked: "Booking alert to you", owner_reply_forward: "Reply forwarded to you", estimate: "Estimate text", booking_confirm: "Booking confirmation", followup_1d: "Follow-up (1 day)", followup_3d: "Follow-up (3 days)", reminder: "Appointment reminder", review_request: "Thank-you + review request", reply: "Customer replied", opt_out: "Customer opted out (STOP)", opt_in: "Customer opted back in" };
+const KIND = { owner_alert: "New-quote alert to you", owner_deposit: "Deposit-paid alert to you", deposit_link: "Deposit link to customer", deposit_paid: "Deposit receipt to customer", owner_booked: "Booking alert to you", owner_reply_forward: "Reply forwarded to you", estimate: "Estimate text", booking_confirm: "Booking confirmation", followup_1d: "Follow-up (1 day)", followup_3d: "Follow-up (3 days)", reminder: "Appointment reminder", review_request: "Thank-you + review request", comeback: "Come-back text", reply: "Customer replied", opt_out: "Customer opted out (STOP)", opt_in: "Customer opted back in" };
 // Only Stripe checkout links are ever shown as payment links.
 const isStripeLink = (u) => /^https:\/\/checkout\.stripe\.com\//.test(String(u || ""));
 const when = (d) => new Date(d).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -177,10 +177,11 @@ function summary(r) {
   return [
     `${r.month} results, ${B.name} instant quotes:`,
     `- ${r.quotes} quote requests (typical time to quote: ${secs(r.median_quote_seconds)})`,
-    `- ${r.booked} booked (${pct(r.booked, r.quotes)} of quotes)`,
+    `- ${r.booked} booked (${pct(r.booked, r.quotes)} of quotes)${r.booked_value ? `, about ${money(r.booked_value)}` : ""}`,
     `- ${r.jobs_completed} jobs completed: ${money(r.revenue)}${r.jobs_missing_price ? ` (${r.jobs_missing_price} still need${r.jobs_missing_price === 1 ? "s" : ""} a final price)` : ""}`,
     `- ${r.won_after_followup} booked after an automatic follow-up text`,
     `- ${r.review_requests} Google review requests sent`,
+    r.comeback_texts ? `- ${r.comeback_texts} come-back texts sent, ${r.won_after_comeback} booked again` : null,
     top ? `- Top source: ${top.source} (${top.quotes} quotes, ${top.booked} booked)` : null,
   ].filter(Boolean).join("\n");
 }
@@ -199,10 +200,12 @@ async function results() {
       <div class="stat hero"><b>${money(r.revenue) || "$0"}</b><span>Revenue from completed jobs</span><small>${r.jobs_completed} job${r.jobs_completed === 1 ? "" : "s"}${r.average_job ? ` · avg ${money(r.average_job)}` : ""}</small></div>
       <div class="stat"><b>${r.quotes}</b><span>Quote requests</span><small>${r.quotes_with_photos} with photos</small></div>
       <div class="stat"><b>${r.booked}</b><span>Booked</span><small>${pct(r.booked, r.quotes)} of quotes · ${r.lost} lost</small></div>
+      ${r.booked_value != null ? `<div class="stat hero"><b>${money(r.booked_value) || "$0"}</b><span>Booked this month</span><small>about, from final or quoted prices${r.booked_unpriced ? ` · ${r.booked_unpriced} priced at the shop` : ""}</small></div>` : ""}
       <div class="stat"><b>${secs(r.median_quote_seconds)}</b><span>Typical time to quote</span><small>customer starts to price</small></div>
       <div class="stat hero"><b>${r.won_after_followup}</b><span>Booked after a follow-up text</span><small>${money(r.won_after_followup_revenue) || "$0"} completed so far</small></div>
       <div class="stat"><b>${money(r.booked_upcoming_value) || "$0"}</b><span>Booked, coming up</span><small>estimated, all upcoming jobs</small></div>
       <div class="stat"><b>${r.review_requests}</b><span>Review requests sent</span><small>${r.customer_replies} customer replies</small></div>
+      ${r.comeback_texts || r.won_after_comeback ? `<div class="stat hero"><b>${r.won_after_comeback}</b><span>Booked again after a come-back text</span><small>${r.comeback_texts} sent this month</small></div>` : ""}
     </div>
     <div class="two">
       <div class="card"><div class="q" style="margin-top:0">Where quotes came from</div>${table(r.by_source, [["Source", (x) => esc(x.source)], ["Quotes", (x) => x.quotes], ["Booked", (x) => `${x.booked} (${pct(x.booked, x.quotes)})`]])}</div>
@@ -274,6 +277,7 @@ async function detail(id) {
     <div class="row"><span>Came from</span><span>${esc(l.source || "—")}</span></div>
     <div class="q">Set or change appointment</div><div class="appt"><input type="date" id="adt" value="${esc(l.appointment_date || "")}"><input type="text" id="asl" placeholder="Time, e.g. 2:00 PM" value="${esc(l.appointment_slot || "")}"><button class="btn sm" id="asv">Save</button></div>
     <div class="small mut" id="amsg">${l.sms_consent && !l.sms_opted_out ? "The customer gets a reminder text at 5 PM the day before." : "No reminder text: this customer didn't agree to texts."}</div>
+    ${l.marketing_consent && l.comeback_months ? `<div class="small mut">Come-back text: goes out ${l.comeback_months} month${l.comeback_months === 1 ? "" : "s"} after you mark this job completed.</div>` : ""}
     <div class="q">Final price charged</div><div class="appt"><input type="number" id="fp" min="0" max="99999" step="1" inputmode="decimal" placeholder="e.g. 260" value="${esc(l.final_price ?? "")}"><button class="btn sm" id="fps">Save price</button></div>
     <div class="small" id="fpm">${l.status === "completed" && l.final_price == null ? `<b style="color:var(--warn)">Add the final price so this job counts in your Results.</b>` : `<span class="mut">Counts toward Results once the job is marked completed.</span>`}</div>
     ${l.note ? `<div class="q">Customer note</div><div class="ai">${esc(l.note)}</div>` : ""}

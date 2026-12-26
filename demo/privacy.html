@@ -43,6 +43,7 @@ ul{padding-left:20px}
 <h2>Text message terms</h2>
 <ul>
 <li><b>What you get:</b> your estimate, replies about your request, appointment confirmations and reminders, up to two follow-ups about your estimate, and a thank-you with a review link after your visit.</li>
+<li id="cb" hidden><b>Come-back texts:</b> if you tick the separate box for them, one automated marketing text some months after a finished visit, when you may be due again. You don't need to agree to buy anything.</li>
 <li><b>How you agree:</b> by ticking the text-message box on our quote form. Agreeing is not required to get a quote or to buy any service.</li>
 <li><b>Frequency:</b> varies, usually 1 to 6 messages per request.</li>
 <li><b>Cost:</b> message and data rates may apply.</li>
@@ -64,7 +65,7 @@ function all(c,v){document.querySelectorAll(c).forEach(function(e){e.textContent
 function links(c,href,v){document.querySelectorAll(c).forEach(function(e){var a=document.createElement("a");a.href=href;a.textContent=v;e.replaceWith(a)})}
 all(".bn",B.name);all(".ln",B.legalName||B.name);all(".loc",B.locations.map(function(l){return l.name+": "+l.address}).join(" · "));
 links(".ph","tel:"+B.phone,B.phoneDisplay);links(".em","mailto:"+B.email,B.email);
-document.getElementById("logo").src=B.logo;document.title=B.name+" · Privacy Policy & Text Message Terms";
+document.getElementById("logo").src=B.logo;if(B.services.some(function(s){return s.comeBackMonths}))document.getElementById("cb").hidden=false;document.title=B.name+" · Privacy Policy & Text Message Terms";
 })();
 </script>
 </body>

@@ -237,7 +237,7 @@ html.lenis,html.lenis body{height:auto}
 
 <main>
 <div class="hero"><div class="bg" id="hero-bg" style="background-image:url('photos/hero.svg')"></div><div class="wrap">
-  <div class="eyebrow" id="eyebrow">Atlanta · Sample shop</div>
+  <div class="eyebrow" id="eyebrow">Your City · Sample shop</div>
   <h1 id="headline">Your shop.<span>Booked online.</span></h1>
   <p id="intro">This is a sample booking page from Handled. Tap any service, add your car and see the price, then pick a time. Prices are examples; your page uses your menu.</p>
   <div class="chips-row" id="trust"></div>
@@ -358,7 +358,7 @@ function hoursText(l){var D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],open=[],
 /* ---------- State ---------- */
 var STEPS=["Build","Details","Photos","Contact","Your build"],S=null,KEY=0;
 function fresh(){return{step:1,cart:[],draft:null,body:"Car",vehicle:"",loc:B.locations[0].id,note:"",ph:[],files:[],shrunk:null,ai:null,aiErr:"",busy:false,
- name:"",phone:"",email:"",consent:false,day:null,slot:null,booked:false,later:false,t0:0,t1:0,leadId:0,leadToken:"",saving:false,saveErr:"",pending:null,failed:null,updErr:"",updBusy:false,bot:""}}
+ name:"",phone:"",email:"",consent:false,again:false,day:null,slot:null,booked:false,later:false,t0:0,t1:0,leadId:0,leadToken:"",saving:false,saveErr:"",pending:null,failed:null,updErr:"",updBusy:false,bot:""}}
 S=fresh();
 function items(){return S.cart.map(function(c){return{service:SVC[c.service],answers:c.answers}})}
 function total(){return P.quoteBuild(items(),S.body)}
@@ -435,7 +435,7 @@ function aiBlock(){if(S.aiErr)return '<div class="dep">'+ic("info")+'<span>'+esc
 
 /* ---------- Contact ---------- */
 function field(id,lab,type,val,ph,ac,opt){return '<label class="lbl" for="'+id+'">'+lab+(opt?' <span>(optional)</span>':'')+'</label><input type="'+type+'" id="'+id+'" placeholder="'+ph+'" autocomplete="'+ac+'"'+(type=="tel"?' inputmode="tel"':'')+' value="'+esc(val)+'">'}
-function lead(){var n=$("#nm").value.trim(),p=$("#ph").value.trim(),em=$("#em").value.trim(),e=$("#err");S.email=em;S.consent=$("#cs").checked;S.note=$("#nt").value.trim();
+function lead(){var n=$("#nm").value.trim(),p=$("#ph").value.trim(),em=$("#em").value.trim(),e=$("#err");S.email=em;S.consent=$("#cs").checked;S.again=!!($("#cb")&&$("#cb").checked);S.note=$("#nt").value.trim();
  if(!n||!p){e.textContent="Add your name and mobile number so we can send your build.";return}
  var dg=p.replace(/\D/g,"");if(!(dg.length==10||(dg.length==11&&dg[0]=="1"))){e.textContent="Enter a 10-digit US mobile number.";$("#ph").focus();return}
  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){e.textContent="That email address doesn’t look right.";$("#em").focus();return}
@@ -464,7 +464,7 @@ function failBox(){var l=LOC[S.loc];return '<div class="dep" style="border-color
 function buildNote(){return (S.note?S.note+"\n\n":"")+"Build:\n"+S.cart.map(function(c){var s=SVC[c.service];return "- "+s.name+": "+P.answerLabels(s,c.answers).join(", ")+" · "+P.priceText(P.quoteItem(s,c.answers,S.body))}).join("\n")}
 function saveLead(bot){if(!online()||S.leadId||S.saving)return;S.bot=bot;S.saving=true;var me=S,t=total(),first=S.cart[0];
  var photos=S.shrunk?Promise.resolve(S.shrunk):Promise.all(S.files.map(shrink)).then(function(ps){return S.shrunk=ps.filter(Boolean)});
- photos.then(function(ps){return postRetry(LEAD_API,{action:"create",photos:ps,lead:{company:bot||"",name:S.name,phone:S.phone,email:S.email,sms_consent:S.consent,
+ photos.then(function(ps){return postRetry(LEAD_API,{action:"create",photos:ps,lead:{company:bot||"",name:S.name,phone:S.phone,email:S.email,sms_consent:S.consent,marketing_consent:S.again,services:serviceIds(),
   service:first?first.service:"",service_name:P.buildSummary(items()),vehicle_make:"",vehicle_body:S.body,vehicle_model:S.vehicle,condition:"Normal",addons:[],area:"",address:"",note:buildNote(),
   estimate_low:t.lo||null,estimate_high:t.lo?t.hi:null,custom_quote:t.open||t.inspect>0,deposit:deposit()||null,ai_report:aiOk()?S.ai:null,quote_seconds:S.t0&&S.t1?Math.max(1,Math.round((S.t1-S.t0)/1000)):null,maintenance:"None",source:source()}})})
  .then(function(j){if(S!==me)return;S.saving=false;S.leadId=j.id;S.leadToken=j.token;S.saveErr="";if(S.pending){var p=S.pending;S.pending=null;updateLead(p)}else render()})
@@ -474,8 +474,11 @@ function updateLead(patch){if(!online())return;if(!S.leadId){S.pending=Object.as
  .then(function(j){if(S!==me)return;S.updBusy=false;if(j&&isStripeLink(j.deposit_url))S.depositUrl=j.deposit_url;render()})
  .catch(function(err){if(S!==me)return;S.updBusy=false;S.failed=Object.assign({},S.failed||{},patch);S.updErr=err.message||"Request failed";render()})}
 function textLater(){S.later=true;render();updateLead({wants_text_later:true,area:LOC[S.loc].name})}
+function serviceIds(){return S.cart.map(function(c){return c.service})}
+/* Come-back texts are marketing, so they get their own box, never ticked for the customer. Shown only when the build has a service with comeBackMonths. */
+function comesBack(){return S.cart.some(function(c){return SVC[c.service].comeBackMonths})}
 /* The build as saved on the lead. Sent again whenever the customer changes the build after saving it. */
-function buildPatch(){var t=total();return{service_name:P.buildSummary(items()),note:buildNote(),estimate_low:t.lo||null,estimate_high:t.lo?t.hi:null,custom_quote:t.open||t.inspect>0,deposit:deposit()||null}}
+function buildPatch(){var t=total();return{services:serviceIds(),service_name:P.buildSummary(items()),note:buildNote(),estimate_low:t.lo||null,estimate_high:t.lo?t.hi:null,custom_quote:t.open||t.inspect>0,deposit:deposit()||null}}
 function syncBuild(){if(S.cart.length&&(S.leadId||S.saving||S.saveErr))updateLead(buildPatch())}
 function book(){if(!S.cart.length){go(1);return}if(!S.day||!S.slot){$("#err").textContent="Pick a day and a drop-off time first.";return}
  S.booked=true;render();var d=openDays().filter(function(x){return dl(x)==S.day})[0];
@@ -526,7 +529,9 @@ function cust(){var h=bar();
   return h+'<button class="btn" onclick="analyze()">'+(S.ph.length?'Use these photos':'Skip photos')+ic("arrow")+'</button><button class="btn link" onclick="go(1)">Back</button>'}
  if(S.step==4)return h+'<h2>Where do we send your build?</h2><p class="sub">We text you the build and confirm your drop-off.</p>'+field("nm","Name","text",S.name,"First and last name","name")+field("ph","Mobile number","tel",S.phone,"("+String(B.phone).slice(2,5)+") 555-0123","tel")+field("em","Email","email",S.email,"For a copy of your build","email",1)+
   '<label class="lbl" for="nt">Anything we should know? <span>(optional)</span></label><textarea id="nt" rows="2" maxlength="1000" placeholder="Color you want, rim style, when the noise started…">'+esc(S.note)+'</textarea>'+
-  '<label class="consent"><input type="checkbox" id="cs"'+(S.consent?' checked':'')+'><span>Text me my build, appointment reminders and updates from '+esc(B.name)+'. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Not required to get a quote. <a href="privacy.html" target="_blank" rel="noopener">Privacy &amp; text terms</a></span></label><input type="text" id="hp" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+  '<label class="consent"><input type="checkbox" id="cs"'+(S.consent?' checked':'')+'><span>Text me my build, appointment reminders and updates from '+esc(B.name)+'. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Not required to get a quote. <a href="privacy.html" target="_blank" rel="noopener">Privacy &amp; text terms</a></span></label>'+
+  (comesBack()?'<label class="consent"><input type="checkbox" id="cb"'+(S.again?' checked':'')+'><span>Also text me when I’m due to come back. These are automated marketing texts from '+esc(B.name)+'. Not required to buy anything. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>':'')+
+  '<input type="text" id="hp" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'+
   '<div class="err" id="err" role="alert"></div><button class="btn" onclick="lead()">See my build'+ic("arrow")+'</button><button class="btn link" onclick="go(needsPhotos()?3:1)">Back</button>';
  return h+buildView()}
 function next(){go(needsPhotos()?3:4)}

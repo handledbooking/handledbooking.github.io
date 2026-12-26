@@ -66,7 +66,7 @@ globalThis.BUSINESS = {
   deposit: { percent: 25, minimum: 75 },
 
   services: [
-    { id: "oil", name: "Oil change", short: "Oil change", icon: "wrench", image: "photos/oil.svg", mode: "instant", price: 0, flat: true,
+    { id: "oil", name: "Oil change", short: "Oil change", icon: "wrench", image: "photos/oil.svg", mode: "instant", price: 0, flat: true, comeBackMonths: 5,
       blurb: "Oil, filter and a quick safety check.",
       questions: [
         { id: "oil", label: "Oil type", options: [
@@ -112,7 +112,7 @@ globalThis.BUSINESS = {
           { id: "four", label: "4 wheel", add: 109, short: "4-wheel alignment" } ] },
       ] },
 
-    { id: "detail", name: "Detailing", short: "Detail", icon: "wash", image: "photos/detail.svg", mode: "instant", price: 0, sizeScaled: true,
+    { id: "detail", name: "Detailing", short: "Detail", icon: "wash", image: "photos/detail.svg", mode: "instant", price: 0, sizeScaled: true, comeBackMonths: 4,
       blurb: "Hand wash to full detail.",
       questions: [
         { id: "pkg", label: "Package", options: [
