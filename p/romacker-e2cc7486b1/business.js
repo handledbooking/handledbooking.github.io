@@ -293,7 +293,7 @@ globalThis.BUSINESS = {
    "name": "Interior only",
    "short": "Interior detail",
    "icon": "wash",
-   "image": "photos/interior.svg",
+   "image": "photos/interior.jpg",
    "mode": "inspect",
    "price": 0,
    "photosHelp": true,
@@ -399,7 +399,38 @@ globalThis.BUSINESS = {
    ]
   }
  ],
- "photos": [],
+ "photos": [
+  {
+   "video": "videos/water-beading.mp4",
+   "file": "v-water-beading.jpg",
+   "caption": "Water rolling off a coated car"
+  },
+  {
+   "video": "videos/porsche-coating.mp4",
+   "file": "v-porsche-coating.jpg",
+   "caption": "Porsche Macan · ceramic coating"
+  },
+  {
+   "video": "videos/pickup-day.mp4",
+   "file": "v-pickup-day.jpg",
+   "caption": "Pickup day · 10-year coating"
+  },
+  {
+   "video": "videos/driveway-detail.mp4",
+   "file": "v-driveway-detail.jpg",
+   "caption": "Inside and out, in the driveway"
+  },
+  {
+   "video": "videos/coating-599.mp4",
+   "file": "v-coating-599.jpg",
+   "caption": "What you get for $599"
+  },
+  {
+   "video": "videos/escalade.mp4",
+   "file": "v-escalade.jpg",
+   "caption": "Cadillac Escalade · ceramic coating"
+  }
+ ],
  "demo": true,
  "supabase": {
   "url": "",
