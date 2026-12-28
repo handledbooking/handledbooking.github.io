@@ -79,7 +79,7 @@ h1,h2,h3,.cond{font-family:var(--head);text-transform:uppercase;letter-spacing:.
 .svc:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,12,15,.96) 0%,rgba(13,12,15,.9) 42%,rgba(13,12,15,.45) 66%,rgba(13,12,15,.05));z-index:1} /* fade sits on top of the photo, under the words */
 .svc .in{position:relative;z-index:2;padding:12px;flex:1;display:flex;flex-direction:column}
 .svc .in b{margin-top:auto;padding-top:10px} /* icon stays at the top, words and price sit at the bottom, so every tile lines up */
-.svc .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,68,187,.16);color:var(--pink);margin-bottom:8px}
+.svc .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--pink) 16%,transparent);color:var(--pink);margin-bottom:8px}
 .svc b{display:block;font-family:var(--head);font-size:21px;text-transform:uppercase;line-height:1.05}
 .svc small{display:block;color:#d9d6de;text-shadow:0 1px 3px #000;font-size:12.5px;line-height:1.35;margin-top:3px}
 .svc em{display:inline-block;font-style:normal;font-weight:700;font-size:13px;color:var(--pink);margin-top:6px}
@@ -89,7 +89,7 @@ h1,h2,h3,.cond{font-family:var(--head);text-transform:uppercase;letter-spacing:.
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--card2);padding:11px 15px;border-radius:12px;font-size:15px;min-height:46px;text-align:left;line-height:1.2}
 .chip small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.chip.on{border-color:var(--pink);background:rgba(255,68,187,.14);box-shadow:inset 0 0 0 1px var(--pink)}
+.chip.on{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 14%,transparent);box-shadow:inset 0 0 0 1px var(--pink)}
 .chip:disabled{opacity:.35;cursor:not-allowed}
 .live{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:14px 16px;border-radius:var(--r);background:#0f0e12;border:1px solid var(--line)}
 .live span{color:var(--muted);font-size:14px}.live b{font-family:var(--head);font-size:28px;color:var(--pink)}
@@ -121,7 +121,7 @@ input:focus,textarea:focus,.chip:focus-visible,.btn:focus-visible,.svc:focus-vis
 .combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:15;margin:0;padding:6px;list-style:none;background:var(--card2);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.5);max-height:320px;overflow:auto}
 .combo-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:9px;cursor:pointer;min-height:44px}
 .combo-list li small{color:var(--muted);font-size:12.5px;white-space:nowrap}
-.combo-list li.on,.combo-list li:hover{background:rgba(255,68,187,.16)}
+.combo-list li.on,.combo-list li:hover{background:color-mix(in srgb,var(--pink) 16%,transparent)}
 .veh{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0f0e12;margin-bottom:4px}
 .veh span{color:var(--muted);font-size:14px}
 
@@ -133,7 +133,7 @@ input:focus,textarea:focus,.chip:focus-visible,.btn:focus-visible,.svc:focus-vis
 .items{margin-top:18px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px;border-top:1px solid var(--line);background:var(--card2)}
 .item:first-child{border-top:0}
-.item .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,68,187,.14);color:var(--pink)}
+.item .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--pink) 14%,transparent);color:var(--pink)}
 .item b{display:block;font-size:15.5px}
 .item small{display:block;color:var(--muted);font-size:13px}
 .item .pr{text-align:right;font-weight:700;font-size:15px;white-space:nowrap}
@@ -181,7 +181,7 @@ section h2 em{font-style:normal;color:var(--pink)}
 #lightbox .lb-cap{margin-top:12px;font-weight:700;text-align:center}
 #lightbox .lb-count{color:var(--muted);font-size:13px;margin-top:2px}
 #lightbox button{position:absolute;border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:50%;width:48px;height:48px;font-size:24px;line-height:1;display:grid;place-items:center}
-#lightbox button:hover{background:rgba(255,68,187,.35)}
+#lightbox button:hover{background:color-mix(in srgb,var(--pink) 35%,transparent)}
 #lightbox .lb-close{top:12px;right:12px}
 #lightbox .lb-prev{left:12px;top:50%;transform:translateY(-50%)}
 #lightbox .lb-next{right:12px;top:50%;transform:translateY(-50%)}
@@ -205,7 +205,7 @@ section h2 em{font-style:normal;color:var(--pink)}
 .band div{display:inline-block;animation:mq 28s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
 footer{padding:32px 0 120px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-direction:column;gap:10px}
-footer img{height:22px;width:auto}
+footer img{height:22px;width:auto;align-self:flex-start}
 footer a{display:inline-block;padding:11px 0}
 footer{padding-bottom:calc(28px + var(--badge,0px))}
 #app{scroll-margin-top:76px}
@@ -323,30 +323,33 @@ var ICONS={
 function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||ICONS.bolt)+'</svg>'}
 var SVC={};B.services.forEach(function(s){SVC[s.id]=s});
 var LOC={};B.locations.forEach(function(l){LOC[l.id]=l});
+/* A location marked mobile: true means the shop comes to the customer: the page asks where the car is instead of saying "drop-off". */
+var ANYMOB=B.locations.some(function(l){return l.mobile}),ALLMOB=B.locations.every(function(l){return l.mobile}),INSPECT=B.inspectText||"Free inspection";
+function mob(){return !!LOC[S.loc].mobile}
 
 /* ---------- Brand the page from business.js ---------- */
 /* Small copies of the photos (photos/sm/, 640px) for tiles, cards and the gallery; the hero keeps the full size. */
 function listJoin(l){return l.length<2?(l[0]||""):l.slice(0,-1).join(", ")+" or "+l[l.length-1]}
 function sm(p){return String(p||"").replace(/^photos\//,"photos/sm/")}
 (function brand(){var c=B.colors||{},r=document.documentElement.style;
- [["bg","--bg"],["card","--card"],["line","--line"],["pink","--pink"],["red","--red"],["text","--text"],["muted","--muted"]].forEach(function(x){if(c[x[0]])r.setProperty(x[1],c[x[0]])});
+ [["bg","--bg"],["card","--card"],["card2","--card2"],["line","--line"],["pink","--pink"],["red","--red"],["text","--text"],["muted","--muted"]].forEach(function(x){if(c[x[0]])r.setProperty(x[1],c[x[0]])});
  $("#logo-img").src=B.logo;$("#foot-logo").src=B.logo;$("#foot-logo").alt=B.name;
  $("#call").href="tel:"+B.phone;$("#call").innerHTML=ic("phone")+'<span>'+B.phoneDisplay+'</span>';
  $("#hero-bg").style.backgroundImage="url('"+B.heroPhoto+"')";
  $("#eyebrow").innerHTML=ic("pin")+esc(B.locations.map(function(l){return l.name}).concat(B.area?[B.area]:[]).join(" · "));
  $("#headline").innerHTML=esc(B.headline[0])+'<span>'+esc(B.headline[1])+'</span>';
  $("#intro").textContent=B.intro;
- $("#trust").innerHTML=['<span class="pill">'+ic("bolt")+'Instant prices</span>','<span class="pill">'+ic("pin")+(B.locations.length>1?B.locations.length+' '+esc(B.area?B.area+' ':'')+'locations':esc(B.locations[0].name))+'</span>',B.hoursPill?'<span class="pill">'+ic("clock")+esc(B.hoursPill)+'</span>':''].join("");
+ $("#trust").innerHTML=['<span class="pill">'+ic("bolt")+'Instant prices</span>','<span class="pill">'+ic("pin")+(ANYMOB?(ALLMOB?'We come to you':'At the shop or your place'):B.locations.length>1?B.locations.length+' '+esc(B.area?B.area+' ':'')+'locations':esc(B.locations[0].name))+'</span>',B.hoursPill?'<span class="pill">'+ic("clock")+esc(B.hoursPill)+'</span>':''].join("");
  var so=B.socials||{};$("#soc").innerHTML=["instagram","tiktok","facebook"].filter(function(k){return so[k]}).map(function(k){return '<a href="'+so[k]+'" target="_blank" rel="noopener" aria-label="'+k+'">'+ic(k)+'</a>'}).join("");
  var band=B.slogan+" · "+B.services.map(function(s){return s.short}).join(" · ")+" · ";$("#band").textContent=band+band;
  /* "Recent builds" only when the shop has photos; the locations heading fits one shop or several. */
  if(!(B.photos||[]).length)$("#gal-sec").hidden=true;
- var nl=B.locations.length;$("#locs-h").innerHTML=nl>1?(["","","Two","Three","Four","Five"][nl]||nl)+' shops. <em>One crew.</em>':'Come <em>see us</em>';
+ var nl=B.locations.length;$("#locs-h").innerHTML=ALLMOB?'We come <em>to you</em>':ANYMOB?'Our shop <em>or your place</em>':nl>1?(["","","Two","Three","Four","Five"][nl]||nl)+' shops. <em>One crew.</em>':'Come <em>see us</em>';
  $("#gal").innerHTML=(B.photos||[]).map(function(p,i){var n=1+(p.more||[]).length;return '<button type="button" onclick="lbOpen('+i+')" aria-label="'+(p.video?'Play video: ':'Open slideshow: ')+esc(p.caption)+'"><img src="photos/sm/'+p.file+'" alt="" loading="lazy">'+(p.video?'<span class="play" aria-hidden="true"></span>':n>1?'<span class="more">'+n+' photos</span>':'')+'<span class="cap">'+esc(p.caption)+'</span></button>'}).join("");
- $("#locs").innerHTML=B.locations.map(function(l,i){return '<div class="loc"><div class="img" style="background-image:url(\''+sm(l.photo||B.shopPhoto)+'\')"></div><div class="in"><h3>'+esc(l.name)+'</h3><p>'+ic("pin")+' '+esc(l.address)+'</p><p>'+ic("clock")+' '+esc(hoursText(l))+'</p><div class="row"><a href="tel:'+l.phone+'">'+ic("phone")+esc(l.phoneDisplay)+'</a><a href="'+l.map+'" target="_blank" rel="noopener">'+ic("pin")+'Directions</a></div></div></div>'}).join("");
- $("#foot-legal").textContent=B.legalName+" · "+B.locations.map(function(l){return l.address}).join(" · ")+" · © "+new Date().getFullYear();
+ $("#locs").innerHTML=B.locations.map(function(l,i){return '<div class="loc"><div class="img" style="background-image:url(\''+sm(l.photo||B.shopPhoto)+'\')"></div><div class="in"><h3>'+esc(l.name)+'</h3><p>'+ic("pin")+' '+esc(l.address)+'</p><p>'+ic("clock")+' '+esc(hoursText(l))+'</p><div class="row"><a href="tel:'+l.phone+'">'+ic("phone")+esc(l.phoneDisplay)+'</a>'+(l.mobile?'':'<a href="'+l.map+'" target="_blank" rel="noopener">'+ic("pin")+'Directions</a>')+'</div></div></div>'}).join("");
+ $("#foot-legal").textContent=B.legalName+" · "+B.locations.filter(function(l){return ALLMOB||!l.mobile}).map(function(l){return l.address}).join(" · ")+" · © "+new Date().getFullYear();
 })();
-function hm(h){var ap=h>=12?"PM":"AM",x=h%12||12;return x+(Math.round(h%1*60)?":"+String(Math.round(h%1*60)).padStart(2,"0"):":00")+" "+ap}
+function hm(h){var ap=h>=12?"PM":"AM",x=Math.floor(h)%12||12;return x+(Math.round(h%1*60)?":"+String(Math.round(h%1*60)).padStart(2,"0"):":00")+" "+ap}
 function hoursText(l){var D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],open=[],i;for(i=1;i<=7;i++){var d=i%7;if(l.hours[d])open.push(d)}
  /* Runs of days in a row with the same hours: "Mon–Fri 9–7 · Sat 8–6". Odd patterns fall back to "See hours". */
  var t=function(h){return hm(h[0]).replace(":00","")+"–"+hm(h[1]).replace(":00","")},runs=[];
@@ -357,7 +360,7 @@ function hoursText(l){var D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],open=[],
 
 /* ---------- State ---------- */
 var STEPS=["Build","Details","Photos","Contact","Your build"],S=null,KEY=0;
-function fresh(){return{step:1,cart:[],draft:null,body:"Car",vehicle:"",loc:B.locations[0].id,note:"",ph:[],files:[],shrunk:null,ai:null,aiErr:"",busy:false,
+function fresh(){return{step:1,cart:[],draft:null,body:"Car",vehicle:"",loc:B.locations[0].id,addr:"",note:"",ph:[],files:[],shrunk:null,ai:null,aiErr:"",busy:false,
  name:"",phone:"",email:"",consent:false,again:false,day:null,slot:null,booked:false,later:false,t0:0,t1:0,leadId:0,leadToken:"",saving:false,saveErr:"",pending:null,failed:null,updErr:"",updBusy:false,bot:""}}
 S=fresh();
 function items(){return S.cart.map(function(c){return{service:SVC[c.service],answers:c.answers}})}
@@ -365,12 +368,12 @@ function total(){return P.quoteBuild(items(),S.body)}
 function needsPhotos(){return S.cart.some(function(c){return SVC[c.service].photosHelp})}
 function money(n){return P.money(n)}
 /* How the whole build's price reads. Never "$0": an inspection-only build says so. */
-function totalText(t){if(!t.lo&&!t.open)return t.inspect?"Free inspection":"$0";if(t.open&&t.lo==t.hi)return "From "+money(t.lo);if(t.lo==t.hi)return money(t.lo);return money(t.lo)+" – "+money(t.hi)+(t.open?"+":"")}
+function totalText(t){if(!t.lo&&!t.open)return t.inspect?INSPECT:"$0";if(t.open&&t.lo==t.hi)return "From "+money(t.lo);if(t.lo==t.hi)return money(t.lo);return money(t.lo)+" – "+money(t.hi)+(t.open?"+":"")}
 /* Deposit: B.deposit.percent of the priced items marked deposit:true, at least B.deposit.minimum (business.js). */
 function deposit(){var lo=0;S.cart.forEach(function(c){var s=SVC[c.service];if(!s.deposit)return;var q=P.quoteItem(s,c.answers,S.body);lo+=q.mode=="from"?q.from:q.lo});
  return lo?Math.max(B.deposit.minimum,P.r5(lo*B.deposit.percent/100)):0}
 /* Cheapest starting price for a service tile. */
-function startPrice(s){if(s.tileText)return esc(s.tileText);if(s.mode=="inspect")return "Free inspection";var best=null;
+function startPrice(s){if(s.tileText)return esc(s.tileText);if(s.mode=="inspect")return esc(INSPECT);var best=null;
  var q=(s.questions||[]).filter(function(q){return !q.multi&&q.options.some(function(o){return o.add})})[0];
  (q?q.options:[null]).forEach(function(o){var a={};if(o)a[q.id]=o.id;var r=P.quoteItem(s,a,"Car"),v=r.mode=="from"?r.from:r.lo;if(v&&(best==null||v<best))best=v});
  return best?"From "+money(best):"Get a quote"}
@@ -459,7 +462,7 @@ function postRetry(url,body,n){n=n||0;return post(url,body).catch(function(err){
 function sent(){return !online()||(S.leadId&&!S.pending&&!S.failed&&!S.updBusy)}
 function sendErr(){return S.saveErr||S.updErr}
 function retrySend(){if(S.saveErr){S.saveErr="";saveLead(S.bot)}else if(S.updErr){var p=S.failed;S.failed=null;S.updErr="";updateLead(p)}render()}
-function smsBody(){var t=total();return "Hi "+B.shortName+", this is "+S.name+". My build: "+P.buildSummary(items())+" for my "+vehicleText()+" ("+totalText(t)+")"+(S.booked?", drop-off "+S.day+" at "+S.slot+" at "+LOC[S.loc].name:"")+"."}
+function smsBody(){var t=total();return "Hi "+B.shortName+", this is "+S.name+". My build: "+P.buildSummary(items())+" for my "+vehicleText()+" ("+totalText(t)+")"+(S.booked?(mob()?", "+S.day+" at "+S.slot+", come to "+S.addr:", drop-off "+S.day+" at "+S.slot+" at "+LOC[S.loc].name):"")+"."}
 function failBox(){var l=LOC[S.loc];return '<div class="dep" style="border-color:var(--bad)" role="alert">'+ic("info")+'<span><b>Your request didn’t go through yet.</b> <button class="btn alt" style="margin:8px 0" onclick="retrySend()">Try again</button>Or <a href="sms:'+l.phone+'?body='+encodeURIComponent(smsBody())+'">text us your build</a> or <a href="tel:'+l.phone+'">call '+l.phoneDisplay+'</a>.</span></div>'}
 function buildNote(){return (S.note?S.note+"\n\n":"")+"Build:\n"+S.cart.map(function(c){var s=SVC[c.service];return "- "+s.name+": "+P.answerLabels(s,c.answers).join(", ")+" · "+P.priceText(P.quoteItem(s,c.answers,S.body))}).join("\n")}
 function saveLead(bot){if(!online()||S.leadId||S.saving)return;S.bot=bot;S.saving=true;var me=S,t=total(),first=S.cart[0];
@@ -480,9 +483,10 @@ function comesBack(){return S.cart.some(function(c){return SVC[c.service].comeBa
 /* The build as saved on the lead. Sent again whenever the customer changes the build after saving it. */
 function buildPatch(){var t=total();return{services:serviceIds(),service_name:P.buildSummary(items()),note:buildNote(),estimate_low:t.lo||null,estimate_high:t.lo?t.hi:null,custom_quote:t.open||t.inspect>0,deposit:deposit()||null}}
 function syncBuild(){if(S.cart.length&&(S.leadId||S.saving||S.saveErr))updateLead(buildPatch())}
-function book(){if(!S.cart.length){go(1);return}if(!S.day||!S.slot){$("#err").textContent="Pick a day and a drop-off time first.";return}
+function book(){if(!S.cart.length){go(1);return}if(mob()&&!/\d/.test(S.addr)){$("#err").textContent="Add the address where the car will be, so we know where to go.";$("#ad").focus();return}
+ if(!S.day||!S.slot){$("#err").textContent=mob()?"Pick a day and time first.":"Pick a day and a drop-off time first.";return}
  S.booked=true;render();var d=openDays().filter(function(x){return dl(x)==S.day})[0];
- updateLead({booked:true,area:LOC[S.loc].name,appointment_day:S.day,appointment_date:d?isoDay(d):undefined,appointment_slot:S.slot})}
+ updateLead({booked:true,area:LOC[S.loc].name,address:ANYMOB?(mob()?S.addr.trim():""):undefined,appointment_day:S.day,appointment_date:d?isoDay(d):undefined,appointment_slot:S.slot})}
 function qtime(){if(!S.t0||!S.t1)return "";var s=Math.max(1,Math.round((S.t1-S.t0)/1000)),m=Math.floor(s/60);return ((m?m+" min ":"")+(s%60||!m?s%60+" sec":"")).trim()}
 
 /* ---------- Rendering ---------- */
@@ -523,11 +527,11 @@ function cust(){var h=bar();
   h+='<h2>'+esc(s.name)+'</h2><p class="sub">'+esc(s.blurb)+'</p>';
   if(s.sizeScaled||s.needsModel||!S.cart.length||carPicks(s))h+=vehicleBlock(s.needsModel,!!s.sizeScaled);
   (s.questions||[]).forEach(function(x){h+='<div class="q">'+esc(x.label)+(x.multi?' <span>(pick any)</span>':'')+'</div>'+chipsQ(x,S.draft.answers)});
-  h+='<div class="live"><span>'+(q.mode=="inspect"?'We check it in person, free':q.mode=="from"?'Starting price, confirmed at the shop':'Your price')+'</span><b>'+(miss?'—':P.priceText(q))+'</b></div>';
+  h+='<div class="live"><span>'+(q.mode=="inspect"?(ANYMOB?'We text you the price':'We check it in person, free'):q.mode=="from"?(ANYMOB?'Starting price, we confirm the rest':'Starting price, confirmed at the shop'):'Your price')+'</span><b>'+(miss?'—':P.priceText(q))+'</b></div>';
   return h+'<div class="err" id="err" role="alert"></div><button class="btn" onclick="addDraft()">'+ic(S.draft.key!=null?"check":"plus")+(S.draft.key!=null?'Update my build':'Add to my build')+'</button><button class="btn link" onclick="S.draft=null;go(S.name?5:1)">Back</button>'}
  if(S.step==3){h+='<h2>Show us what we’re working with</h2><p class="sub">Photos of your wheels, brakes, damage or interior help us confirm your price faster. Optional.</p><label class="drop">'+ic("camera")+'<input type="file" accept="image/*" multiple onchange="addP(this.files)"><b>Add photos</b><small style="color:var(--muted)">Up to 6</small></label><div class="thumbs">'+S.ph.map(function(u,i){return '<div><img src="'+u+'" alt="Your photo '+(i+1)+'"><button onclick="rmP('+i+')" aria-label="Remove photo '+(i+1)+'">×</button></div>'}).join("")+'</div>';
   return h+'<button class="btn" onclick="analyze()">'+(S.ph.length?'Use these photos':'Skip photos')+ic("arrow")+'</button><button class="btn link" onclick="go(1)">Back</button>'}
- if(S.step==4)return h+'<h2>Where do we send your build?</h2><p class="sub">We text you the build and confirm your drop-off.</p>'+field("nm","Name","text",S.name,"First and last name","name")+field("ph","Mobile number","tel",S.phone,"("+String(B.phone).slice(2,5)+") 555-0123","tel")+field("em","Email","email",S.email,"For a copy of your build","email",1)+
+ if(S.step==4)return h+'<h2>Where do we send your build?</h2><p class="sub">We text you the build and confirm your '+(ANYMOB?'time':'drop-off')+'.</p>'+field("nm","Name","text",S.name,"First and last name","name")+field("ph","Mobile number","tel",S.phone,"("+String(B.phone).slice(2,5)+") 555-0123","tel")+field("em","Email","email",S.email,"For a copy of your build","email",1)+
   '<label class="lbl" for="nt">Anything we should know? <span>(optional)</span></label><textarea id="nt" rows="2" maxlength="1000" placeholder="Color you want, rim style, when the noise started…">'+esc(S.note)+'</textarea>'+
   '<label class="consent"><input type="checkbox" id="cs"'+(S.consent?' checked':'')+'><span>Text me my build, appointment reminders and updates from '+esc(B.name)+'. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Not required to get a quote. <a href="privacy.html" target="_blank" rel="noopener">Privacy &amp; text terms</a></span></label>'+
   (comesBack()?'<label class="consent"><input type="checkbox" id="cb"'+(S.again?' checked':'')+'><span>Also text me when I’m due to come back. These are automated marketing texts from '+esc(B.name)+'. Not required to buy anything. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>':'')+
@@ -540,21 +544,22 @@ function buildView(){var t=total(),dep=deposit(),again='<button class="btn link"
  h+='<div class="total"><span class="tag">YOUR BUILD</span><div class="price">'+totalText(t)+'</div><div class="meta">'+S.cart.length+' item'+(S.cart.length==1?'':'s')+' · '+esc(vehicleText())+(qtime()?' · built in '+qtime():'')+'</div></div>';
  h+='<div class="items">'+S.cart.map(function(c){var s=SVC[c.service],q=P.quoteItem(s,c.answers,S.body);
   return '<div class="item"><div class="ico">'+ic(s.icon)+'</div><div><b>'+esc(P.itemShort(s,c.answers))+'</b><small>'+esc(P.answerLabels(s,c.answers).join(" · ")||s.name)+'</small></div><div><div class="pr'+(q.mode=="inspect"?' insp':'')+'">'+P.priceText(q)+'</div>'+(done?'':'<div class="act"><button onclick="openService(\''+c.service+'\','+c.key+')">Edit</button><button onclick="removeItem('+c.key+')" aria-label="Remove '+esc(P.itemShort(s,c.answers))+'">Remove</button></div>')+'</div></div>'}).join("")+'</div>';
- if(t.open||t.inspect)h+='<div class="note">'+(t.open?'“+” means some items have a starting price; the shop confirms the final number. ':'')+(t.inspect?t.inspect+' item'+(t.inspect==1?' gets':'s get')+' a free inspection and a quote at the shop.':'')+'</div>';
+ if(t.open||t.inspect)h+='<div class="note">'+(t.open?'“+” means some items have a starting price; the shop confirms the final number. ':'')+(t.inspect?t.inspect+' item'+(t.inspect==1?(ANYMOB?' needs':' gets'):(ANYMOB?'s need':'s get'))+(ANYMOB?' a quick look first. We text you the price before any work.':' a free inspection and a quote at the shop.'):'')+'</div>';
  if(!done)h+='<button class="btn alt" onclick="go(1)">'+ic("plus")+'Add another service</button>';
  h+=aiBlock();
  if(sendErr())h+=failBox();
  if(done&&sendErr())return h+again;
  if(done&&!sent())return h+'<div class="dep">'+ic("msg")+'<span>Sending your build…</span></div>'+again;
  var l=LOC[S.loc];
- if(S.booked)return h+'<div class="ok">'+ic("check")+'<span><b>You’re on the list, '+esc((S.name||"").split(" ")[0])+'.</b> Drop-off '+S.day+' at '+S.slot+' at our '+esc(l.name)+' shop, '+esc(l.address)+'. '+(dep?(isStripeLink(S.depositUrl)?'Pay your deposit to lock it in. We also texted you the link.':'We’ll text you to confirm and send your '+money(dep)+' deposit link.'):'We’ll text you to confirm.')+'</span></div>'+depositBlock(dep)+again;
+ if(S.booked)return h+'<div class="ok">'+ic("check")+'<span><b>You’re on the list, '+esc((S.name||"").split(" ")[0])+'.</b> '+(l.mobile?'We’ll come to '+esc(S.addr.trim())+' on '+S.day+' at '+S.slot+'. ':'Drop-off '+S.day+' at '+S.slot+' at our '+esc(l.name)+(/shop$/i.test(l.name)?', ':' shop, ')+esc(l.address)+'. ')+(dep?(isStripeLink(S.depositUrl)?'Pay your deposit to lock it in. We also texted you the link.':'We’ll text you to confirm and send your '+money(dep)+' deposit link.'):'We’ll text you to confirm.')+'</span></div>'+depositBlock(dep)+again;
  if(S.later)return h+'<div class="ok">'+ic("msg")+'<span>Build sent. We’ll text it to '+esc(S.phone)+' and follow up.</span></div>'+again;
  var D=openDays().map(dl);
- h+='<div class="q">Which shop?</div><div class="chips">'+B.locations.map(function(x){var on=S.loc==x.id;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="setLoc(\''+x.id+'\')">'+esc(x.name)+'<small>'+esc(hoursText(x))+'</small></button>'}).join("")+'</div>';
- h+='<div class="q">Drop-off day</div><div class="days">'+D.map(function(d){var on=S.day==d;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="pickDay(\''+d+'\')">'+d+'</button>'}).join("")+'</div>';
- if(S.day)h+='<div class="q">Drop-off time <span>· we confirm by text</span></div><div class="chips">'+slotsFor(S.day).map(function(t){var on=S.slot==t;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="pickSlot(\''+t+'\')">'+t+'</button>'}).join("")+'</div>';
+ h+='<div class="q">'+(ANYMOB?'Where should we do it?':'Which shop?')+'</div><div class="chips">'+B.locations.map(function(x){var on=S.loc==x.id;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="setLoc(\''+x.id+'\')">'+esc(x.name)+'<small>'+esc(hoursText(x))+'</small></button>'}).join("")+'</div>';
+ if(l.mobile)h+='<label class="lbl" for="ad">Where will the car be?</label><input type="text" id="ad" maxlength="200" placeholder="Street address, city, ZIP" autocomplete="street-address" oninput="S.addr=this.value" value="'+esc(S.addr)+'">';
+ h+='<div class="q">'+(l.mobile?'Day':'Drop-off day')+'</div><div class="days">'+D.map(function(d){var on=S.day==d;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="pickDay(\''+d+'\')">'+d+'</button>'}).join("")+'</div>';
+ if(S.day)h+='<div class="q">'+(l.mobile?'Time we arrive':'Drop-off time')+' <span>· we confirm by text</span></div><div class="chips">'+slotsFor(S.day).map(function(t){var on=S.slot==t;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="pickSlot(\''+t+'\')">'+t+'</button>'}).join("")+'</div>';
  h+=dep?'<div class="dep">'+ic("card")+'<span><b>'+money(dep)+' deposit</b> holds your spot for the '+esc(listJoin(S.cart.map(function(c){return SVC[c.service]}).filter(function(v,i,l){return v&&v.deposit&&l.indexOf(v)===i}).map(function(v){return v.short.toLowerCase()}))||'bigger work')+'. You pay it securely through Stripe right after you request your time.</span></div>':'<div class="dep">'+ic("info")+'<span>No deposit needed. Pay when the work is done.</span></div>';
- return h+'<div class="err" id="err" role="alert"></div><button class="btn" onclick="book()"'+(S.cart.length?'':' disabled')+'>'+(dep?'Request this drop-off ('+money(dep)+' deposit)':'Request this drop-off')+'</button><button class="btn alt" onclick="textLater()">'+ic("msg")+'Not ready? Text me this build</button>'+again}
+ return h+'<div class="err" id="err" role="alert"></div><button class="btn" onclick="book()"'+(S.cart.length?'':' disabled')+'>'+(l.mobile?'Request this time':'Request this drop-off')+(dep?' ('+money(dep)+' deposit)':'')+'</button><button class="btn alt" onclick="textLater()">'+ic("msg")+'Not ready? Text me this build</button>'+again}
 
 /* Only Stripe checkout links are ever shown as payment links. */
 function isStripeLink(u){return /^https:\/\/checkout\.stripe\.com\//.test(String(u||""))}
@@ -587,7 +592,10 @@ document.addEventListener("keydown",function(e){if($("#lightbox").hidden)return;
 function cartBar(){var b=$("#bar");if(!S.cart.length||S.step>=4||S.busy){b.classList.remove("show");return}
  var t=total();b.innerHTML='<div class="in"><div class="sum"><b>'+totalText(t)+'</b><span>'+S.cart.length+' in your build · '+esc(P.buildSummary(items()))+'</span></div><button class="btn" onclick="next()">'+ic("cart")+'Review</button></div>';b.classList.add("show")}
 function render(){$("#app").innerHTML=cust();cartBar()}
-render();
+/* Coming from survey.html: load what they picked and carry on from there. Used once, then cleared. */
+function fromSurvey(){var d=null;try{d=JSON.parse(sessionStorage.getItem("handled-survey"));sessionStorage.removeItem("handled-survey")}catch(e){}
+ if(!d||!SVC[d.service])return false;S.cart.push({key:++KEY,service:d.service,answers:d.answers||{}});S.body=d.body||"Car";S.vehicle=String(d.vehicle||"").slice(0,80);S.note=String(d.note||"").slice(0,400);S.t0=Date.now();next();return true}
+if(!fromSurvey())render();
 /* Netlify's free plan adds a "Powered by Netlify" badge pinned to the bottom of the screen. Keep the build bar,
    slideshow and footer above it (--badge = how much of the bottom it covers), so it never sits on a button. */
 (function(){function fit(){var f=document.getElementById("nl-badge-frame"),h=0;if(f){var r=f.getBoundingClientRect();if(r.height&&getComputedStyle(f).display!="none")h=Math.max(0,Math.ceil(innerHeight-r.top))}document.documentElement.style.setProperty("--badge",h+"px")}

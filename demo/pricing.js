@@ -72,7 +72,7 @@
 
   function money(n) { return "$" + Math.round(n).toLocaleString("en-US") }
   /* How one item's price reads: "$129 – $155", "From $2,000" or "Free inspection". */
-  function priceText(q) { return q.mode == "inspect" ? "Free inspection" : q.mode == "from" ? "From " + money(q.from) : q.lo == q.hi ? money(q.lo) : money(q.lo) + " – " + money(q.hi) }
+  function priceText(q) { return q.mode == "inspect" ? (B().inspectText || "Free inspection") : q.mode == "from" ? "From " + money(q.from) : q.lo == q.hi ? money(q.lo) : money(q.lo) + " – " + money(q.hi) }
 
   globalThis.Pricing = { quoteItem: quoteItem, quoteBuild: quoteBuild, buildSummary: buildSummary, itemShort: itemShort, answerLabels: answerLabels, priceText: priceText, money: money, r5: r5 };
 })();

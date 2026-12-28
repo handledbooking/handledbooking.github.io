@@ -272,6 +272,7 @@ async function detail(id) {
     <div class="row"><span>Estimate shown</span><span>${price(l)}</span></div>
     ${l.deposit ? `<div class="row"><span>Deposit</span><span>${money(l.deposit)} · ${l.deposit_status === "paid" ? `<b style="color:var(--ok)">Paid</b>${l.deposit_paid_at ? " " + esc(when(l.deposit_paid_at)) : ""}` : l.deposit_status === "link_sent" && isStripeLink(l.deposit_link) ? `Not paid yet · <a href="${esc(l.deposit_link)}" target="_blank" rel="noopener">payment link</a>` : "Not requested yet"}</span></div>` : ""}
     <div class="row"><span>Shop</span><span>${esc(l.area || "—")}</span></div>
+    ${l.address ? `<div class="row"><span>Address</span><span><a href="https://maps.google.com/?q=${encodeURIComponent(l.address)}" target="_blank" rel="noopener">${esc(l.address)}</a></span></div>` : ""}
     <div class="row"><span>Appointment</span><span>${l.appointment_day ? esc(l.appointment_day + " · " + (l.appointment_slot || "")) : l.wants_text_later ? "Wants the estimate sent, not booked" : "Not booked"}</span></div>
     <div class="row"><span>Time to quote</span><span>${secs(l.quote_seconds)}</span></div>
     <div class="row"><span>Came from</span><span>${esc(l.source || "—")}</span></div>
