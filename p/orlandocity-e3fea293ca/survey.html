@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- The survey version of a shop's page: one question at a time, then the price, then on to index.html to pick a time.
+     Built from Handled/engine/survey.html by scripts/update-clients.mjs. Edit the engine copy, not this one.
+     It uses the same services, questions and prices as index.html (business.js + pricing.js) and sends nothing itself. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orlando City Auto Body · Get your price</title>
+<meta name="description" content="Answer a few quick questions and see your price at Orlando City Auto Body.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orlando City Auto Body">
+<meta property="og:title" content="What would it cost for your car?">
+<meta property="og:description" content="A few quick questions, then your price at Orlando City Auto Body.">
+<meta property="og:image" content="https://handledbooking.com/p/orlandocity-e3fea293ca/photos/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0A0B">
+<meta name="robots" content="noindex, nofollow"><!-- hidden from Google while it's a preview: set searchEngines: true in business.js at launch -->
+<link rel="icon" href="photos/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0C0F;--card:#17151B;--card2:#1F1C24;--line:#2A2630;--pink:#FF44BB;--red:#EA0A0B;--text:#fff;--muted:#B9B4C0;--head:"Barlow Condensed",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);overflow-x:hidden}
+#hero{position:fixed;inset:0;z-index:-1;background:center/cover;opacity:.22}#hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 15%,transparent 90%)}
+img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--pink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}h1:focus{outline:none}
+header,main,footer{width:min(640px,100%);margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}header img{height:28px;width:auto;max-width:190px;object-fit:contain}
+header a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:14px;text-decoration:none;color:var(--text)}
+main{flex:1;padding-top:10px;padding-bottom:28px}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--pink);border-radius:9px;transition:width .3s}
+.back{background:none;border:0;padding:0 4px;min-height:44px;color:var(--muted);font-weight:700}
+h1{font:800 clamp(34px,9vw,50px)/1.02 var(--head);text-transform:uppercase;margin:8px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.o{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+.o:hover{border-color:var(--pink)}.o.on{border-color:var(--pink);background:var(--card2)}
+.o img{width:62px;height:50px;object-fit:cover;border-radius:9px;flex:none}.o b{display:block;font-size:17px;line-height:1.25}.o small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+.o .ck{margin-left:auto;flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);display:grid;place-items:center;font-size:15px;font-weight:700}.o.on .ck{background:var(--pink);border-color:var(--pink);color:#000}
+.o.q{border-style:dashed;background:none}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+label{display:block;font-weight:700;margin:18px 0 6px}input{width:100%;min-height:54px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.err{color:#FF9A9D;font-weight:700;margin:10px 0 0}
+.price{background:var(--card);border:1.5px solid var(--pink);border-radius:18px;padding:22px 20px;margin:6px 0 0}.price .n{font:800 clamp(52px,15vw,76px)/1 var(--head);color:var(--pink)}
+.price ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}.price li{display:flex;justify-content:space-between;gap:14px;padding:5px 0}.price li span:first-child{color:var(--muted)}.price li span:last-child{text-align:right;font-weight:700}
+.tip{color:var(--muted);font-size:14.5px;margin:14px 0 0}
+footer{color:var(--muted);font-size:13px;padding-top:14px;padding-bottom:22px}
+.pv{background:#F5B84A;color:#000;font-weight:700;font-size:13px;padding:7px 12px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="hero" aria-hidden="true"></div>
+<header><img id="logo" src="photos/logo.png" alt="Orlando City Auto Body"><a id="call" href="#"></a></header>
+<main id="app"></main>
+<footer><span id="legal"></span> · <a href="privacy.html">Privacy</a></footer>
+<script src="business.js"></script>
+<script src="pricing.js"></script>
+<script>
+var B=globalThis.BUSINESS,P=globalThis.Pricing;
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+(function brand(){var c=B.colors||{},r=document.documentElement.style;["bg","card","card2","line","pink","red","text","muted"].forEach(function(k){if(c[k])r.setProperty("--"+k,c[k])});
+ $("#hero").style.backgroundImage="url('"+B.heroPhoto+"')";$("#call").href="tel:"+B.phone;$("#call").textContent=B.phoneDisplay;$("#legal").textContent=B.legalName;
+ if(B.demo&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){var d=document.createElement("div");d.className="pv";d.textContent="Preview: requests on this page are not sent to the shop yet.";document.body.prepend(d)}})();
+var MOB=B.locations.some(function(l){return l.mobile}),SVC={};B.services.forEach(function(s){SVC[s.id]=s});
+var WHEN=[["soon","As soon as you can"],["weeks","In the next few weeks"],["looking","Just checking prices"]];
+var A={service:null,body:null,vehicle:"",answers:{},unsure:[],when:null},I=0;
+
+/* The screens for the chosen service: what, car, each of the shop's own questions, when, price. */
+function screens(){var s=SVC[A.service],l=[{t:"service"}];if(!s)return l;l.push({t:"car"});
+ (s.questions||[]).forEach(function(q){if(q.multi||q.options.length>1)l.push({t:"q",q:q})});return l.concat([{t:"when"},{t:"price"}])}
+/* A question's heading. business.js can set `ask`; otherwise "Shade" reads "Which shade?" and "Add-ons" reads "Any add-ons?". */
+function ask(q){if(q.ask)return q.ask;var l=q.label.replace(/\?*$/,"");if(/price for$/i.test(l))return "Which one is closest to yours?";if(/^what you want$/i.test(l))return "What do you want?";if(/\?$/.test(q.label)||/^(what|which|how|where|when|do|does|is|are|any)\b/i.test(l))return l+"?";return (q.multi?"Any ":"Which ")+(/^[A-Z][a-z]/.test(l)?l.charAt(0).toLowerCase()+l.slice(1):l)+"?"}
+/* "Not sure": start from the option the shop marked popular, else its lowest-priced one. The shop is told in the note. */
+function suggest(q){return q.options.filter(function(o){return o.popular})[0]||q.options.slice().sort(function(a,b){return (a.add||0)-(b.add||0)})[0]}
+function answers(){var o={};(SVC[A.service].questions||[]).forEach(function(q){var a=A.answers[q.id];o[q.id]=q.multi?(a||[]):(a||q.options[0].id)});return o}
+function quote(){return P.quoteItem(SVC[A.service],answers(),A.body||"Car")}
+function start(s){if(s.tileText)return s.tileText;if(s.mode=="inspect")return B.inspectText||"Free inspection";
+ var q=(s.questions||[]).filter(function(q){return !q.multi&&q.options.some(function(o){return o.add})})[0],best=null;
+ (q?q.options:[null]).forEach(function(o){var a={};if(o)a[q.id]=o.id;var r=P.quoteItem(s,a,"Car"),v=r.mode=="from"?r.from:r.lo;if(v&&(best==null||v<best))best=v});return best?"From "+P.money(best):"Get a quote"}
+function opt(fn,title,small,on,img,box){return '<button type="button" class="o'+(on?" on":"")+'"'+(box||on?' aria-pressed="'+!!on+'"':'')+' onclick="'+fn+'">'+(img?'<img src="'+esc(img)+'" alt="">':'')+'<span><b>'+esc(title)+'</b>'+(small?'<small>'+esc(small)+'</small>':'')+'</span>'+(box?'<span class="ck" aria-hidden="true">'+(on?"✓":"")+'</span>':'')+'</button>'}
+function html(){var l=screens(),x=l[I],n=l.length>1?l.length:6,s=SVC[A.service],h='<div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round((I+1)/n*100)+'"><i style="width:'+(I+1)/n*100+'%"></i></div>'+(I?'<button type="button" class="back" onclick="back()">‹ Back</button>':'<div style="height:16px"></div>');
+ var H=function(t,u){return '<h1 tabindex="-1">'+esc(t)+'</h1><p class="sub">'+esc(u)+'</p>'};
+ if(x.t=="service")return h+H("What does your car need?","A few quick questions, then you see your price.")+'<div class="opts">'+B.services.map(function(v){return opt("pickService('"+v.id+"')",v.name,start(v)+(v.blurb?" · "+v.blurb:""),A.service==v.id,String(v.image||"").replace(/^photos\//,"photos/sm/"))}).join("")+'</div>';
+ if(x.t=="car")return h+H("What do you drive?",s.sizeScaled?"The size changes the price.":"So the shop knows what's coming.")+'<div class="opts">'+B.bodies.map(function(b){return opt("pickBody('"+b[0]+"')",b[1],"",A.body==b[0])}).join("")+'</div><label for="veh">Year, make and model'+(s.needsModel?'':' (optional)')+'</label><input id="veh" autocomplete="off" maxlength="80" placeholder="2022 Honda Accord" value="'+esc(A.vehicle)+'" oninput="A.vehicle=this.value"><p class="err" id="err" role="alert"></p>'+(A.body?'<button type="button" class="btn" onclick="carNext()">Next</button>':'');
+ if(x.t=="q"){var q=x.q,a=A.answers[q.id]||[],pr=function(o){return [o.add?(o.mode=="from"||s.mode=="from"?"from ":q.multi?"+":"")+P.money(o.add):"",o.note||""].filter(Boolean).join(" · ")};
+  return h+H(ask(q),q.multi?"Pick as many as you want.":"Pick one.")+'<div class="opts">'+q.options.map(function(o){var on=q.multi?a.indexOf(o.id)>=0:a==o.id&&A.unsure.indexOf(q.id)<0;return opt("pick('"+q.id+"','"+o.id+"')",o.label,pr(o),on,"",q.multi)}).join("")+(q.multi?'':'<button type="button" class="o q" onclick="unsure(\''+q.id+'\')"><span><b>Not sure, help me pick</b></span></button>')+'</div><p class="err" id="err" role="alert"></p>'+(q.multi?'<button type="button" class="btn" onclick="multiNext()">'+(a.length?"Next":q.required?"Next":"None of these")+'</button>':'')}
+ if(x.t=="when")return h+H("When do you want it done?","No wrong answer.")+'<div class="opts">'+WHEN.map(function(w){return opt("pickWhen('"+w[0]+"')",w[1],"",A.when==w[0])}).join("")+'</div>';
+ var r=quote(),rows=(s.questions||[]).map(function(q){var a=answers()[q.id],t=q.options.filter(function(o){return q.multi?a.indexOf(o.id)>=0:a==o.id}).map(function(o){return o.label}).join(", ");return t?'<li><span>'+esc(q.label)+'</span><span>'+esc(t)+'</span></li>':''}).join("");
+ var tip=A.unsure.length?"We picked a starting point where you weren't sure. The shop can change it with you.":r.mode=="inspect"?"The shop checks your car first, then gives you the price.":r.mode=="from"?"That's the starting price. The shop confirms it for your car.":r.lo!=r.hi?"The exact price depends on your car. The shop confirms it with you.":"";
+ return h+H(r.mode=="inspect"?"Here's your next step":"Here's your price",s.name+(A.vehicle?" for your "+A.vehicle:""))+'<div class="price"><div class="n">'+esc(P.priceText(r))+'</div><ul>'+rows+'</ul></div>'+(tip?'<p class="tip">'+tip+'</p>':'')+'<button type="button" class="btn" onclick="book()">Pick a time</button><p class="tip">Need more than one thing done? <a href="index.html">See everything we do</a></p>'}
+function show(){$("#app").innerHTML=html();window.scrollTo(0,0);var t=$("h1");if(show.n)t.focus({preventScroll:true});show.n=1}
+function to(i){I=i;show()}function fwd(){to(Math.min(I+1,screens().length-1))}function back(){to(Math.max(0,I-1))}
+function pickService(id){if(A.service!=id){A.service=id;A.answers={};A.unsure=[]}fwd()}
+function pickBody(b){A.body=b;if(SVC[A.service].needsModel&&!A.vehicle.trim()){show();$("#veh").focus();return}fwd()}
+function carNext(){if(SVC[A.service].needsModel&&!A.vehicle.trim()){$("#err").textContent="Add your year, make and model so we can price this.";$("#veh").focus();return}fwd()}
+function pick(q,o){var d=SVC[A.service].questions.filter(function(x){return x.id==q})[0];if(d.multi){var l=A.answers[q]||[],i=l.indexOf(o);i<0?l.push(o):l.splice(i,1);A.answers[q]=l;var y=scrollY,k=d.options.map(function(z){return z.id}).indexOf(o);show();scrollTo(0,y);document.querySelectorAll(".o")[k].focus({preventScroll:true});return}
+ A.answers[q]=o;A.unsure=A.unsure.filter(function(x){return x!=q});fwd()}
+function unsure(q){var d=SVC[A.service].questions.filter(function(x){return x.id==q})[0];A.answers[q]=suggest(d).id;if(A.unsure.indexOf(q)<0)A.unsure.push(q);fwd()}
+function multiNext(){var q=screens()[I].q;if(q.required&&!(A.answers[q.id]||[]).length){$("#err").textContent="Pick at least one.";return}fwd()}
+function pickWhen(w){A.when=w;fwd()}
+function note(){var s=SVC[A.service],w=WHEN.filter(function(x){return x[0]==A.when})[0],u=(s.questions||[]).filter(function(q){return A.unsure.indexOf(q.id)>=0}).map(function(q){return q.label});return ["From the survey."].concat(w?["When: "+w[1]+"."]:[],u.length?["Not sure about: "+u.join(", ")+"."]:[]).join(" ")}
+/* Hand the finished build to index.html, which already does contact details, times, photos and sending. */
+function book(){try{sessionStorage.setItem("handled-survey",JSON.stringify({service:A.service,answers:answers(),body:A.body||"Car",vehicle:A.vehicle.trim(),note:note()}))}catch(e){}location.href="index.html"+location.search+"#build"}
+show();
+</script>
+</body>
+</html>
