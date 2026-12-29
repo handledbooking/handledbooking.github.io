@@ -184,12 +184,14 @@ globalThis.BUSINESS = {
             {
               "id": "o0",
               "label": "Car",
+              "bodies": ["Car"],
               "add": 260,
               "popular": true
             },
             {
               "id": "o1",
               "label": "SUV or truck",
+              "bodies": ["SUV", "Truck", "Van"],
               "add": 300
             },
             {
@@ -275,12 +277,14 @@ globalThis.BUSINESS = {
             {
               "id": "o0",
               "label": "Car",
+              "bodies": ["Car"],
               "add": 165,
               "popular": true
             },
             {
               "id": "o1",
               "label": "SUV or truck",
+              "bodies": ["SUV", "Truck", "Van"],
               "add": 200
             }
           ]
