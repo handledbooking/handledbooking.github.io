@@ -1,4 +1,6 @@
-// The made-up "Your Painting Co." Handled shows painters. Everything here is an example. Keep demo: true.
+// The fill-in painter website. To make a real one: copy this folder, then replace every [bracket] below with the painter's real info.
+// Anything still in [brackets] shows as a marked blank on the page. Photos: put the file in photos/ and write its name; "" shows an empty photo spot.
+// Never make up a review, a year, a license or a before photo. Leave the blank or delete the line. Set demo: false when it is a real client.
 globalThis.BUSINESS = {
   name: "Your Painting Co.",
   phone: "+15555550123",
@@ -14,6 +16,41 @@ globalThis.BUSINESS = {
   },
   starts: ["As soon as possible", "In 2 to 4 weeks", "In 1 to 3 months", "Just planning"],
   walls: [["Forest", "#4A6656"], ["Harbor", "#35536E"], ["Clay", "#BF6B4A"], ["Butter", "#E8BE62"], ["Barn red", "#96362F"], ["Charcoal", "#3B4148"]],
+  // the line under the first screen: four quick facts
+  facts: [["[4.9]", "stars on Google"], ["[120]", "Google reviews"], ["[12]", "years painting"], ["[Licensed]", "and insured"]],
+  steps: [
+    ["Tell us about the job", "Pick what needs painting and see a price range right away."],
+    ["We come take a look", "Pick a day. The visit is free, and you get the final price in writing."],
+    ["We paint it", "We cover, prep, paint and clean up. Then you walk it with us before we're done."]
+  ],
+  jobs: [
+    { title: "[Two-story exterior]", town: "[Town, ST]", note: "[What was wrong, what you did and how long it took.]", before: "", after: "" },
+    { title: "[Kitchen cabinets]", town: "[Town, ST]", note: "[What was wrong, what you did and how long it took.]", before: "", after: "" },
+    { title: "[Living room and hall]", town: "[Town, ST]", note: "[What was wrong, what you did and how long it took.]", before: "", after: "" }
+  ],
+  reviews: {
+    link: "", // their Google reviews page
+    list: [
+      { text: "[Your best Google review goes here, word for word. Pick one that talks about how clean and on time you were.]", who: "[Customer name]", when: "[Month and year]" },
+      { text: "[A review about a big exterior job.]", who: "[Customer name]", when: "[Month and year]" },
+      { text: "[A review from somebody who hired you twice.]", who: "[Customer name]", when: "[Month and year]" }
+    ]
+  },
+  story: {
+    title: "Meet [owner's name]", photo: "",
+    text: ["[Owner's name] started painting in [year], after [how you got into it].", "Today it's a crew of [number], and [owner's name] still [walks every job, answers the phone, runs the crew].", "[One line on why people keep calling you back.]"]
+  },
+  towns: ["[Your town]", "[Town 2]", "[Town 3]", "[Town 4]", "[Town 5]", "[Town 6]"],
+  faq: [
+    ["Is the estimate free?", "Yes. Pick a day, we come look, and you get the price in writing."],
+    ["Do I need to be home?", "[Your answer. Most painters say: only for the first walk-through and the last one.]"],
+    ["What paint do you use?", "[The brands you use and why.]"],
+    ["How long does it take?", "Most rooms take a day or two. A full exterior is usually most of a week. We tell you before we start."],
+    ["Do you guarantee your work?", "[Your guarantee: how long and what it covers.]"],
+    ["How do I pay?", "[Cards, checks, cash, financing, and when each part is due.]"]
+  ],
+  hours: "[Mon to Fri 8 to 5, Sat 9 to 1]", email: "[you@yourcompany.com]", license: "[License number]",
+  social: [["Instagram", ""], ["Facebook", ""], ["Google", ""]],
   services: [
     { id: "exterior", photo: "exterior", name: "Exterior painting", short: "Exterior", blurb: "Siding, brick, trim and shutters.", price: 0, days: [3, 5],
       questions: [

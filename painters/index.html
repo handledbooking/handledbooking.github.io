@@ -56,11 +56,25 @@ h2{font-size:clamp(38px,5vw,72px)}
 .op h3{font-size:clamp(34px,3.4vw,52px)}.op p{margin-top:10px;font-size:18px}.op .btn{margin-top:20px;background:#fff;color:var(--ink)}.op .btn:hover{background:var(--mist)}.op small{font-size:16px;font-weight:600;margin-left:16px}
 @media(max-width:760px){#acc{flex-direction:column;height:690px}.pn{flex:1 1 0}.pn.on{flex-grow:6}.pn .hd span{writing-mode:horizontal-tb;transform:none;left:20px;bottom:50%;translate:0 50%;font-size:22px}.pn:not(.on)::after{background:rgba(12,18,26,.5)}.op p{font-size:17px}}
 
-/* what a real shop adds */
-.duo{display:grid;gap:clamp(28px,5vw,80px);align-items:center}.duo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}.duo ul{list-style:none;margin:28px 0 0;padding:0}.duo li{padding:15px 0;border-top:1px solid #CFD5DA}.duo li b{font-weight:700}
-@media(min-width:900px){.duo{grid-template-columns:1.15fr 1fr}}
+/* a blank waiting for the painter's real info */
+.slot{background:#FFF3BF;color:#4A3B00;border-radius:4px;padding:0 .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ph{display:grid;place-items:center;text-align:center;border:2px dashed #A79A63;background:#FFFAE5;color:#5C4D14;font-weight:600;font-size:15px;padding:10px;border-radius:10px}
+.tint{background:var(--mist)}
+#facts{border-bottom:1px solid #DDE1E4}#fc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:30px;padding-bottom:30px}#fc b{display:block;font:800 clamp(26px,2.6vw,38px)/1.15 var(--head);letter-spacing:-.03em}
+@media(max-width:760px){#fc{grid-template-columns:1fr 1fr}}
+.jobs{display:grid;gap:clamp(20px,2vw,32px);margin-top:clamp(28px,3.4vw,48px)}@media(min-width:900px){.jobs{grid-template-columns:repeat(3,1fr)}}
+.jobs article{background:#fff;border-radius:12px;padding:14px 14px 22px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair>*{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;border-radius:8px}.jobs h3{font-size:25px;line-height:1.15;margin:18px 6px 0;letter-spacing:-.025em}.jobs p{margin:8px 6px 0}.jobs .tn{font-weight:600}
+.steps{list-style:none;counter-reset:s;margin:clamp(28px,3.4vw,48px) 0 0;padding:0;display:grid;gap:clamp(24px,3vw,56px)}@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:18px}.steps h3{font-size:27px;line-height:1.1}.steps h3::before{content:counter(s) ". "}.steps p{margin-top:10px;color:var(--mute)}
+#how{padding-bottom:0}.duo{display:grid;gap:clamp(28px,5vw,80px);align-items:center}.duo #sp>*{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}@media(min-width:900px){.duo{grid-template-columns:1.05fr 1fr}}
+.tale p{margin-top:18px;font-size:19px}
+.revs{display:grid;gap:clamp(18px,2vw,28px);margin:clamp(28px,3.4vw,48px) 0 28px}@media(min-width:900px){.revs{grid-template-columns:1.35fr 1fr 1fr}}
+.revs figure{margin:0;background:#fff;border-radius:12px;padding:26px;display:flex;flex-direction:column}.revs blockquote{margin:12px 0 22px;font-size:18px;line-height:1.6}.revs figcaption{margin-top:auto;font-weight:700}.revs figcaption span:not(.slot){font-weight:500;color:var(--mute);display:block}.str{color:#B97900;font-size:20px;letter-spacing:3px}
+.two{display:grid;gap:clamp(56px,6vw,110px)}@media(min-width:900px){.two{grid-template-columns:1fr 1.15fr}}.two h2{font-size:clamp(34px,3.6vw,52px)}
+.towns{list-style:none;padding:0;margin:26px 0 0;columns:2;font-size:19px;font-weight:600}.towns li{padding:7px 0;break-inside:avoid}
+#fq{margin-top:22px}#fq details{border-top:1px solid #CFD5DA}#fq details:last-child{border-bottom:1px solid #CFD5DA}#fq summary{list-style:none;cursor:pointer;font-weight:700;font-size:18px;padding:17px 34px 17px 0;position:relative}#fq summary::-webkit-details-marker{display:none}#fq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;font-weight:500}#fq [open] summary::after{content:"\2013"}#fq p{padding:0 0 20px;max-width:36em}
 #end{background:var(--wall);color:var(--on);transition:background .5s,color .4s}#end .lead{color:inherit}#end .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}#end .btn{background:#fff;color:var(--ink);box-shadow:none}#end .btn:hover{background:var(--mist);color:var(--ink)}
-footer.l{padding:26px 0 90px;color:var(--mute);font-size:15px}
+footer.l{padding:56px 0 100px;font-size:16px}.ft{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.ft b{font-size:17px}.ft p{margin-top:8px;color:var(--mute)}.ft a{color:inherit;display:inline-block;padding:3px 0}.fine{margin-top:36px;font-size:14.5px;color:var(--mute)}
 /* booking drawer */
 #book{position:fixed;inset:0 0 0 auto;width:min(620px,100vw);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--ink);overflow:hidden}
 #book[open]{display:flex;flex-direction:column;animation:sl .32s cubic-bezier(.2,.8,.2,1)}@keyframes sl{from{transform:translateX(100%)}}
@@ -96,8 +110,8 @@ fieldset{border:0;margin:24px 0 0;padding:0;min-width:0}legend,.lab2{font-weight
 </style>
 </head>
 <body>
-<div class="demo">Sample by Handled: made-up company, made-up prices. <a href="https://handledbooking.com">Get one like it</a></div>
-<header class="nav"><div class="bar"><a class="brand" href="#cmp">Your Painting Co.</a><a class="l" href="#services">What we paint</a><a class="l tel" data-tel></a></div></header>
+<div class="demo" id="bar">Sample by Handled. Everything <span class="slot">marked like this</span> becomes your real info. <a href="https://handledbooking.com">Get yours</a></div>
+<header class="nav"><div class="bar"><a class="brand" href="#cmp" data-name></a><a class="l" href="#services">Services</a><a class="l" href="#jobs">Our work</a><a class="l" href="#reviews">Reviews</a><a class="l" href="#story">About</a><a class="l tel" data-tel></a></div></header>
 <button type="button" class="tab" onclick="openBook()">Book now</button>
 <main>
 <section id="cmp" aria-label="Drag to paint the room">
@@ -107,11 +121,16 @@ fieldset{border:0;margin:24px 0 0;padding:0;min-width:0}legend,.lab2{font-weight
   <input type="range" min="0" max="100" value="34" aria-label="Slide between the white wall and the painted wall">
   <div class="paints"><div class="sw" id="ws" role="group" aria-label="Wall color"></div><button type="button" class="btn" onclick="openBook('interior')">See my price</button></div>
 </section>
+<section id="facts"><div class="in" id="fc"></div></section>
 <section class="sec" id="services"><div class="in"><h2>What we paint</h2><div id="acc"></div></div></section>
-<section class="sec" id="yours" style="padding-top:0"><div class="in duo"><img src="photos/crew.jpg" loading="lazy" width="1500" height="1000" alt="A painter on a ladder working on a white house"><div><h2>Then we make it yours</h2><ul><li><b>Your jobs.</b> Real photos of houses you painted.</li><li><b>Your reviews.</b> Your best ones from Google, word for word.</li><li><b>Your story.</b> Who you are and how long you've done this.</li></ul></div></div></section>
+<section class="sec tint" id="jobs"><div class="in"><h2>Recent jobs</h2><div class="jobs" id="jl"></div></div></section>
+<section class="sec" id="how"><div class="in"><h2>How it works</h2><ol class="steps" id="st"></ol></div></section>
+<section class="sec" id="story"><div class="in duo"><div id="sp"></div><div><h2 id="sh"></h2><div class="tale" id="sx"></div></div></div></section>
+<section class="sec tint" id="reviews"><div class="in"><h2>What customers say</h2><div class="revs" id="rl"></div><a class="btn ghost" id="ra" target="_blank" rel="noopener">Read them all on Google</a></div></section>
+<section class="sec" id="more"><div class="in two"><div><h2>Where we work</h2><ul class="towns" id="tw"></ul><p class="lead">Not on the list? Call us. We may still come out.</p></div><div><h2>Questions</h2><div id="fq"></div></div></div></section>
 <section class="sec" id="end"><div class="in"><h2>Book a free visit</h2><p class="lead">Pick a day up to two months out.</p><div class="acts"><button type="button" class="btn" onclick="openBook()">Pick a day</button><a class="btn" data-tel></a></div></div></section>
 </main>
-<footer class="l"><div class="in">Your Painting Co. is a made-up company. The photos are examples from Unsplash, not its jobs. Sample website by Handled.</div></footer>
+<footer class="l"><div class="in ft"><div><b data-name></b><p id="fa"></p></div><div><b>Contact</b><p><a data-tel></a><br><span id="fe"></span></p></div><div><b>Hours</b><p id="fh"></p></div><div><b>Follow us</b><p id="fs"></p></div></div><div class="in fine" id="fi"></div></footer>
 <dialog id="book" aria-label="Book a free visit"><div class="bh"><b>Book a free visit</b><button type="button" class="x" aria-label="Close" onclick="$('#book').close()">×</button></div><div class="bb" id="app"></div><div class="bf" id="foot"></div></dialog>
 
 <script src="business.js"></script><script src="pricing.js"></script>
@@ -121,6 +140,21 @@ function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"
 var SVC={},CALM=matchMedia("(prefers-reduced-motion: reduce)").matches,root=document.documentElement.style;
 B.services.forEach(function(s){SVC[s.id]=s;s.image="photos/"+s.photo+".jpg"});
 $$("[data-tel]").forEach(function(a){a.href="tel:"+B.phone;a.textContent=(a.className.indexOf("btn")>=0?"Call ":"")+B.phoneDisplay});
+
+/* ---- fill the page from business.js. [Brackets] become marked blanks, and a missing photo becomes an empty spot ---- */
+function T(t){return esc(t).replace(/\[([^\]]+)\]/g,'<span class="slot">$1</span>')}
+function pic(f,label){return f?'<img src="photos/'+esc(f)+'" alt="'+esc(label)+'" loading="lazy">':'<div class="ph">'+esc(label)+'</div>'}
+$$("[data-name]").forEach(function(e){e.textContent=B.name});if(!B.demo)$("#bar").remove();
+$("#fc").innerHTML=B.facts.map(function(f){return '<div><b>'+T(f[0])+'</b>'+T(f[1])+'</div>'}).join("");
+$("#jl").innerHTML=B.jobs.map(function(j){return '<article><div class="pair">'+pic(j.before,"Before photo")+pic(j.after,"After photo")+'</div><h3>'+T(j.title)+'</h3><p class="tn">'+T(j.town)+'</p><p>'+T(j.note)+'</p></article>'}).join("");
+$("#st").innerHTML=B.steps.map(function(s){return '<li><h3>'+T(s[0])+'</h3><p>'+T(s[1])+'</p></li>'}).join("");
+$("#sp").innerHTML=pic(B.story.photo,"Photo of the owner and crew");$("#sh").innerHTML=T(B.story.title);$("#sx").innerHTML=B.story.text.map(function(t){return '<p>'+T(t)+'</p>'}).join("");
+$("#rl").innerHTML=B.reviews.list.map(function(r){return '<figure><div class="str" role="img" aria-label="5 stars">★★★★★</div><blockquote>'+T(r.text)+'</blockquote><figcaption>'+T(r.who)+'<span>'+T(r.when)+'</span></figcaption></figure>'}).join("");
+if(B.reviews.link)$("#ra").href=B.reviews.link;else $("#ra").hidden=true;
+$("#tw").innerHTML=B.towns.map(function(t){return '<li>'+T(t)+'</li>'}).join("");
+$("#fq").innerHTML=B.faq.map(function(q){return '<details><summary>'+T(q[0])+'</summary><p>'+T(q[1])+'</p></details>'}).join("");
+$("#fa").innerHTML=T(B.license);$("#fe").innerHTML=T(B.email);$("#fh").innerHTML=T(B.hours);$("#fs").innerHTML=B.social.map(function(s){return s[1]?'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+s[0]+'</a>':'<span class="slot">'+s[0]+' link</span>'}).join("<br>");
+$("#fi").textContent=B.demo?"Your Painting Co. is a made-up company with made-up prices. The photos are examples from Unsplash. Sample website by Handled.":"Website by Handled";
 
 /* ---- pick a color: the words turn dark on light paint ---- */
 var COL=B.walls[0][1];
