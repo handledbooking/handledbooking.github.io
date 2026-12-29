@@ -11,7 +11,7 @@ globalThis.BUSINESS = {
   visit: {
     firstDay: 2,
     daysAhead: 60,
-    closed: [0],          // 0 = Sunday
+    closed: [0],
     windows: [
       { id: "am", label: "Morning", time: "8 – 11 AM" },
       { id: "mid", label: "Midday", time: "11 AM – 2 PM" },
@@ -45,20 +45,30 @@ globalThis.BUSINESS = {
       questions: [{ id: "kind", label: "What kind of job?", options: [{ id: "com", label: "Commercial painting" }, { id: "car", label: "Carpentry" }, { id: "tile", label: "Masonry or tile" }, { id: "rem", label: "Remodeling" }] }] }
   ],
   pairs: [],
-
-  steps: [
-    { photo: "photos/repair.jpg", title: "Repair", text: "Rotted wood comes out and new wood goes in." },
-    { photo: "photos/prep.jpg", title: "Prep", text: "Sanding first, so the paint has something to hold." },
-    { photo: "photos/door.jpg", title: "Paint", text: "Walls, trim and doors." },
-    { photo: "photos/finish.jpg", title: "Finish", text: "Fresh paint, and the place cleaned up." }
+  facts: [["2012", "In business since"], ["6+", "Painting crews"], ["36", "People on the team"]],
+  cards: [
+    { id: "exterior", text: "Siding, brick, stucco, trim and shutters. Rotted wood gets fixed before the paint goes on.", tags: ["Painted brick", "Wood repair", "Pressure washing", "Decks"] },
+    { id: "interior", text: "Walls, ceilings, trim and doors, from one room to the whole house.", tags: ["Walls and ceilings", "Trim and doors", "Drywall repair"] },
+    { id: "cabinets", text: "Keep the cabinets you have and give them a new lacquer finish.", tags: ["Lacquer finish", "Custom cabinets"] },
+    { id: "garage", text: "Painted walls and an epoxy floor. A garage you'd actually show people.", tags: ["Epoxy floors", "Garage walls"] },
+    { id: "floors", text: "New boards, repairs, sanding and refinishing.", tags: ["Installation", "Repair", "Refinishing"] },
+    { id: "other", text: "Storefronts and offices, plus the carpentry, tile and remodeling that come with a bigger job.", tags: ["Commercial", "Carpentry", "Masonry and tile", "Remodeling"] }
   ],
   gallery: [
-    { photo: "photos/crew-brick.jpg", caption: "Painted brick, crew at work" },
-    { photo: "photos/azul.jpg", caption: "Exterior in blue" },
-    { photo: "photos/suwanee.jpg", caption: "Exterior, finished" },
-    { photo: "photos/epoxy.jpg", caption: "Epoxy floor" },
+    { photo: "photos/azul.jpg", caption: "Blue exterior" },
     { photo: "photos/floor.jpg", caption: "Hardwood floor repair" },
-    { photo: "photos/garage.jpg", caption: "Garage: paint and epoxy" }
+    { photo: "photos/finish.jpg", caption: "White brick exterior" },
+    { photo: "photos/hero-after.jpg", caption: "Westbrook, Cumming" },
+    { photo: "photos/door.jpg", caption: "Front door and entry" },
+    { photo: "photos/epoxy.jpg", caption: "Epoxy floor" },
+    { photo: "photos/suwanee.jpg", caption: "Exterior trim and siding" }
   ],
-  areas: ["Johns Creek", "Alpharetta", "Cumming", "Suwanee", "Milton", "Sandy Springs", "Dawsonville", "Atlanta"]
+  reviews: [
+    { text: "They were absolutely the best… professional, careful, detailed, prompt, hardworking… they exceeded my expectations in every way.", who: "P. C., Duluth", where: "Nextdoor, July 2023" },
+    { text: "We had the exterior of our home painted, as well as our rental property, by Julio Moreno of Queretaro's Painting. We were pleased with their price and work.", who: "A neighbor", where: "Nextdoor recommendation" },
+    { text: "Call Julio Moreno. He has a good sized company called Queretaro's Painting. He's painted two homes for me in Roswell.", who: "A repeat customer, Roswell", where: "Nextdoor recommendation" },
+    { text: "Julio might not be the least expensive, but his crew does an excellent job.", who: "A neighbor", where: "Nextdoor recommendation" },
+    { text: "Quality and value… Very professional company…", who: "A customer, Suwanee", where: "Yelp, 5 stars" }
+  ],
+  areas: ["Johns Creek", "Alpharetta", "Cumming", "Suwanee", "Milton", "Roswell", "Sandy Springs", "Atlanta"]
 };
