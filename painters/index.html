@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Painting Co. | Sample website by Handled</title>
+<meta name="description" content="Pick a color, watch the house get painted, see a price and book a visit. A sample painter website by Handled.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website"><meta property="og:title" content="What a painter's website could do"><meta property="og:description" content="Tap a color and watch the house get painted. Then see a price and book."><meta property="og:image" content="https://handledbooking.com/painters/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#BFDDF2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232447E5'/%3E%3Crect x='7' y='7' width='18' height='8' rx='2' fill='%23fff'/%3E%3Cpath d='M25 11h2v7H16v3' stroke='%23fff' stroke-width='2' fill='none'/%3E%3Crect x='14' y='20' width='4' height='7' rx='1' fill='%23FFD36A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#131C33;--red:#2447E5;--mist:#EEF3FA;--sky:#BFDDF2;--mute:#4D5872;--wall:#7C9A82;--door:#F0B541;--head:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;--gut:clamp(20px,4.4vw,64px)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+svg{display:block}button{font:inherit;color:inherit;cursor:pointer}p,h1,h2,h3,figure{margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:.96;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(42px,6.4vw,92px)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}[hidden]{display:none!important}
+.in{padding:0 var(--gut);max-width:1480px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;transition:background .2s}
+.btn:hover{background:#1B36B5}.btn.ghost{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.demo{background:var(--ink);color:#fff;font-size:15px;font-weight:500;text-align:center;padding:9px 14px}.demo a{color:#FFD36A;font-weight:700}
+.nav{position:sticky;top:0;z-index:30;height:0}.nav .bar{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);padding:16px var(--gut);transition:background .25s}
+.nav.solid .bar{background:rgba(255,255,255,.96);box-shadow:0 1px 0 rgba(19,28,51,.14);padding-top:10px;padding-bottom:10px}
+.brand{margin-right:auto;font:800 23px/1 var(--head);letter-spacing:-.03em;color:inherit;text-decoration:none;white-space:nowrap;display:flex;gap:10px;align-items:center;min-height:44px}.brand i{width:26px;height:26px;border-radius:7px;background:var(--wall);box-shadow:inset 0 0 0 2px var(--ink);transition:background .5s}
+.nav a.l{color:inherit;text-decoration:none;font-weight:600;padding:12px 0}.nav a.l:hover{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:760px){.nav a.l:not(.tel){display:none}.nav a.tel{font-size:15px}.brand{font-size:19px}}
+.tab{position:fixed;z-index:35;right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;background:var(--red);color:#fff;border:0;border-radius:12px 0 0 12px;font-weight:700;font-size:16px;padding:22px 13px;min-width:48px;box-shadow:-6px 0 30px rgba(19,28,51,.24);transition:padding .2s,background .2s}.tab:hover{padding-right:22px;background:#1B36B5}
+@media(max-width:760px){.tab{writing-mode:horizontal-tb;top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(110%);visibility:hidden;padding:14px 20px;min-height:50px;transition:transform .25s,visibility .25s}.tab.in-view{transform:none;visibility:visible}}
+
+/* the house you paint */
+#top{position:relative;height:calc(100svh - 41px);min-height:660px;max-height:1000px;overflow:hidden;background:linear-gradient(180deg,#A9D2EF,#DCEEF8 62%,#F9EFD9 84%)}
+#house{position:absolute;bottom:0;left:0;width:100%;height:100%}
+#top .words{position:absolute;left:0;right:0;top:0;padding-top:clamp(92px,14vh,150px);pointer-events:none}#top .words>*{max-width:9.2em}
+#top h1{font-size:clamp(50px,6.7vw,106px)}#top .words p{font-size:clamp(17px,1.45vw,21px);max-width:24em;margin-top:18px;font-weight:500}
+.paints{position:absolute;z-index:4;left:var(--gut);bottom:clamp(18px,3.4vh,34px);background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 18px 50px rgba(19,28,51,.26);display:flex;gap:16px 26px;align-items:end;flex-wrap:wrap;max-width:calc(100% - 2*var(--gut))}
+.pt b{display:block;font-size:15px;margin-bottom:9px}.pt b span{font-weight:500;color:var(--mute)}.sw{display:flex;gap:7px}
+.sw button{width:44px;height:44px;border-radius:10px;border:2px solid rgba(19,28,51,.2);padding:0;transition:transform .15s}.sw button:hover{transform:translateY(-4px)}.sw button[aria-pressed=true]{border:3px solid var(--ink);box-shadow:inset 0 0 0 3px #fff}
+@media(max-width:760px){#top{height:auto;min-height:0;max-height:none;padding-bottom:300px;background:linear-gradient(#6E9A56,#6E9A56) bottom/100% 304px no-repeat,linear-gradient(180deg,#A9D2EF,#DCEEF8 45%,#F9EFD9 62%)}#top .words{position:static;padding-top:88px}#house{position:relative;height:330px;margin-top:4px}#top h1{font-size:54px}.paints{left:12px;right:12px;bottom:14px;max-width:none;padding:16px;display:block}.paints .pt+.pt{margin-top:14px}.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.sw button{width:100%}.paints .btn{width:100%;margin-top:14px}}
+
+/* services */
+.sec{padding:clamp(80px,10vw,150px) 0}.lead{font-size:clamp(18px,1.5vw,22px);color:var(--mute);max-width:32em;margin-top:18px}
+.svc{display:grid;grid-template-columns:1fr 1.25fr;gap:0;border-radius:24px;overflow:hidden;background:var(--mist);position:sticky;top:calc(84px + var(--i)*14px);margin-top:28px;min-height:min(62vh,540px);box-shadow:0 -10px 40px rgba(19,28,51,.13)}
+.svc .tx{padding:clamp(26px,3.6vw,56px);display:flex;flex-direction:column}.svc h3{font-size:clamp(38px,4.6vw,70px)}.svc p{margin-top:16px;font-size:19px;max-width:24em}
+.svc .tags{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px;font-weight:600;color:var(--mute)}.svc .ft{margin-top:auto;padding-top:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.svc .ft span{font-weight:700}
+.svc .pic{position:relative;overflow:hidden}.svc .pic svg{position:absolute;inset:0;width:100%;height:100%}.svc .pic svg *{transition:fill .6s}
+@media(max-width:820px){.svc{grid-template-columns:1fr;top:calc(70px + var(--i)*8px)}.svc .pic{order:-1;height:30vh;min-height:220px}.svc .tx{min-height:310px;padding:24px 22px 26px}.svc h3{font-size:42px}.svc p{font-size:17px}}
+
+/* before and after */
+#ba{background:var(--ink);color:#fff}#ba .lead{color:#C9D3EA}
+.cmp{--x:50%;position:relative;overflow:hidden;height:min(80svh,800px);margin-top:clamp(30px,4vw,56px);border-radius:24px;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.cmp svg.f,.cmp .f>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cmp .b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .edge{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}.cmp .grip{position:absolute;top:50%;left:var(--x);width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--red);border:4px solid #fff;display:grid;place-items:center;pointer-events:none}
+.cmp .t{position:absolute;top:18px;padding:7px 15px;border-radius:9px;font-weight:700;pointer-events:none}.cmp .t.l{left:18px;background:var(--ink);color:#fff}.cmp .t.r{right:18px;background:#fff;color:var(--ink)}
+.cmp input{position:absolute;bottom:0;left:0;width:100%;height:1px;opacity:0;pointer-events:none}.cmp:has(input:focus-visible) .grip{outline:3px solid #fff;outline-offset:5px}
+@media(max-width:760px){.cmp{height:62svh;border-radius:16px}}
+
+/* your story, your reviews */
+.yours{display:grid;gap:22px;margin-top:clamp(30px,4vw,56px)}.yours div{border:2px dashed #93A3C6;border-radius:20px;padding:clamp(24px,2.8vw,40px)}.yours h3{font-size:clamp(28px,2.6vw,40px);letter-spacing:-.025em}.yours p{margin-top:12px;color:var(--mute)}
+@media(min-width:860px){.yours{grid-template-columns:repeat(3,1fr)}}
+#end{background:var(--wall);transition:background .6s;padding:clamp(80px,10vw,150px) 0;position:relative;overflow:hidden}#end .bx{background:#fff;border-radius:26px;padding:clamp(30px,5vw,80px)}#end .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+footer.l{padding:26px 0 90px;color:var(--mute);font-size:15px}
+/* booking drawer */
+#book{position:fixed;inset:0 0 0 auto;width:min(620px,100vw);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--ink);overflow:hidden}
+#book[open]{display:flex;flex-direction:column;animation:sl .32s cubic-bezier(.2,.8,.2,1)}@keyframes sl{from{transform:translateX(100%)}}
+#book::backdrop{background:rgba(18,16,14,.6)}
+.bh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 28px;border-bottom:1.5px solid var(--ink)}.bh b{font:800 28px/1 var(--head);text-transform:uppercase}
+.x{width:48px;height:48px;border:0;background:none;font-size:30px;line-height:1}
+.bb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:24px 28px 34px}
+.bf{border-top:1.5px solid var(--ink);padding:14px 28px calc(14px + env(safe-area-inset-bottom));background:var(--mist)}
+.bf .pr{display:flex;justify-content:space-between;gap:14px;align-items:end;margin-bottom:12px}.bf .pr span{font-size:15px;line-height:1.35}.bf .pr b{font:800 38px/.9 var(--head);white-space:nowrap}
+.ex{display:inline-block;background:#FFD36A;color:#000;font-weight:700;padding:0 7px;border-radius:2px}
+.row{display:flex;gap:10px}.row .btn{flex:1;padding:0 14px}.row .back{flex:0 0 auto}
+.prog{display:flex;gap:6px;margin-bottom:22px}.prog i{flex:1;height:5px;background:#E3DDD0}.prog i.on{background:var(--red)}
+#app h3{font-size:46px}#app h3:focus{outline:0}.sub2{color:var(--mute);margin-top:8px}
+.job{display:grid;grid-template-columns:92px 1fr 30px;gap:16px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid #D9D2C4;border-radius:3px;padding:8px 14px 8px 8px;margin-top:10px}
+.job .im{height:74px;background-size:cover;background-position:center;border-radius:2px}.job b{display:block;line-height:1.25}.job small{color:var(--mute);font-size:14.5px;line-height:1.35;display:block}.job:hover{border-color:var(--ink)}.job.on{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.ck{width:30px;height:30px;border:1.5px solid var(--ink);border-radius:2px;display:grid;place-items:center}.job.on .ck{background:var(--red);border-color:var(--red)}.ck svg{opacity:0}.job.on .ck svg{opacity:1}
+fieldset{border:0;margin:24px 0 0;padding:0;min-width:0}legend,.lab2{font-weight:700;padding:0;margin-bottom:10px;display:block}legend span,.lab2 span{font-weight:400;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1.5px solid #D9D2C4;background:#fff;border-radius:3px;min-height:48px;padding:9px 16px;text-align:left;line-height:1.25}.chip small{display:block;color:var(--mute);font-size:13.5px}.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}.chip.on small{color:#DAD3C5}
+.sect{border-top:1.5px solid #D9D2C4;margin-top:28px;padding-top:24px}.sect:first-of-type{border:0;margin-top:20px;padding-top:0}.sect h4{font:800 30px/1 var(--head);text-transform:uppercase;margin:0}
+.err{color:#1B36B5;font-weight:600;margin-bottom:10px}.err:empty{display:none}
+.calh{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}.calh b{font:800 30px/1 var(--head);text-transform:uppercase}.calh button{width:48px;height:48px;border:1.5px solid #D9D2C4;background:#fff;border-radius:3px;font-size:22px}.calh button:disabled{opacity:.3}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.days span{text-align:center;font-size:13.5px;color:var(--mute)}
+.day{height:46px;min-width:0;border:1.5px solid #D9D2C4;background:#fff;border-radius:3px;font-weight:600;padding:0}.day:hover:not(:disabled){border-color:var(--ink)}.day:disabled{border-color:transparent;background:none;color:#A39C8F;font-weight:400;cursor:default}.day.on{background:var(--red);border-color:var(--red);color:#fff}
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wins .chip{text-align:center;padding:11px 6px}
+#book input:not([type=file],[type=checkbox]),textarea{width:100%;min-height:52px;border:1.5px solid #8C8578;border-radius:3px;padding:12px 14px;font:inherit;background:#fff;color:var(--ink)}.f{margin-top:18px}
+.drop{position:relative;display:block;border:1.5px dashed #8C8578;border-radius:3px;padding:20px;text-align:center}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.th{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.th div{position:relative}.th img{width:78px;height:78px;object-fit:cover}.th button{position:absolute;top:-9px;right:-9px;width:30px;height:30px;border:0;border-radius:50%;background:var(--ink);color:#fff}
+.sum{list-style:none;padding:0;margin:22px 0}.sum li{padding:13px 0;border-top:1.5px solid #D9D2C4;display:flex;gap:16px;justify-content:space-between}.sum span{color:var(--mute)}.sum b{text-align:right}
+@media(max-width:480px){.bb,.bf{padding-left:18px;padding-right:18px}.bh{padding-left:18px}.wins{grid-template-columns:1fr}.wins .chip{display:flex;justify-content:space-between;align-items:center}}
+
+.bh b,#app h3,.sect h4,.calh b{text-transform:none;letter-spacing:-.03em}#app h3{font-size:36px}.sect h4,.calh b{font-size:25px}.bf .pr b{font-size:32px;letter-spacing:-.03em}.chip,.job,.day{border-radius:9px}@media(max-width:480px){.bf .pr b{font-size:25px}.bf .pr{align-items:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.svc{position:relative;top:0}}
+</style>
+</head>
+<body>
+<div class="demo">Sample by Handled: made-up company, made-up prices. <a href="https://handledbooking.com">Get one like it</a></div>
+<header class="nav" id="nav"><div class="bar"><a class="brand" href="#top"><i aria-hidden="true"></i>Your Painting Co.</a><a class="l" href="#services">Services</a><a class="l" href="#ba">Before and after</a><a class="l tel" data-tel></a></div></header>
+<button type="button" class="tab" onclick="openBook()">Book now</button>
+<main>
+<section id="top">
+  <div class="words in"><h1>Pick a color. We'll paint it.</h1><p>Try it on the house, see your price, and book a free visit.</p></div>
+  <svg id="house" role="img" aria-label="A house you can paint by picking a color"></svg>
+  <div class="paints"><div class="pt"><b>Walls <span id="wn"></span></b><div class="sw" id="ws"></div></div><div class="pt"><b>Door and shutters <span id="dn"></span></b><div class="sw" id="ds"></div></div><button type="button" class="btn" onclick="openBook('exterior')">Price this house</button></div>
+</section>
+<section class="sec" id="services"><div class="in"><h2>One crew for the whole house</h2><p class="lead">Your color follows you down the page. Go back up and change it any time.</p><div id="svcs"></div></div></section>
+<section class="sec" id="ba"><div class="in"><h2>Same house, one week apart</h2><p class="lead">Drag the handle. On your real site, this is one of your own jobs.</p>
+  <div class="cmp" id="cmp"><div class="f" id="fa"></div><div class="b f" id="fb"></div><span class="t l">Before</span><span class="t r">After</span><div class="edge"></div><div class="grip" aria-hidden="true"><svg width="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><input type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div></div></section>
+<section class="sec" id="yours"><div class="in"><h2>This part is all yours</h2><p class="lead">On your real site, these fill up with your own story, photos and reviews.</p><div class="yours"><div><h3>Your story</h3><p>How you started, how long you've been painting, and a photo of you and the crew.</p></div><div><h3>Your jobs</h3><p>Real photos of real houses, with the town each one is in.</p></div><div><h3>Your reviews</h3><p>Your best Google reviews, word for word, with the customer's name.</p></div></div></div></section>
+<section id="end"><div class="in"><div class="bx"><h2>Ready when you are</h2><p class="lead">Pick a day up to two months out. The visit is free.</p><div class="acts"><button type="button" class="btn" onclick="openBook()">Book a free visit</button><a class="btn ghost" data-tel></a></div></div></div></section>
+</main>
+<footer class="l"><div class="in">Your Painting Co. is a made-up company. Sample website by Handled.</div></footer>
+<dialog id="book" aria-label="Book a free visit"><div class="bh"><b>Book a free visit</b><button type="button" class="x" aria-label="Close" onclick="$('#book').close()">×</button></div><div class="bb" id="app"></div><div class="bf" id="foot"></div></dialog>
+
+<script src="art.js"></script><script src="business.js"></script><script src="pricing.js"></script>
+<script>
+var B=globalThis.BUSINESS,P=globalThis.Pricing,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var SVC={},CALM=matchMedia("(prefers-reduced-motion: reduce)").matches,root=document.documentElement.style;
+B.services.forEach(function(s){SVC[s.id]=s;s.image=Art.uri(Art[s.art]("#7C9A82","#F0B541"))});
+$$("[data-tel]").forEach(function(a){a.href="tel:"+B.phone;a.textContent=(a.className.indexOf("btn")>=0?"Call ":"")+B.phoneDisplay});
+
+/* ---- paint the house: the old color stays underneath while the new one rolls across ---- */
+var COL={wall:B.walls[1][1],door:B.doors[0][1]};
+(function(){var h=$("#house");h.innerHTML=Art.defs+'<defs><clipPath id="wipe"><rect id="wr" x="280" y="0" width="900" height="760"/></clipPath></defs><circle cx="1080" cy="-20" r="58" fill="#FFF4D6"/><g fill="#fff" opacity=".75"><path d="M130 -60q8-30 40-26 14-30 48-18 34-14 48 16 34-2 34 28z"/><path d="M780 -80q6-22 30-19 10-22 36-13 26-10 36 12 25-1 25 20z"/></g>'+Art.tree(-430,604,.8,"#6FA074")+Art.tree(-250,604,.62,"#5C8F63")+Art.tree(60,604,.72,"#6FA074")+Art.tree(228,604,.9,"#5C8F63")+Art.tree(1210,604,1.1,"#4B7D56")+Art.tree(1400,604,1.3,"#6FA074")+Art.ground(0,-1800,5200)+'<g id="la">'+Art.walls(COL.wall)+'</g><g id="lb" clip-path="url(#wipe)">'+Art.walls("var(--wall)")+'</g>'+Art.top("var(--door)")+Art.yard()+
+ '<g id="rol" opacity="0"><path d="M20-14v44H2v64" stroke="#1B2433" stroke-width="7" fill="none"/><rect x="-9" y="90" width="20" height="84" rx="6" fill="#2447E5"/><rect id="rc" x="-34" y="-70" width="46" height="112" rx="12" style="fill:var(--wall)" stroke="#1B2433" stroke-width="4"/></g>'})();
+function frame(){var h=$("#house"),m=innerWidth<=760;h.setAttribute("viewBox",m?"300 60 810 640":"-600 -235 1770 990");h.setAttribute("preserveAspectRatio",m?"xMidYMax slice":"xMaxYMax slice")}
+frame();addEventListener("resize",frame);
+var anim=0;
+function paint(c,quick){var old=COL.wall;COL.wall=c;$("#la g").style.fill=old;root.setProperty("--wall",c);cancelAnimationFrame(anim);var r=$("#wr"),k=$("#rol");
+ if(CALM||quick){r.setAttribute("width",900);k.setAttribute("opacity",0);swatches();return}
+ swatches();var t0=0;k.setAttribute("opacity",1);r.setAttribute("width",0);
+ anim=requestAnimationFrame(function go(t){t0=t0||t;var p=Math.min(1,(t-t0)/1500),x=300+p*810;r.setAttribute("width",x-280);k.setAttribute("transform","translate("+x+" "+(400+Math.sin(p*Math.PI*9)*150)+")");if(p<1)anim=requestAnimationFrame(go);else{r.setAttribute("width",900);k.setAttribute("opacity",0)}})}
+function hang(c){COL.door=c;root.setProperty("--door",c);swatches()}
+function swatches(){var f=function(l,cur,fn){return l.map(function(x){return '<button type="button" style="background:'+x[1]+'" aria-label="'+x[0]+'" title="'+x[0]+'" aria-pressed="'+(x[1]==cur)+'" data-c="'+x[1]+'" onclick="'+fn+'(\''+x[1]+'\')"></button>'}).join("")},nm=function(l,c){return l.filter(function(x){return x[1]==c})[0][0]},act=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.c:null;
+ $("#ws").innerHTML=f(B.walls,COL.wall,"paint");$("#ds").innerHTML=f(B.doors,COL.door,"hang");$("#wn").textContent=nm(B.walls,COL.wall);$("#dn").textContent=nm(B.doors,COL.door);if(act){var e=document.querySelector('.sw [data-c="'+act+'"]');if(e)e.focus({preventScroll:true})}}
+root.setProperty("--wall",COL.wall);root.setProperty("--door",COL.door);swatches();
+/* paints itself once so people see that it moves */
+if(!CALM)setTimeout(function(){if(COL.wall==B.walls[1][1])paint(B.walls[2][1])},1400);
+
+$("#svcs").innerHTML=B.services.map(function(s,i){return '<article class="svc" style="--i:'+i+'"><div class="tx"><h3>'+esc(s.name)+'</h3><p>'+esc(s.text)+'</p><div class="tags">'+s.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join("")+'</div><div class="ft"><button type="button" class="btn" onclick="openBook(\''+s.id+'\')" aria-label="Get a price: '+esc(s.name)+'">'+(s.mode=="inspect"?"Book a visit":"Get a price")+'</button></div></div><div class="pic" aria-hidden="true">'+Art[s.art]("var(--wall)","var(--door)")+'</div></article>'}).join("");
+$("#fa").innerHTML=Art.still("var(--wall)","var(--door)");$("#fb").innerHTML=Art.still("#BDB199","#7B7468",1);
+function nav(){var past=$("#top").getBoundingClientRect().bottom<80;$("#nav").classList.toggle("solid",scrollY>60);$(".tab").classList.toggle("in-view",past&&$("#end").getBoundingClientRect().top>innerHeight*.6)}
+addEventListener("scroll",nav,{passive:true});nav();
+$("#book").addEventListener("click",function(e){if(e.target===e.currentTarget){var b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left)e.currentTarget.close()}});
+(function(){var c=$("#cmp"),r=c.querySelector("input"),down=false;function set(v){v=Math.max(0,Math.min(100,v));c.style.setProperty("--x",v+"%");r.value=v}
+ function at(e){var b=c.getBoundingClientRect();return (e.clientX-b.left)/b.width*100}
+ c.addEventListener("pointerdown",function(e){if(e.button)return;down=true;try{c.setPointerCapture(e.pointerId)}catch(_){}if(e.pointerType=="mouse"){e.preventDefault();set(at(e))}});
+ c.addEventListener("pointermove",function(e){if(down)set(at(e))});["pointerup","pointercancel","lostpointercapture"].forEach(function(n){c.addEventListener(n,function(){down=false})});
+ r.addEventListener("input",function(){set(+r.value)});
+ if(!CALM){set(94);var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();var t0=0;requestAnimationFrame(function go(t){if(down)return;t0=t0||t;var k=Math.min(1,(t-t0)/1500);set(94-44*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(go)})},{threshold:.45});o.observe(c)}})();
+
+/* ---- booking drawer ---- */
+var S;function fresh(){return{step:1,jobs:[],ans:{},day:null,win:null,start:null,month:0,ph:[],name:"",phone:"",email:"",addr:"",note:"",ok:false}}S=fresh();
+function openBook(id){if(S.step==5)S=fresh();if(id&&S.jobs.indexOf(id)<0)toggle(id,1);if(id)S.step=2;if(!S.month)S.month=firstMonth();draw();$("#app").scrollTop=0;if(!$("#book").open)$("#book").showModal();var h=$("#app h3");if(h)h.focus()}
+function items(){return S.jobs.map(function(id){return{service:SVC[id],answers:S.ans[id]}})}
+function priceText(){var t=P.quoteBuild(items(),"");if(!S.jobs.length)return "";if(!t.lo)return B.inspectText;return P.money(t.lo)+(t.hi>t.lo?" – "+P.money(t.hi):"")+(t.open||t.inspect?"+":"")}
+/* Working days: every job added up, since one crew does them back to back. */
+function jobDays(){var a=0,b=0;S.jobs.forEach(function(id){var s=SVC[id];if(!s.days)return;var x=0;(s.questions||[]).forEach(function(q){var v=S.ans[id][q.id];q.options.forEach(function(o){if((q.multi?(v||[]).indexOf(o.id)>=0:v==o.id)&&o.addDays)x+=o.addDays})});a+=s.days[0]+x;b+=s.days[1]+x});return b?[a,b]:null}
+function from(s){if(s.mode=="inspect")return B.inspectText;var m=Math.min.apply(0,s.questions[0].options.map(function(o){return o.add||1e9}));return "From "+P.money(m)}
+/* Near the end of a month there's little left to book, so open on the next one. */
+function firstMonth(){var t=today(),n=0;for(var d=t;d.getMonth()==t.getMonth();d=plus(d,1))if(openDay(d))n++;return n<4?1:0}
+function toggle(id,quiet){var i=S.jobs.indexOf(id);if(i<0){S.jobs.push(id);if(!S.ans[id]){var a={};SVC[id].questions.forEach(function(q){a[q.id]=q.multi?[]:q.options[0].id});S.ans[id]=a}}else S.jobs.splice(i,1);if(!quiet)draw()}
+function pick(id,q,o){var Q=SVC[id].questions.filter(function(x){return x.id==q})[0],a=S.ans[id];if(Q.multi){var i=a[q].indexOf(o);i<0?a[q].push(o):a[q].splice(i,1)}else a[q]=o;draw()}
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function plus(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function openDay(d){var a=plus(today(),B.visit.firstDay),z=plus(today(),B.visit.daysAhead);return d>=a&&d<=z&&B.visit.closed.indexOf(d.getDay())<0}
+function winsFor(d){return B.visit.windows.filter(function(w){return d.getDay()!=6||B.visit.saturday.indexOf(w.id)>=0})}
+function long(d){return d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}
+function setDay(t){S.day=t;if(S.win&&!winsFor(new Date(t)).some(function(w){return w.id==S.win}))S.win=null;draw()}
+function go(n){keep();S.step=n;draw();$("#app").scrollTop=0;var h=$("#app h3");if(h)h.focus({preventScroll:true})}
+function keep(){[["nm","name"],["tl","phone"],["em","email"],["ad","addr"],["nt","note"]].forEach(function(x){var e=document.getElementById(x[0]);if(e)S[x[1]]=e.value.trim()});var c=document.getElementById("ck");if(c)S.ok=c.checked}
+function fail(t,id){$("#err").textContent=t;if(id)document.getElementById(id).focus()}
+function next(){keep();if(S.step==1&&!S.jobs.length)return fail("Pick at least one job first.");if(S.step==2&&!S.jobs.length)return go(1);
+ if(S.step==3){if(!S.day)return fail("Pick a day for the visit.");if(!S.win)return fail("Pick a time of day.");if(!S.start)return fail("Tell us when you'd like the work to start.")}
+ if(S.step==4){if(!S.name)return fail("Add your name.","nm");var d=S.phone.replace(/\D/g,"");if(!(d.length==10||d.length==11&&d[0]=="1"))return fail("Enter a 10-digit phone number.","tl");if(!/\d/.test(S.addr)||S.addr.length<8)return fail("Add the address, so we know where to go.","ad");if(S.email&&!/^\S+@\S+\.\S+$/.test(S.email))return fail("That email doesn't look right.","em")}
+ go(S.step+1)}
+function addPh(f){keep();[].slice.call(f,0,6-S.ph.length).forEach(function(x){S.ph.push(URL.createObjectURL(x))});draw()}
+function rmPh(i){keep();S.ph.splice(i,1);draw()}
+function chip(on,label,note,fn){return '<button type="button" class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="'+fn+'">'+esc(label)+(note?'<small>'+esc(note)+'</small>':'')+'</button>'}
+function cal(){var t=today(),m=new Date(t.getFullYear(),t.getMonth()+S.month,1),n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),last=plus(t,B.visit.daysAhead),more=new Date(m.getFullYear(),m.getMonth()+1,1)<=last,h='<div class="calh"><button type="button" aria-label="Earlier month" onclick="S.month--;draw()"'+(S.month?'':' disabled')+'>‹</button><b>'+m.toLocaleDateString("en-US",{month:"long",year:"numeric"})+'</b><button type="button" aria-label="Later month" onclick="S.month++;draw()"'+(more?'':' disabled')+'>›</button></div><div class="days">'+["Su","Mo","Tu","We","Th","Fr","Sa"].map(function(x){return '<span aria-hidden="true">'+x+'</span>'}).join("");
+ for(var i=0;i<m.getDay();i++)h+='<i></i>';for(i=1;i<=n;i++){var d=new Date(m.getFullYear(),m.getMonth(),i),o=openDay(d);h+='<button type="button" class="day'+(S.day==+d?' on':'')+'"'+(o?' onclick="setDay('+(+d)+')" aria-pressed="'+(S.day==+d)+'"':' disabled')+' aria-label="'+long(d)+'">'+i+'</button>'}return h+'</div>'}
+function view(){var h='<div class="prog" aria-hidden="true">'+[1,2,3,4].map(function(i){return '<i class="'+(i<=S.step?'on':'')+'"></i>'}).join("")+'</div>',H=function(t){return '<h3 tabindex="-1">'+t+'</h3>'};
+ if(S.step==1)return h+H("What needs work?")+'<p class="sub2">Pick one or more.</p><div style="margin-top:16px">'+B.services.map(function(s){var on=S.jobs.indexOf(s.id)>=0;return '<button type="button" class="job'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="toggle(\''+s.id+'\')"><span class="im" style="background-image:url('+s.image+')"></span><span><b>'+esc(s.name)+'</b><small>'+esc(s.blurb)+' '+from(s)+'</small></span><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>'}).join("")+'</div>';
+ if(S.step==2)return h+H("A few details")+'<p class="sub2">Your best guess is fine. We check everything at the visit.</p>'+S.jobs.map(function(id){var s=SVC[id];return '<div class="sect"><h4>'+esc(s.name)+'</h4>'+s.questions.map(function(q){return '<fieldset><legend>'+esc(q.label)+(q.multi?' <span>Pick any, or skip</span>':'')+'</legend><div class="chips">'+q.options.map(function(o){var v=S.ans[id][q.id],on=q.multi?v.indexOf(o.id)>=0:v==o.id;return chip(on,o.label,o.note,"pick('"+id+"','"+q.id+"','"+o.id+"')")}).join("")+'</div></fieldset>'}).join("")+'</div>'}).join("")+'<div class="sect"><span class="lab2">Photos <span>Optional, up to 6</span></span><label class="drop"><input type="file" accept="image/*" multiple aria-label="Add photos" onchange="addPh(this.files)"><b>Add photos of the job</b></label><div class="th">'+S.ph.map(function(u,i){return '<div><img src="'+u+'" alt="Your photo '+(i+1)+'"><button type="button" aria-label="Remove photo '+(i+1)+'" onclick="rmPh('+i+')">×</button></div>'}).join("")+'</div></div>';
+ if(S.step==3){var d=S.day&&new Date(S.day);return h+H("Pick a day")+'<p class="sub2">We walk the job with you and give you the final price.</p>'+cal()+(d?'<fieldset><legend>'+long(d)+' <span>What time works?</span></legend><div class="wins">'+winsFor(d).map(function(w){return chip(S.win==w.id,w.label,w.time,"S.win='"+w.id+"';draw()")}).join("")+'</div></fieldset>':'')+'<fieldset><legend>When should the work start?</legend><div class="chips">'+B.starts.map(function(x,i){return chip(S.start==x,x,"","S.start=B.starts["+i+"];draw()")}).join("")+'</div></fieldset>'}
+ if(S.step==4){var f=function(id,l,t,v,ac,opt){return '<div class="f"><label class="lab2" for="'+id+'">'+l+(opt?' <span>Optional</span>':'')+'</label><input type="'+t+'" id="'+id+'" maxlength="200" autocomplete="'+ac+'" value="'+esc(v)+'"></div>'};return h+H("Where should we go?")+f("nm","Your name","text",S.name,"name")+f("tl","Mobile number","tel",S.phone,"tel")+f("ad","Address of the job","text",S.addr,"street-address")+f("em","Email","email",S.email,"email",1)+'<div class="f"><label class="lab2" for="nt">Anything we should know? <span>Optional</span></label><textarea id="nt" rows="3" maxlength="800">'+esc(S.note)+'</textarea></div><label class="f" style="display:flex;gap:12px;font-size:15px;color:var(--mute)"><input type="checkbox" id="ck" style="width:24px;height:24px;flex:none;accent-color:var(--red)"'+(S.ok?' checked':'')+'><span>Text me about this visit. Message and data rates may apply. Reply STOP to stop.</span></label>'}
+ var w=B.visit.windows.filter(function(x){return x.id==S.win})[0];return H(esc(S.name.split(" ")[0])+", you're on the calendar")+'<p class="sub2">'+(B.demo?"This is a preview, so nothing was sent. On the real site, the shop gets all of this right away.":"We'll contact you to confirm.")+'</p><ul class="sum"><li><span>Visit</span><b>'+long(new Date(S.day))+'<br>'+w.time+'</b></li><li><span>Where</span><b>'+esc(S.addr)+'</b></li><li><span>Work starts</span><b>'+esc(S.start)+'</b></li>'+S.jobs.map(function(id){return '<li><span>'+esc(SVC[id].short)+'</span><b>'+esc(P.answerLabels(SVC[id],S.ans[id]).join(", "))+'</b></li>'}).join("")+'</ul>'}
+function foot(){if(S.step==5)return '<div class="row"><button type="button" class="btn ghost back" onclick="S=fresh();S.month=firstMonth();go(1)">Start over</button><button type="button" class="btn" onclick="$(\'#book\').close()">Done</button></div>';
+ var pr=priceText(),d=jobDays();return (pr?'<div class="pr"><span>'+(B.examplePrices&&/\$/.test(pr)?'<i class="ex" style="font-style:normal">Example ballpark</i>':'Your ballpark')+(d?'<br>About '+d[0]+' to '+d[1]+' working days':'')+'</span><b>'+pr+'</b></div>':'')+'<div class="err" id="err" role="alert"></div><div class="row">'+(S.step>1?'<button type="button" class="btn ghost back" onclick="go('+(S.step-1)+')">Back</button>':'')+'<button type="button" class="btn" id="next" onclick="next()">'+["Next: a few details","Next: pick a day","Next: where to go","Book the visit"][S.step-1]+'</button></div>'}
+function draw(){keep();var f=document.activeElement,a=$("#app"),k=f&&a.contains(f)?[].indexOf.call(a.querySelectorAll("button,input,textarea"),f):-1,t=a.scrollTop;a.innerHTML=view();$("#foot").innerHTML=foot();a.scrollTop=t;if(k>=0){var n=a.querySelectorAll("button,input,textarea")[k];if(n)n.focus({preventScroll:true})}}
+</script>
+</body>
+</html>
