@@ -57,7 +57,7 @@ footer{color:var(--muted);font-size:13px;padding-top:14px;padding-bottom:22px}
 <header><img id="logo" src="photos/logo.png" alt="Golden Tint"><a id="call" href="#"></a></header>
 <main id="app"></main>
 <footer><span id="legal"></span> · <a href="privacy.html">Privacy</a></footer>
-<script src="business.js"></script>
+<script src="business.js?1798605695"></script>
 <script src="pricing.js"></script>
 <script>
 var B=globalThis.BUSINESS,P=globalThis.Pricing;
@@ -72,12 +72,18 @@ var A={service:null,body:null,vehicle:"",answers:{},unsure:[],when:null},I=0;
 
 /* The screens for the chosen service: what, car, each of the shop's own questions, when, price. */
 function screens(){var s=SVC[A.service],l=[{t:"service"}];if(!s)return l;l.push({t:"car"});
- (s.questions||[]).forEach(function(q){if(q.multi||q.options.length>1)l.push({t:"q",q:q})});return l.concat([{t:"when"},{t:"price"}])}
+ (s.questions||[]).forEach(function(q){if(!settled(q)&&(q.multi||q.options.length>1))l.push({t:"q",q:q})});return l.concat([{t:"when"},{t:"price"}])}
 /* A question's heading. business.js can set `ask`; otherwise "Shade" reads "Which shade?" and "Add-ons" reads "Any add-ons?". */
 function ask(q){if(q.ask)return q.ask;var l=q.label.replace(/\?*$/,"");if(/price for$/i.test(l))return "Which one is closest to yours?";if(/^what you want$/i.test(l))return "What do you want?";if(/\?$/.test(q.label)||/^(what|which|how|where|when|do|does|is|are|any)\b/i.test(l))return l+"?";return (q.multi?"Any ":"Which ")+(/^[A-Z][a-z]/.test(l)?l.charAt(0).toLowerCase()+l.slice(1):l)+"?"}
-/* "Not sure": start from the option the shop marked popular, else its lowest-priced one. The shop is told in the note. */
-function suggest(q){return q.options.filter(function(o){return o.popular})[0]||q.options.slice().sort(function(a,b){return (a.add||0)-(b.add||0)})[0]}
-function answers(){var o={};(SVC[A.service].questions||[]).forEach(function(q){var a=A.answers[q.id];o[q.id]=q.multi?(a||[]):(a||q.options[0].id)});return o}
+/* A question that only asks which car it is (every option lists `bodies`) is already answered by "What do you drive?" when one option fits. */
+function settled(q){if(q.multi||!A.body||!q.options.every(function(o){return o.bodies}))return null;var m=q.options.filter(function(o){return o.bodies.indexOf(A.body)>=0});return m.length==1?m[0]:null}
+/* "Not sure": keep to the options that fit their car (the model they typed, then its size), then start from the one the shop marked popular, else the lowest-priced. The shop is told in the note. */
+function suggest(q){var v=A.vehicle.toLowerCase(),best=null,len=0;q.options.forEach(function(o){(o.models||[]).forEach(function(x){if(v.indexOf(x)>=0&&x.length>len){best=o;len=x.length}})});if(best)return best;
+ var l=q.options.filter(function(o){return (o.bodies||[]).indexOf(A.body)>=0});if(!l.length)l=q.options;
+ return l.filter(function(o){return o.popular})[0]||l.slice().sort(function(a,b){return (a.add||0)-(b.add||0)})[0]}
+function notSure(){return (SVC[A.service].questions||[]).filter(function(q){return A.unsure.indexOf(q.id)>=0&&!settled(q)})}
+/* Worked out each time, so going back and changing the car changes the price too. */
+function answers(){var o={};(SVC[A.service].questions||[]).forEach(function(q){var a=A.answers[q.id],c=settled(q)||(A.unsure.indexOf(q.id)>=0?suggest(q):null);o[q.id]=q.multi?(a||[]):c?c.id:(a||q.options[0].id)});return o}
 function quote(){return P.quoteItem(SVC[A.service],answers(),A.body||"Car")}
 function start(s){if(s.tileText)return s.tileText;if(s.mode=="inspect")return B.inspectText||"Free inspection";
  var q=(s.questions||[]).filter(function(q){return !q.multi&&q.options.some(function(o){return o.add})})[0],best=null;
@@ -91,7 +97,7 @@ function html(){var l=screens(),x=l[I],n=l.length>1?l.length:6,s=SVC[A.service],
   return h+H(ask(q),q.multi?"Pick as many as you want.":"Pick one.")+'<div class="opts">'+q.options.map(function(o){var on=q.multi?a.indexOf(o.id)>=0:a==o.id&&A.unsure.indexOf(q.id)<0;return opt("pick('"+q.id+"','"+o.id+"')",o.label,pr(o),on,"",q.multi)}).join("")+(q.multi?'':'<button type="button" class="o q" onclick="unsure(\''+q.id+'\')"><span><b>Not sure, help me pick</b></span></button>')+'</div><p class="err" id="err" role="alert"></p>'+(q.multi?'<button type="button" class="btn" onclick="multiNext()">'+(a.length?"Next":q.required?"Next":"None of these")+'</button>':'')}
  if(x.t=="when")return h+H("When do you want it done?","No wrong answer.")+'<div class="opts">'+WHEN.map(function(w){return opt("pickWhen('"+w[0]+"')",w[1],"",A.when==w[0])}).join("")+'</div>';
  var r=quote(),rows=(s.questions||[]).map(function(q){var a=answers()[q.id],t=q.options.filter(function(o){return q.multi?a.indexOf(o.id)>=0:a==o.id}).map(function(o){return o.label}).join(", ");return t?'<li><span>'+esc(q.label)+'</span><span>'+esc(t)+'</span></li>':''}).join("");
- var tip=A.unsure.length?"We picked a starting point where you weren't sure. The shop can change it with you.":r.mode=="inspect"?"The shop checks your car first, then gives you the price.":r.mode=="from"?"That's the starting price. The shop confirms it for your car.":r.lo!=r.hi?"The exact price depends on your car. The shop confirms it with you.":"";
+ var tip=notSure().length?"We picked a starting point where you weren't sure. The shop can change it with you.":r.mode=="inspect"?"The shop checks your car first, then gives you the price.":r.mode=="from"?"That's the starting price. The shop confirms it for your car.":r.lo!=r.hi?"The exact price depends on your car. The shop confirms it with you.":"";
  return h+H(r.mode=="inspect"?"Here's your next step":"Here's your price",s.name+(A.vehicle?" for your "+A.vehicle:""))+'<div class="price"><div class="n">'+esc(P.priceText(r))+'</div><ul>'+rows+'</ul></div>'+(tip?'<p class="tip">'+tip+'</p>':'')+'<button type="button" class="btn" onclick="book()">Pick a time</button><p class="tip">Need more than one thing done? <a href="index.html">See everything we do</a></p>'}
 function show(){$("#app").innerHTML=html();window.scrollTo(0,0);var t=$("h1");if(show.n)t.focus({preventScroll:true});show.n=1}
 function to(i){I=i;show()}function fwd(){to(Math.min(I+1,screens().length-1))}function back(){to(Math.max(0,I-1))}
@@ -103,7 +109,7 @@ function pick(q,o){var d=SVC[A.service].questions.filter(function(x){return x.id
 function unsure(q){var d=SVC[A.service].questions.filter(function(x){return x.id==q})[0];A.answers[q]=suggest(d).id;if(A.unsure.indexOf(q)<0)A.unsure.push(q);fwd()}
 function multiNext(){var q=screens()[I].q;if(q.required&&!(A.answers[q.id]||[]).length){$("#err").textContent="Pick at least one.";return}fwd()}
 function pickWhen(w){A.when=w;fwd()}
-function note(){var s=SVC[A.service],w=WHEN.filter(function(x){return x[0]==A.when})[0],u=(s.questions||[]).filter(function(q){return A.unsure.indexOf(q.id)>=0}).map(function(q){return q.label});return ["From the survey."].concat(w?["When: "+w[1]+"."]:[],u.length?["Not sure about: "+u.join(", ")+"."]:[]).join(" ")}
+function note(){var s=SVC[A.service],w=WHEN.filter(function(x){return x[0]==A.when})[0],u=notSure().map(function(q){return q.label});return ["From the survey."].concat(w?["When: "+w[1]+"."]:[],u.length?["Not sure about: "+u.join(", ")+"."]:[]).join(" ")}
 /* Hand the finished build to index.html, which already does contact details, times, photos and sending. */
 function book(){try{sessionStorage.setItem("handled-survey",JSON.stringify({service:A.service,answers:answers(),body:A.body||"Car",vehicle:A.vehicle.trim(),note:note()}))}catch(e){}location.href="index.html"+location.search+"#build"}
 show();
