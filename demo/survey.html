@@ -6,15 +6,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your Shop · Get your price</title>
-<meta name="description" content="Answer a few quick questions and see your price at Your Shop.">
+<title>Halfmoon Auto Studio · Get your price</title>
+<meta name="description" content="Answer a few quick questions and see your price at Halfmoon Auto Studio.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Your Shop">
+<meta property="og:site_name" content="Halfmoon Auto Studio">
 <meta property="og:title" content="What would it cost for your car?">
-<meta property="og:description" content="A few quick questions, then your price at Your Shop.">
-<meta property="og:image" content="photos/hero.svg">
+<meta property="og:description" content="A few quick questions, then your price at Halfmoon Auto Studio.">
+<meta property="og:image" content="https://handledbooking.com/demo/photos/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#07070B">
+<meta name="theme-color" content="#0B0D11">
 <meta name="robots" content="noindex, nofollow"><!-- hidden from Google while it's a preview: set searchEngines: true in business.js at launch -->
 <link rel="icon" href="photos/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +54,7 @@ footer{color:var(--muted);font-size:13px;padding-top:14px;padding-bottom:22px}
 </head>
 <body>
 <div id="hero" aria-hidden="true"></div>
-<header><img id="logo" src="photos/logo.svg" alt="Your Shop"><a id="call" href="#"></a></header>
+<header><img id="logo" src="photos/logo.png" alt="Halfmoon Auto Studio"><a id="call" href="#"></a></header>
 <main id="app"></main>
 <footer><span id="legal"></span> · <a href="privacy.html">Privacy</a></footer>
 <script src="business.js"></script>
@@ -65,7 +65,7 @@ function $(s){return document.querySelector(s)}
 function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 (function brand(){var c=B.colors||{},r=document.documentElement.style;["bg","card","card2","line","pink","red","text","muted"].forEach(function(k){if(c[k])r.setProperty("--"+k,c[k])});
  $("#hero").style.backgroundImage="url('"+B.heroPhoto+"')";$("#call").href="tel:"+B.phone;$("#call").textContent=B.phoneDisplay;$("#legal").textContent=B.legalName;
- if(B.demo&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){var d=document.createElement("div");d.className="pv";d.textContent="Preview: requests on this page are not sent to the shop yet.";document.body.prepend(d)}})();
+ if(B.demo&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){var d=document.createElement("div");d.className="pv";d.textContent="Preview: requests on this page are not sent to the shop yet.";if(B.demoNote){d.textContent=B.demoNote.text+" ";if(B.demoNote.link){var dl=document.createElement("a");dl.href=B.demoNote.link;dl.textContent=B.demoNote.linkText;dl.style.color="inherit";d.append(dl)}}document.body.prepend(d)}})();
 var MOB=B.locations.some(function(l){return l.mobile}),SVC={};B.services.forEach(function(s){SVC[s.id]=s});
 var WHEN=[["soon","As soon as you can"],["weeks","In the next few weeks"],["looking","Just checking prices"]];
 var A={service:null,body:null,vehicle:"",answers:{},unsure:[],when:null},I=0;

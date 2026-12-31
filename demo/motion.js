@@ -64,7 +64,7 @@
     .from("#eyebrow", { y: 14, opacity: 0, duration: 0.6 }, 0.1)
     .from(heroWords, { yPercent: 115, duration: 0.85, stagger: 0.07 }, 0.18)
     .from("#intro", { y: 16, opacity: 0, duration: 0.7 }, 0.5)
-    .from("#trust .pill, #soc a", { y: 12, opacity: 0, duration: 0.5, stagger: 0.06 }, 0.65)
+    .from("#cta .btn, #trust .pill, #stats>*, #soc a", { y: 12, opacity: 0, duration: 0.5, stagger: 0.06 }, 0.65)
     .from("#app", { y: 46, opacity: 0, duration: 0.9 }, 0.45);
   reveal();
 
@@ -99,7 +99,7 @@
   });
 
   /* Cards: How it works, shop locations, gallery. */
-  var cards = ".steps3>div, .loc, #gal button";
+  var cards = ".steps3>div, .loc, #gal button, .film, .rev";
   g.set(cards, { y: 34, opacity: 0 });
   ST.batch(cards, {
     start: "top 92%", once: true,
