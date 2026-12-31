@@ -233,6 +233,7 @@ footer{padding-bottom:calc(28px + var(--badge,0px))}
 .view{position:relative;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line)}
 .view svg{display:block;width:100%;height:auto}
 .view .glass{transition:opacity .55s ease}
+.sw{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:-3px;border:1px solid rgba(255,255,255,.35)}
 .view .badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.72);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px}
 .view .sim{position:absolute;right:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.6);border-radius:6px;padding:2px 7px}
 .look{display:grid;gap:18px;margin-top:22px}
@@ -298,7 +299,7 @@ html.lenis,html.lenis body{height:auto}
 <div class="hero"><div class="bg" id="hero-bg" style="background-image:url('photos/hero.jpg')"></div><div class="wrap">
   <div class="eyebrow" id="eyebrow">Your City · Sample shop</div>
   <h1 id="headline">Your car.<span>Your price.</span></h1>
-  <p id="intro">Tint, wraps, paint protection, ceramic and detailing. Choose what you want, see the price and book a time in about two minutes.</p>
+  <p id="intro">Detailing, wraps, paint protection, ceramic coating and tint. Choose what you want, see the price and book a time in about two minutes.</p>
   <div class="cta" id="cta" hidden></div>
   <div class="chips-row" id="trust"></div>
   <div class="stats" id="stats" hidden></div>
@@ -324,7 +325,7 @@ html.lenis,html.lenis body{height:auto}
 <section><div class="wrap">
   <h2>How it <em>works</em></h2>
   <div class="steps3">
-    <div><b>01</b><h3>Pick the job</h3><p>Tint, a wrap, film, coating or a detail. Stack as many as you want in one visit.</p></div>
+    <div><b>01</b><h3>Pick the job</h3><p>A detail, a wrap, film, coating or tint. Stack as many as you want in one visit.</p></div>
     <div><b>02</b><h3>See your price</h3><p>It changes with your car and what you choose, before you talk to anybody.</p></div>
     <div><b>03</b><h3>Book it</h3><p>Pick an open time. The shop gets a text with the car, the job and the time.</p></div>
   </div>
@@ -474,19 +475,34 @@ function shadeQ(s){return (s.questions||[]).filter(function(q){return q.id=="sha
 function vlt(q,id){var o=q.options.filter(function(o){return o.id==id})[0];return o?parseInt(o.label,10):100}
 /* How much of the lit interior shows through the glass: 100 = no film. The photo itself is the darkest film. */
 function glassOpacity(v){return Math.max(0,Math.min(.9,Math.pow(v/100,.88)*.9-.055)).toFixed(3)}
-function shadeView(v,label){var x=B.shadePreview;return '<div class="view"><svg viewBox="'+x.view+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(x.alt||"Shade preview")+'"><image href="'+x.photo+'" width="'+x.size[0]+'" height="'+x.size[1]+'"/><g class="glass" style="opacity:'+glassOpacity(v)+'"><g transform="'+(x.transform||"")+'"><clipPath id="gl'+(++shadeView.n)+'"><path d="'+x.glass+'"/></clipPath><g clip-path="url(#gl'+shadeView.n+')">'+x.inside.replace(/ID/g,"in"+shadeView.n)+'</g></g></g></svg><span class="badge">'+esc(label)+'</span><span class="sim">Simulated preview</span></div>'}
+/* Wrap colors on the same photo: B.wrapPreview = {service, answers, view, body, sub}. The wrap service has a question with id "color" whose options carry hex (and lift, 0 to 1: how much the color brightens the shadows).
+   The body outline is filled twice (multiply, then a light screen), so the photo's own shadows and reflections stay. */
+function wrapQ(){var w=B.wrapPreview;return w&&B.shadePreview?SVC[w.service].questions.filter(function(q){return q.id=="color"})[0]:null}
+function wrapColor(id){return ((wrapQ()||{options:[]}).options.filter(function(o){return o.id==id&&o.hex})[0])||null}
+function wrapLayer(o){var w=B.wrapPreview;if(!w)return "";var d=w.body+B.shadePreview.glass,h=o?o.hex:"#888888",l=o&&o.lift!=null?o.lift:.34;return '<path class="wm" d="'+d+'" fill-rule="evenodd" fill="'+(o?h:"#ffffff")+'" style="mix-blend-mode:multiply;transition:fill .4s ease"/><path class="ws" d="'+d+'" fill-rule="evenodd" fill="'+h+'" opacity="'+(o?l:0)+'" style="mix-blend-mode:screen;transition:fill .4s ease,opacity .4s ease"/>'}
+function setWrap(root,o){var m=root&&root.querySelector(".wm"),n=root&&root.querySelector(".ws");if(!m)return;m.setAttribute("fill",o?o.hex:"#ffffff");if(o)n.setAttribute("fill",o.hex);n.setAttribute("opacity",o?(o.lift!=null?o.lift:.34):0)}
+function shadeView(v,label,color,view){var x=B.shadePreview;return '<div class="view"><svg viewBox="'+(view||x.view)+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(x.alt||"Shade preview")+'"><image href="'+x.photo+'" width="'+x.size[0]+'" height="'+x.size[1]+'"/>'+wrapLayer(color)+'<g class="glass" style="opacity:'+glassOpacity(v)+'"><g transform="'+(x.transform||"")+'"><clipPath id="gl'+(++shadeView.n)+'"><path d="'+x.glass+'"/></clipPath><g clip-path="url(#gl'+shadeView.n+')">'+x.inside.replace(/ID/g,"in"+shadeView.n)+'</g></g></g></svg><span class="badge">'+esc(label)+'</span><span class="sim">Simulated preview</span></div>'}
 shadeView.n=0;
 function setGlass(root,v,label){var g=root&&root.querySelector(".glass");if(!g)return;g.style.opacity=glassOpacity(v);root.querySelector(".badge").textContent=label}
-var LK={svc:null,shade:null};
+var LK={svc:null,shade:null,mode:"tint",color:null};
 function lookSvcs(){return B.services.filter(shadeQ)}
-function lookPanel(){var s=SVC[LK.svc],q=shadeQ(s),L=lookSvcs(),pre={shade:LK.shade||q.options[0].id};
- $("#look-panel").innerHTML=(L.length>1?'<div class="q">Film</div><div class="chips" role="group" aria-label="Film">'+L.map(function(x){var on=x.id==LK.svc;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="lookFilm(\''+x.id+'\')">'+esc(x.short||x.name)+'</button>'}).join("")+'</div>':'')+
+/* Two tabs when there's a wrap preview. The car keeps both choices, so they can see the color and the tint together. */
+function lookTabs(){return wrapQ()?'<div class="q">What do you want to see?</div><div class="chips" role="group" aria-label="Preview">'+[["wrap","Wrap color"],["tint","Window tint"]].map(function(t){var on=LK.mode==t[0];return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="lookMode(\''+t[0]+'\')">'+t[1]+'</button>'}).join("")+'</div>':''}
+function lookBadge(){var o=wrapColor(LK.color),q=shadeQ(SVC[LK.svc]),t=LK.shade?q.options.filter(function(x){return x.id==LK.shade})[0].label:"";$("#look-view .badge").textContent=(o?o.label+(t?" + "+t+" tint":" wrap"):t?t+" shade":wrapQ()?"Factory":"No film");
+ if(wrapQ())$("#look-view svg").setAttribute("viewBox",LK.mode=="wrap"?B.wrapPreview.view:B.shadePreview.view)}
+function lookMode(m){LK.mode=m;lookBadge();lookPanel()}
+function lookColor(id){LK.color=id;LK.mode="wrap";setWrap($("#look-view"),wrapColor(id));lookBadge();lookPanel()}
+function wrapPanel(){var w=B.wrapPreview,s=SVC[w.service],q=wrapQ(),pre=Object.assign({},w.answers);if(LK.color)pre.color=LK.color;
+ $("#look-panel").innerHTML=lookTabs()+'<div class="q">Color</div><div class="chips" role="group" aria-label="Color"><button class="chip'+(LK.color?'':' on')+'" aria-pressed="'+!LK.color+'" onclick="lookColor(null)">Factory</button>'+q.options.filter(function(o){return o.hex}).map(function(o){var on=LK.color==o.id;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="lookColor(\''+o.id+'\')"><i class="sw" style="background:'+esc(o.hex)+'"></i>'+esc(o.label)+'</button>'}).join("")+'</div>'+
+  '<div class="live"><span>'+esc(s.name)+', installed</span><b>'+P.priceText(P.quoteItem(s,answersFor(s,pre),S.body))+'</b></div><button class="btn" onclick="startWith(B.wrapPreview.service,Object.assign({},B.wrapPreview.answers,LK.color?{color:LK.color}:{}))">Price it for my car'+ic("arrow")+'</button>'}
+function lookPanel(){if(LK.mode=="wrap")return wrapPanel();var s=SVC[LK.svc],q=shadeQ(s),L=lookSvcs(),pre={shade:LK.shade||q.options[0].id};
+ $("#look-panel").innerHTML=lookTabs()+(L.length>1?'<div class="q">Film</div><div class="chips" role="group" aria-label="Film">'+L.map(function(x){var on=x.id==LK.svc;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="lookFilm(\''+x.id+'\')">'+esc(x.short||x.name)+'</button>'}).join("")+'</div>':'')+
   '<div class="q">Shade <span>(lower is darker)</span></div><div class="chips" role="group" aria-label="Shade"><button class="chip'+(LK.shade?'':' on')+'" aria-pressed="'+!LK.shade+'" onclick="lookShade(null)">No film</button>'+q.options.map(function(o){var on=LK.shade==o.id;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="lookShade(\''+o.id+'\')">'+esc(o.label)+'</button>'}).join("")+'</div>'+
   '<div class="live"><span>'+esc(s.name)+', installed</span><b>'+P.priceText(P.quoteItem(s,answersFor(s,pre),S.body))+'</b></div><button class="btn" onclick="startWith(LK.svc,{shade:LK.shade||\''+q.options[0].id+'\'})">Price it for my car'+ic("arrow")+'</button>'}
-function lookShade(id){LK.shade=id;var q=shadeQ(SVC[LK.svc]);setGlass($("#look-view"),id?vlt(q,id):100,id?q.options.filter(function(o){return o.id==id})[0].label+" shade":"No film");lookPanel()}
+function lookShade(id){LK.shade=id;var q=shadeQ(SVC[LK.svc]);setGlass($("#look-view"),id?vlt(q,id):100,id?q.options.filter(function(o){return o.id==id})[0].label+" shade":"No film");lookBadge();lookPanel()}
 /* The other film may not come in the same shade: keep the closest one. */
 function nearShade(from,id,to){var a=shadeQ(from),b=shadeQ(to);if(!a||!b||!id)return id;var v=vlt(a,id);return b.options.slice().sort(function(x,y){return Math.abs(parseInt(x.label,10)-v)-Math.abs(parseInt(y.label,10)-v)})[0].id}
-function lookFilm(id){var near=nearShade(SVC[LK.svc],LK.shade,SVC[id]);LK.svc=id;lookShade(near)}
+function lookFilm(id){LK.mode="tint";var near=nearShade(SVC[LK.svc],LK.shade,SVC[id]);LK.svc=id;lookShade(near)}
 /* Open the builder with choices already made. */
 function startWith(id,pre){openService(id,null,pre)}
 /* One-tap builds: B.combos = [{name, note, items:[{service, answers}]}] */
@@ -502,9 +518,9 @@ function takeSuggestion(i){var g=B.suggest[i],c=S.cart.filter(function(c){return
 /* Demo only: what the owner's phone gets, in the same words the live server sends (netlify/functions/lead.mjs). */
 function ownerPing(dep){if(!B.demo||!B.showOwnerText)return "";return '<div class="ping"><div class="q">What '+esc(B.shortName)+' gets by text</div><div>'+esc('Booked: '+S.name+', '+S.phone+'\n'+P.buildSummary(items())+' on '+S.day+' at '+S.slot+(dep?' (deposit '+money(dep)+')':''))+'</div></div>'}
 (function sales(){var c=$("#cta");if(B.heroCta)document.body.classList.add("rich");
- if(B.heroCta){c.hidden=false;c.innerHTML='<button class="btn" onclick="toBuild()">'+esc(B.heroCta)+ic("arrow")+'</button>'+(B.shadePreview?'<button class="btn alt" onclick="toEl(\'#look-sec\')">See the shades</button>':'')}
+ if(B.heroCta){c.hidden=false;c.innerHTML='<button class="btn" onclick="toBuild()">'+esc(B.heroCta)+ic("arrow")+'</button>'+(B.shadePreview?'<button class="btn alt" onclick="toEl(\'#look-sec\')">'+(wrapQ()?"Try a color":"See the shades")+'</button>':'')}
  if((B.stats||[]).length){$("#stats").hidden=false;$("#stats").innerHTML=B.stats.map(function(x){var t='<b>'+esc(x[0]).replace("★","<i>★</i>")+'</b>'+esc(x[1]);return x[2]?'<a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+t+'</a>':'<div>'+t+'</div>'}).join("")}
- if(B.shadePreview&&lookSvcs().length){$("#look-sec").hidden=false;$("#look-sub").textContent=B.shadePreview.sub||"";LK.svc=lookSvcs()[0].id;$("#look-view").innerHTML=shadeView(100,"No film")}
+ if(B.shadePreview&&lookSvcs().length){$("#look-sec").hidden=false;$("#look-sub").textContent=(wrapQ()&&B.wrapPreview.sub)||B.shadePreview.sub||"";LK.svc=lookSvcs()[0].id;if(wrapQ())LK.mode="wrap";$("#look-view").innerHTML=shadeView(100,"No film",null,wrapQ()&&B.wrapPreview.view)}
  var F=B.films;if(F){$("#films-sec").hidden=false;$("#films-h").innerHTML=esc(F.title[0])+' <em>'+esc(F.title[1])+'</em>';$("#films-sub").textContent=F.sub||"";$("#films").style.setProperty("--n",F.cards.length)}
  var R=B.reviews;if(R&&R.list.length){$("#rev-sec").hidden=false;$("#rev-sub").innerHTML=esc(R.sub||"")+(R.link?' <a href="'+esc(R.link)+'" target="_blank" rel="noopener">Read them on Google</a>':'');$("#revs").innerHTML=R.list.map(function(x){return '<blockquote class="rev">'+(x[2]?'<i aria-label="'+x[2]+' stars">'+"★★★★★".slice(0,x[2])+'</i>':'')+'<p>“'+esc(x[0])+'”</p><footer>'+esc(x[1])+'</footer></blockquote>'}).join("")}
  if((B.faq||[]).length){$("#faq-sec").hidden=false;$("#faq").innerHTML=B.faq.map(function(x){return '<details><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>'}).join("")}
@@ -661,7 +677,7 @@ function cust(){var h=bar();
  if(S.step==2&&S.draft){var s=SVC[S.draft.service],q=P.quoteItem(s,S.draft.answers,S.body),miss=missing();
   h+='<h2>'+esc(s.name)+'</h2><p class="sub">'+esc(s.blurb)+'</p>';
   if(s.sizeScaled||s.needsModel||!S.cart.length||carPicks(s))h+=vehicleBlock(s.needsModel,!!s.sizeScaled);
-  (s.questions||[]).forEach(function(x){if(x.id=="shade"&&B.shadePreview)h+='<div class="q">How it looks</div>'+shadeView(vlt(x,S.draft.answers.shade),(vlt(x,S.draft.answers.shade)||"")+"% shade");h+='<div class="q">'+esc(x.label)+(x.multi?' <span>(pick any)</span>':'')+'</div>'+chipsQ(x,S.draft.answers)});
+  (s.questions||[]).forEach(function(x){if(x.id=="color"&&B.wrapPreview&&B.wrapPreview.service==s.id&&Object.keys(B.wrapPreview.answers).every(function(k){return k=="finish"||S.draft.answers[k]==B.wrapPreview.answers[k]})){var wc=wrapColor(S.draft.answers.color);h+='<div class="q">How it looks</div>'+shadeView(5,wc?wc.label:"Factory",wc,B.wrapPreview.view)}if(x.id=="shade"&&B.shadePreview)h+='<div class="q">How it looks</div>'+shadeView(vlt(x,S.draft.answers.shade),(vlt(x,S.draft.answers.shade)||"")+"% shade");h+='<div class="q">'+esc(x.label)+(x.multi?' <span>(pick any)</span>':'')+'</div>'+chipsQ(x,S.draft.answers)});
   h+='<div class="live"><span>'+(q.mode=="inspect"?(ANYMOB?'We text you the price':'We check it in person, free'):q.mode=="from"?(ANYMOB?'Starting price, we confirm the rest':'Starting price, confirmed at the shop'):'Your price')+'</span><b>'+(miss?'—':P.priceText(q))+'</b></div>';
   return h+'<div class="err" id="err" role="alert"></div><button class="btn" onclick="addDraft()">'+ic(S.draft.key!=null?"check":"plus")+(S.draft.key!=null?'Update my build':'Add to my build')+'</button><button class="btn link" onclick="S.draft=null;go(S.name?5:1)">Back</button>'}
  if(S.step==3){h+='<h2>Show us what we’re working with</h2><p class="sub">Photos of your wheels, brakes, damage or interior help us confirm your price faster. Optional.</p><label class="drop">'+ic("camera")+'<input type="file" accept="image/*" multiple onchange="addP(this.files)"><b>Add photos</b><small style="color:var(--muted)">Up to 6</small></label><div class="thumbs">'+S.ph.map(function(u,i){return '<div><img src="'+u+'" alt="Your photo '+(i+1)+'"><button onclick="rmP('+i+')" aria-label="Remove photo '+(i+1)+'">×</button></div>'}).join("")+'</div>';
@@ -738,7 +754,7 @@ if(!fromSurvey())render();
 filmsDraw();if(LK.svc)lookShade(null);
 if(B.stickyCta&&window.IntersectionObserver)new IntersectionObserver(function(e){var p=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;if(p!=PAST){PAST=p;cartBar()}}).observe($("#build"));
 /* The first time the preview comes on screen, the film goes on by itself. */
-if(LK.svc&&window.IntersectionObserver){var lookIO=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;lookIO.disconnect();setTimeout(function(){if(LK.shade)return;var o=shadeQ(SVC[LK.svc]).options;lookShade((o.filter(function(x){return x.popular})[0]||o[0]).id)},700)},{threshold:.45});lookIO.observe($("#look-view"))}
+if(LK.svc&&window.IntersectionObserver){var lookIO=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;lookIO.disconnect();setTimeout(function(){if(LK.shade||LK.color)return;if(LK.mode=="wrap"){lookColor(wrapQ().options.filter(function(x){return x.hex})[0].id);return}var o=shadeQ(SVC[LK.svc]).options;lookShade((o.filter(function(x){return x.popular})[0]||o[0]).id)},700)},{threshold:.45});lookIO.observe($("#look-view"))}
 /* Netlify's free plan adds a "Powered by Netlify" badge pinned to the bottom of the screen. Keep the build bar,
    slideshow and footer above it (--badge = how much of the bottom it covers), so it never sits on a button. */
 (function(){function fit(){var f=document.getElementById("nl-badge-frame"),h=0;if(f){var r=f.getBoundingClientRect();if(r.height&&getComputedStyle(f).display!="none")h=Math.max(0,Math.ceil(innerHeight-r.top))}document.documentElement.style.setProperty("--badge",h+"px")}
