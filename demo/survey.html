@@ -49,6 +49,30 @@ label{display:block;font-weight:700;margin:18px 0 6px}input{width:100%;min-heigh
 .tip{color:var(--muted);font-size:14.5px;margin:14px 0 0}
 footer{color:var(--muted);font-size:13px;padding-top:14px;padding-bottom:22px}
 .pv{background:#F5B84A;color:#000;font-weight:700;font-size:13px;padding:7px 12px;text-align:center}
+/* Every step fits one screen: services are photo tiles, answers are cards side by side. */
+main{display:flex;flex-direction:column;padding-bottom:14px}.back{align-self:flex-start}
+.opts.tiles{flex:1;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(104px,1fr);max-height:860px}
+.tiles .o{position:relative;align-items:flex-end;min-height:104px;padding:10px 12px;overflow:hidden;background:var(--card2)}
+.tiles .o img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;transition:transform .35s}
+.tiles .o:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 96%,transparent),color-mix(in srgb,var(--bg) 70%,transparent) 45%,transparent 90%)}
+.tiles .o span{position:relative;z-index:1}.tiles .o b{font:800 21px/1.02 var(--head);text-transform:uppercase}
+.tiles .o small{color:#fff;font-size:13px;margin-top:3px}.tiles .o small i{display:none;font-style:normal;color:#d5dbe2}.tiles .o small u{text-decoration:none;color:var(--pink);font-weight:700}
+@media(hover:hover){.tiles .o:hover img{transform:scale(1.05)}}
+@media(max-width:899px){header{height:54px}main{padding-top:4px}h1{font-size:30px;margin:2px 0 4px}.sub{margin-bottom:10px;font-size:15px}.o{min-height:58px;padding:10px 14px}}
+.show #hero{-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent 62%);mask-image:linear-gradient(0deg,#000 40%,transparent 62%);opacity:.5;background-position:50% 100%;background-size:auto 62vh;background-repeat:no-repeat}
+@media(min-width:900px){
+ header,main,footer{width:min(1080px,100%)}
+ main{padding-top:4px}h1{font-size:46px;margin:4px 0 4px}.sub{margin-bottom:14px}
+ .opts{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+ .opts:not(.tiles) .o{min-height:92px}
+ .opts.tiles{grid-template-columns:repeat(var(--cols,4),1fr);grid-auto-rows:minmax(150px,1fr);max-height:520px;gap:12px}
+ .tiles .o{padding:14px 16px}.tiles .o b{font-size:25px}.tiles .o small i{display:block}
+ label,input,.err{max-width:520px}.btn{max-width:340px}
+ .price{max-width:560px;padding:14px 20px}.price .n{font-size:58px}.price ul{margin-top:8px;padding-top:8px}.price li{padding:3px 0}.price~.tip{margin-top:9px}.price~.btn{margin-top:10px;min-height:52px}.back{min-height:36px}.price,.o{background:color-mix(in srgb,var(--card) 90%,transparent)}
+ .show #hero{-webkit-mask-image:none;mask-image:none;opacity:.75;background-position:50% 50%;background-size:cover}
+ .show #hero:after{background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 55%,transparent),color-mix(in srgb,var(--bg) 78%,transparent))}
+ footer{padding-top:6px;padding-bottom:12px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -63,7 +87,7 @@ footer{color:var(--muted);font-size:13px;padding-top:14px;padding-bottom:22px}
 var B=globalThis.BUSINESS,P=globalThis.Pricing;
 function $(s){return document.querySelector(s)}
 function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-(function brand(){var c=B.colors||{},r=document.documentElement.style;["bg","card","card2","line","pink","red","text","muted"].forEach(function(k){if(c[k])r.setProperty("--"+k,c[k])});
+(function brand(){var c=B.colors||{},r=document.documentElement.style;if(B.heroStyle=="showcase")document.documentElement.classList.add("show");["bg","card","card2","line","pink","red","text","muted"].forEach(function(k){if(c[k])r.setProperty("--"+k,c[k])});
  $("#hero").style.backgroundImage="url('"+B.heroPhoto+"')";$("#call").href="tel:"+B.phone;$("#call").textContent=B.phoneDisplay;$("#legal").textContent=B.legalName;
  if(B.demo&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){var d=document.createElement("div");d.className="pv";d.textContent="Preview: requests on this page are not sent to the shop yet.";if(B.demoNote){d.textContent=B.demoNote.text+" ";if(B.demoNote.link){var dl=document.createElement("a");dl.href=B.demoNote.link;dl.textContent=B.demoNote.linkText;dl.style.color="inherit";d.append(dl)}}document.body.prepend(d)}})();
 var MOB=B.locations.some(function(l){return l.mobile}),SVC={};B.services.forEach(function(s){SVC[s.id]=s});
@@ -91,7 +115,7 @@ function start(s){if(s.tileText)return s.tileText;if(s.mode=="inspect")return B.
 function opt(fn,title,small,on,img,box){return '<button type="button" class="o'+(on?" on":"")+'"'+(box||on?' aria-pressed="'+!!on+'"':'')+' onclick="'+fn+'">'+(img?'<img src="'+esc(img)+'" alt="">':'')+'<span><b>'+esc(title)+'</b>'+(small?'<small>'+esc(small)+'</small>':'')+'</span>'+(box?'<span class="ck" aria-hidden="true">'+(on?"✓":"")+'</span>':'')+'</button>'}
 function html(){var l=screens(),x=l[I],n=l.length>1?l.length:6,s=SVC[A.service],h='<div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round((I+1)/n*100)+'"><i style="width:'+(I+1)/n*100+'%"></i></div>'+(I?'<button type="button" class="back" onclick="back()">‹ Back</button>':'<div style="height:16px"></div>');
  var H=function(t,u){return '<h1 tabindex="-1">'+esc(t)+'</h1><p class="sub">'+esc(u)+'</p>'};
- if(x.t=="service")return h+H("What does your car need?","A few quick questions, then you see your price.")+'<div class="opts">'+B.services.map(function(v){return opt("pickService('"+v.id+"')",v.name,start(v)+(v.blurb?" · "+v.blurb:""),A.service==v.id,String(v.image||"").replace(/^photos\//,"photos/sm/"))}).join("")+'</div>';
+ if(x.t=="service")return h+H("What does your car need?","A few quick questions, then you see your price.")+'<div class="opts tiles" style="--cols:'+(B.services.length<5?B.services.length:B.services.length<7?3:4)+'">'+B.services.map(function(v){return '<button type="button" class="o'+(A.service==v.id?' on" aria-pressed="true':'')+'" onclick="pickService(\''+v.id+'\')">'+(v.image?'<img src="'+esc(String(v.image).replace(/^photos\//,"photos/sm/"))+'" alt="">':'')+'<span><b>'+esc(v.name)+'</b><small>'+(v.blurb?'<i>'+esc(v.blurb)+'</i>':'')+'<u>'+esc(start(v))+'</u></small></span></button>'}).join("")+'</div>';
  if(x.t=="car")return h+H("What do you drive?",s.sizeScaled?"The size changes the price.":"So the shop knows what's coming.")+'<div class="opts">'+B.bodies.map(function(b){return opt("pickBody('"+b[0]+"')",b[1],"",A.body==b[0])}).join("")+'</div><label for="veh">Year, make and model'+(s.needsModel?'':' (optional)')+'</label><input id="veh" autocomplete="off" maxlength="80" placeholder="2022 Honda Accord" value="'+esc(A.vehicle)+'" oninput="A.vehicle=this.value"><p class="err" id="err" role="alert"></p>'+(A.body?'<button type="button" class="btn" onclick="carNext()">Next</button>':'');
  if(x.t=="q"){var q=x.q,a=A.answers[q.id]||[],first=s.questions.filter(function(z){return z.options.some(function(o){return o.add})})[0]==q,pr=function(o){var fr=o.mode=="from"||s.mode=="from";return [o.add?(fr?(first?"from ":"+"):q.multi?"+":"")+P.money(o.add)+(fr&&!first?" and up":""):"",o.note||""].filter(Boolean).join(" · ")};
   return h+H(ask(q),q.multi?"Pick as many as you want.":"Pick one.")+'<div class="opts">'+q.options.map(function(o){var on=q.multi?a.indexOf(o.id)>=0:a==o.id&&A.unsure.indexOf(q.id)<0;return opt("pick('"+q.id+"','"+o.id+"')",o.label,pr(o),on,"",q.multi)}).join("")+(q.multi?'':'<button type="button" class="o q" onclick="unsure(\''+q.id+'\')"><span><b>Not sure, help me pick</b></span></button>')+'</div><p class="err" id="err" role="alert"></p>'+(q.multi?'<button type="button" class="btn" onclick="multiNext()">'+(a.length?"Next":q.required?"Next":"None of these")+'</button>':'')}
