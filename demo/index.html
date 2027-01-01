@@ -4,19 +4,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sample shop booking page · Handled</title>
-<meta name="description" content="Try a sample booking page by Handled: pick a car, see the price and book a time. The shop is made up and prices are examples.">
+<title>Handled Auto Shop · sample booking page by Handled</title>
+<meta name="description" content="Try a sample booking page by Handled: build your ride, see the price and book a time. The shop is made up and prices are examples.">
 <!-- Share previews (Instagram, TikTok, texts). The image path is relative so it works on any address; at launch, make it the full final address. -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Halfmoon Auto Studio">
-<meta property="og:title" content="Pick a car. See the price. Book it.">
+<meta property="og:site_name" content="Handled Auto Shop">
+<meta property="og:title" content="Build your ride. Get your price now.">
 <meta property="og:description" content="A sample booking page for auto shops, made by Handled.">
 <meta property="og:image" content="https://handledbooking.com/demo/photos/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="photos/studio.jpg">
-<meta name="theme-color" content="#070A0F">
+<link rel="preload" as="image" href="photos/headlight.jpg">
+<meta name="theme-color" content="#0A0B0F">
 <meta name="robots" content="noindex, nofollow"><!-- hidden from Google while it's a preview: set searchEngines: true in business.js at launch -->
 <link rel="icon" href="photos/favicon.svg">
 <!-- Motion (motion.js) hides the hero for a moment so it can animate in. If the motion files never load, it shows anyway after 3 seconds. -->
@@ -166,6 +166,9 @@ section h2 em{font-style:normal;color:var(--pink)}
 @media(min-width:760px){.gal{grid-template-columns:repeat(3,1fr)}}
 .gal button{display:block;width:100%;padding:0;border:0;margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--card);cursor:zoom-in}
 @media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
+/* placeholder: an empty spot on a sample page, for the shop's own video or photo */
+.gal .spot{position:relative;aspect-ratio:4/5;border-radius:var(--r);border:1.5px dashed color-mix(in srgb,var(--pink) 45%,var(--line));background:radial-gradient(120% 80% at 50% 0,color-mix(in srgb,var(--pink) 13%,var(--card)),var(--card));display:grid;place-items:center;text-align:center}
+.gal .spot b{font:800 27px/1 var(--head);text-transform:uppercase}.gal .spot .play{top:38%}.gal .spot .play~b{margin-top:78px}
 .gal .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.85);display:grid;place-items:center;backdrop-filter:blur(4px);transition:transform .2s,background .2s}
 .gal .play::after{content:"";margin-left:4px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
 .gal button:hover .play{background:var(--pink);transform:translate(-50%,-60%) scale(1.08)}
@@ -319,15 +322,15 @@ html.lenis,html.lenis body{height:auto}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" id="logo" href="#"><img id="logo-img" src="photos/logo.png" width="188" height="26" alt="Halfmoon Auto Studio"></a>
+  <a class="logo" id="logo" href="#"><img id="logo-img" src="photos/logo.png" width="188" height="26" alt="Handled Auto Shop"></a>
   <a class="call" id="call"></a>
 </div></header>
 
 <main>
-<div class="hero"><div class="bg" id="hero-bg" style="background-image:url('photos/studio.jpg')"></div><div class="wrap">
-  <div class="eyebrow" id="eyebrow">Your City · Sample shop</div>
-  <h1 id="headline">Your car.<span>Your price.</span></h1>
-  <p id="intro">Detailing, wraps, paint protection, ceramic coating and tint. Choose what you want, see the price and book a time in about two minutes.</p>
+<div class="hero"><div class="bg" id="hero-bg" style="background-image:url('photos/headlight.jpg')"></div><div class="wrap">
+  <div class="eyebrow" id="eyebrow">Your shop · Your second shop</div>
+  <h1 id="headline">Build your ride.<span>Get your price now.</span></h1>
+  <p id="intro">Tint, rims, wraps, LEDs, brakes and more. Stack everything you want into one build, see your price in 2 minutes, then pull up.</p>
   <div class="cta" id="cta" hidden></div>
   <div class="chips-row" id="trust"></div>
   <div class="stats" id="stats" hidden></div>
@@ -353,9 +356,9 @@ html.lenis,html.lenis body{height:auto}
 <section><div class="wrap">
   <h2>How it <em>works</em></h2>
   <div class="steps3">
-    <div><b>01</b><h3>Pick the job</h3><p>A detail, a wrap, film, coating or tint. Stack as many as you want in one visit.</p></div>
-    <div><b>02</b><h3>See your price</h3><p>It changes with your car and what you choose, before you talk to anybody.</p></div>
-    <div><b>03</b><h3>Book it</h3><p>Pick an open time. The shop gets a text with the car, the job and the time.</p></div>
+    <div><b>01</b><h3>Build it</h3><p>Pick everything you want done: tint, rims, wrap, lights, brakes. Stack it all in one build.</p></div>
+    <div><b>02</b><h3>See your price</h3><p>Instant prices on menu services. Big jobs get a starting price, repairs get a free inspection.</p></div>
+    <div><b>03</b><h3>Pull up</h3><p>Pick a drop-off time that's open. The shop gets a text with the car, the job and the time.</p></div>
   </div>
 </div></section>
 
@@ -459,7 +462,7 @@ function sm(p){return String(p||"").replace(/^photos\//,"photos/sm/")}
  /* "Recent builds" only when the shop has photos; the locations heading fits one shop or several. */
  if(!(B.photos||[]).length)$("#gal-sec").hidden=true;
  var nl=B.locations.length;$("#locs-h").innerHTML=ALLMOB?'We come <em>to you</em>':ANYMOB?'Our shop <em>or your place</em>':nl>1?(["","","Two","Three","Four","Five"][nl]||nl)+' shops. <em>One crew.</em>':'Come <em>see us</em>';
- $("#gal").innerHTML=(B.photos||[]).map(function(p,i){var n=1+(p.more||[]).length;return '<button type="button" onclick="lbOpen('+i+')" aria-label="'+(p.video?'Play video: ':'Open slideshow: ')+esc(p.caption)+'"><img src="photos/sm/'+p.file+'" alt="" loading="lazy">'+(p.video?'<span class="play" aria-hidden="true"></span>':n>1?'<span class="more">'+n+' photos</span>':'')+'<span class="cap">'+esc(p.caption)+'</span></button>'}).join("");
+ $("#gal").innerHTML=(B.photos||[]).map(function(p,i){if(p.placeholder)return '<div class="spot">'+(p.placeholder=="video"?'<span class="play" aria-hidden="true"></span>':'')+'<b>Your '+esc(p.placeholder)+'<br>here</b><span class="cap">'+esc(p.caption)+'</span></div>';var n=1+(p.more||[]).length;return '<button type="button" onclick="lbOpen('+i+')" aria-label="'+(p.video?'Play video: ':'Open slideshow: ')+esc(p.caption)+'"><img src="photos/sm/'+p.file+'" alt="" loading="lazy">'+(p.video?'<span class="play" aria-hidden="true"></span>':n>1?'<span class="more">'+n+' photos</span>':'')+'<span class="cap">'+esc(p.caption)+'</span></button>'}).join("");
  $("#locs").innerHTML=B.locations.map(function(l,i){return '<div class="loc"><div class="img" style="background-image:url(\''+sm(l.photo||B.shopPhoto)+'\')"></div><div class="in"><h3>'+esc(l.name)+'</h3><p>'+ic("pin")+' '+esc(l.address)+'</p><p>'+ic("clock")+' '+esc(hoursText(l))+'</p><div class="row"><a href="tel:'+l.phone+'">'+ic("phone")+esc(l.phoneDisplay)+'</a>'+(l.mobile?'':'<a href="'+l.map+'" target="_blank" rel="noopener">'+ic("pin")+'Directions</a>')+'</div></div></div>'}).join("");
  $("#foot-legal").textContent=B.legalName+" · "+B.locations.filter(function(l){return ALLMOB||!l.mobile}).map(function(l){return l.address}).join(" · ")+" · © "+new Date().getFullYear();
 })();
@@ -754,7 +757,7 @@ function depositNotice(search){var d=new URLSearchParams(search||"").get("deposi
  return d=="paid"?"Deposit received. You’re locked in, and we’ll text you a confirmation.":d=="cancelled"?"No charge was made. You can pay any time with the link we texted you.":""}
 /* Slideshow: every gallery photo in order (a car's extra photos right after it), opened at the one tapped. */
 var LB={list:[],i:0,back:null};
-function lbList(){var l=[];(B.photos||[]).forEach(function(p,g){[p.file].concat(p.more||[]).forEach(function(f,k){l.push({file:f,cap:p.caption,g:g,video:k?"":p.video||""})})});return l}
+function lbList(){var l=[];(B.photos||[]).forEach(function(p,g){if(p.placeholder)return;[p.file].concat(p.more||[]).forEach(function(f,k){l.push({file:f,cap:p.caption,g:g,video:k?"":p.video||""})})});return l}
 function lbOpen(g){LB.list=lbList();LB.i=Math.max(0,LB.list.findIndex(function(x){return x.g==g}));LB.back=document.activeElement;$("#lightbox").hidden=false;document.body.style.overflow="hidden";lbShow();$("#lightbox .lb-close").focus()}
 /* A video item plays in the slideshow with sound (the tap that opened it allows that); if the phone refuses, it plays muted. */
 function lbShow(){var x=LB.list[LB.i],b=$("#lightbox"),im=b.querySelector("img"),v=b.querySelector("video");
