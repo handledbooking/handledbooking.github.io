@@ -5,7 +5,7 @@
    and never tell anyone it's a customer. demo: true, so nothing is sent anywhere. Calls and texts from the
    page reach Handled's own number, so interested owners reach us.
    Photos: Unsplash (free license), (color-*.jpg, mustang.jpg: unsplash.com/photos/ nkwkZX2xf1Q, rz07qNlthTA, 96WWtao4I60,
-   ofLvD6Vgtbs, gx6m7BflPQc, RVVRYVxkKrQ, M09yaKs0z1I, uRbbJM3WL0g), by Yuvraj Singh (silver 911), Adrian Regeci (hero), Priscilla Du Preez,
+   ofLvD6Vgtbs, gx6m7BflPQc, RVVRYVxkKrQ, M09yaKs0z1I, uRbbJM3WL0g), by Yuvraj Singh (silver 911), neon.jpg (top of page): Y-6jhA5RXKw, Priscilla Du Preez,
    Jeab Rosales, Kreit, Andre Tan, Eyosias G, Abhinav Choudhary, Luay Barani (2), mintosko, Zac Nielson,
    Bruno van der Kraan. The logo is ours.
    ===================================================================================== */
@@ -37,7 +37,7 @@ globalThis.BUSINESS = {
   // ---------- Look ----------
   logo: "photos/logo.png",
   favicon: "photos/favicon.svg",
-  heroPhoto: "photos/hero.jpg",
+  heroPhoto: "photos/neon.jpg",
   shopPhoto: "photos/shop.jpg",
   colors: { bg: "#0B0D11", card: "#14171D", card2: "#1D2129", line: "#2C323C", pink: "#FF7A2F", red: "#FF7A2F", btnText: "#0B0D11", text: "#FFFFFF", muted: "#AEB5C0" },
   fonts: { heading: "Barlow Condensed", body: "DM Sans" },
