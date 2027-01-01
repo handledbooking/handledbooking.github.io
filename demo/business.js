@@ -4,7 +4,8 @@
    MADE UP: the shop, its name, prices, hours and warranty. Never add reviews, ratings or customer counts,
    and never tell anyone it's a customer. demo: true, so nothing is sent anywhere. Calls and texts from the
    page reach Handled's own number, so interested owners reach us.
-   Photos: Unsplash (free license), by Yuvraj Singh (silver 911), Adrian Regeci (hero), Priscilla Du Preez,
+   Photos: Unsplash (free license), (color-*.jpg, mustang.jpg: unsplash.com/photos/ nkwkZX2xf1Q, rz07qNlthTA, 96WWtao4I60,
+   ofLvD6Vgtbs, gx6m7BflPQc, RVVRYVxkKrQ, M09yaKs0z1I, uRbbJM3WL0g), by Yuvraj Singh (silver 911), Adrian Regeci (hero), Priscilla Du Preez,
    Jeab Rosales, Kreit, Andre Tan, Eyosias G, Abhinav Choudhary, Luay Barani (2), mintosko, Zac Nielson,
    Bruno van der Kraan. The logo is ours.
    ===================================================================================== */
@@ -77,19 +78,25 @@ globalThis.BUSINESS = {
     { service: "ceramic", question: "extras", option: "strip", name: "Add a sun strip", note: "Cuts the glare across the top of your windshield." },
     { service: "carbon", question: "extras", option: "strip", name: "Add a sun strip", note: "Cuts the glare across the top of your windshield." },
   ],
-  // Glass outline traced on the photo. The photo itself is the darkest film; "inside" is drawn and fades in for lighter shades.
+  // The photo has clear windows. Dark film is laid over the real glass, so a shade only darkens what is really there.
   shadePreview: {
-    photo: "photos/porsche.jpg", size: [1600, 1067], view: "470 215 860 500", alt: "Silver sports car in a clean white shop with the chosen shade on its side windows",
+    photo: "photos/mustang.jpg", size: [1600, 1067], view: "440 400 960 558", alt: "Mustang parked on a city street with the chosen shade on its side windows", film: true,
     sub: "Tap a shade and watch the windows change.",
-    transform: "",
-    glass: "M718 460L717 440L716 421Q709 412 699 413L740 389L776 370L806 359L836 355.5L882 354.5L932 358L991 367.5L965 460ZM1003 370.5L1050 380L1100 394L1150 413L1190 431Q1207 440 1206 446Q1205 452 1180 455.5L1100 459L977 460Z",
-    inside: "<defs><linearGradient id='ID' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#c9d0d4'/><stop offset='.55' stop-color='#b4bdc2'/><stop offset='1' stop-color='#6d767b'/></linearGradient></defs><rect x='690' y='345' width='530' height='125' fill='url(#ID)'/><path d='M690 345H1220V372Q960 352 690 398Z' fill='#59626a'/><path d='M690 440H1220V470H690Z' fill='#3b4247'/><path d='M848 470L856 408Q859 380 884 379Q910 379 912 405L922 470Z' fill='#262b30'/><path d='M864 402Q868 388 884 388Q901 388 903 402L904 410H863Z' fill='#353b41'/><path d='M925 470L931 416Q934 392 955 391Q976 391 978 414L984 470Z' fill='#2d3338'/><path d='M1010 470L1020 440Q1090 424 1215 446V470Z' fill='#2a2f34'/><path d='M742 470Q734 446 746 426Q756 420 760 428Q750 446 758 470Z' fill='#1f2428'/>",
+    glass: "M679 669L1000 659L1060 654L1120 649L1150 645Q1166 642 1176 634L1187 619Q1186 616 1180 614L1165 609L1130 598L1090 588L1050 579L1010 572L980 567L940 564L900 562L850 562L810 566L770 573L730 585L700 597L675 610L661 620Q670 624 674 640Z",
   },
-  // Wrap colors on the same car. "body" is the painted part of the car, traced on the photo.
+  // Wrap colors: a real photo of a real car in each color. Nothing is painted over.
   wrapPreview: {
-    service: "wrap", answers: { coverage: "full", finish: "gloss" }, view: "70 110 1460 849",
-    sub: "Tap a color and watch the car change. Then try a tint shade on it.",
-    body: "M114 592L125 583L163 560L212 521L240 505L263 490L285 480L320 473L360 469L400 467L470 465L566 465L600 446L640 422L680 398L720 375L755 357L780 349L820 343L860 342L900 343L940 347L1000 356L1040 364L1093 374L1140 392L1200 411L1240 424L1303 446L1385 430L1402 425L1476 424L1467 448L1448 464L1459 461L1458 475L1442 500L1457 514L1390 515L1408 543L1476 543L1497 565L1500 585L1490 625L1485 650L1481 672L1470 677L1440 683L1400 687L1336 689Q1342 640 1325 600Q1308 568 1287 552Q1255 531 1212 531Q1165 533 1130 561Q1100 588 1090 620Q1081 655 1082 693L1000 692L800 691L519 689Q521 660 510 625Q498 585 470 559Q440 535 400 528Q340 522 298 549Q270 575 258 620Q252 660 258 689L118 687L125 675L120 640L114 610Z",
+    service: "wrap", answers: { coverage: "full", finish: "gloss" },
+    sub: "Real cars in each color. Then tap Window tint and try a shade.",
+    photos: {
+      blue: { src: "photos/color-blue.jpg", alt: "Blue Audi RS 7 parked on a road" },
+      purple: { src: "photos/color-purple.jpg", alt: "Purple Lamborghini against a white wall" },
+      green: { src: "photos/color-green.jpg", alt: "Dark green Porsche 911 on gravel" },
+      lime: { src: "photos/color-lime.jpg", alt: "Lime green BMW M4 outside a cafe" },
+      orange: { src: "photos/color-orange.jpg", alt: "Orange BMW sedan in front of a stone wall" },
+      teal: { src: "photos/color-teal.jpg", alt: "Teal BMW coupe driving by the water" },
+      black: { src: "photos/color-black.jpg", alt: "Dark satin Mercedes parked on a street" },
+    },
   },
   films: {
     title: ["Clean it.", "Protect it."], sub: "Three ways to start, on a budget or all in.",
@@ -129,7 +136,7 @@ globalThis.BUSINESS = {
       questions: [
         { id: "coverage", label: "What gets wrapped", options: [
           { id: "full", label: "Full wrap", add: 2900, short: "Full wrap" }, { id: "roof", label: "Roof", add: 350, short: "Roof wrap" }, { id: "hood", label: "Hood", add: 300, short: "Hood wrap" }, { id: "chrome", label: "Chrome delete", add: 450, short: "Chrome delete" } ] },
-        { id: "color", label: "Color", options: [ { id: "blue", label: "Racing blue", hex: "#0a5bd8" }, { id: "purple", label: "Purple", hex: "#6b2fb5" }, { id: "green", label: "British green", hex: "#0f5a38" }, { id: "orange", label: "Orange", hex: "#ff6a13" }, { id: "red", label: "Red", hex: "#c4122f" }, { id: "teal", label: "Teal", hex: "#0fb5ae" }, { id: "black", label: "Black", hex: "#2c2f34", lift: 0 }, { id: "help", label: "Help me pick" } ] },
+        { id: "color", label: "Color", options: [ { id: "blue", label: "Blue", hex: "#1f56c4" }, { id: "purple", label: "Purple", hex: "#5b25a8" }, { id: "green", label: "Dark green", hex: "#12503f" }, { id: "lime", label: "Lime", hex: "#b9dc1e" }, { id: "orange", label: "Orange", hex: "#d9481f" }, { id: "teal", label: "Teal", hex: "#119aa8" }, { id: "black", label: "Satin black", hex: "#2c2b31" }, { id: "help", label: "Help me pick" } ] },
         { id: "finish", label: "Finish", options: [ { id: "gloss", label: "Gloss" }, { id: "satin", label: "Satin" }, { id: "matte", label: "Matte" }, { id: "shift", label: "Color shift", add: 400 } ] },
       ] },
 
