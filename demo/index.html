@@ -198,6 +198,7 @@ section h2 em{font-style:normal;color:var(--pink)}
 .locs{display:grid;gap:12px;margin-top:22px}
 @media(min-width:760px){.locs{grid-template-columns:1fr 1fr}}
 .loc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+@media(min-width:900px){.loc:only-child{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr}.locs .loc:only-child .img{height:100%;min-height:240px}.loc:only-child .in{padding:32px}}
 .loc .img{height:150px;background-size:cover;background-position:center}
 .loc .in{padding:18px}
 .loc h3{font-size:30px}
