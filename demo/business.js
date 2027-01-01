@@ -66,7 +66,7 @@ globalThis.BUSINESS = {
   stickyCta: ["Detail, wrap, film or tint", "Price and book in 2 minutes"],
   galleryTitle: ["Your work", "goes here"],
   combos: [
-    { name: "Fresh again", note: "Full detail, inside and out", items: [{ service: "detail", answers: { pkg: "full" } }] },
+    { name: "Fresh again", note: "Full detail, inside and out", items: [{ service: "detail", answers: { pkg: "full", dirt: "light" } }] },
     { name: "New car day", note: "Film on the bumper and a 1-year coating", items: [{ service: "ppf", answers: { cover: "bumper" } }, { service: "coating", answers: { term: "y1" } }] },
     { name: "Whole new look", note: "Full color change and carbon tint", items: [{ service: "wrap", answers: { coverage: "full", finish: "satin" } }, { service: "carbon", answers: { shade: "s20", extras: [] } }] },
   ],
@@ -120,6 +120,7 @@ globalThis.BUSINESS = {
     { id: "detail", name: "Detailing", short: "Detail", icon: "wash", image: "photos/interior.jpg", mode: "from", price: 0, sizeScaled: true, comeBackMonths: 4,
       blurb: "Hand wash up to a full detail.",
       questions: [ { id: "pkg", label: "Package", options: [ { id: "wash", label: "Hand wash", add: 45, short: "Hand wash" }, { id: "interior", label: "Interior detail", add: 149, short: "Interior detail" }, { id: "full", label: "Full detail", add: 249, short: "Full detail" } ] },
+        { id: "dirt", label: "How dirty", ask: "How dirty is it?", options: [ { id: "light", label: "Light", note: "Dust and crumbs" }, { id: "medium", label: "Medium", note: "Mud, stains, pet hair", add: 40 }, { id: "heavy", label: "Heavy", note: "Hasn't been cleaned in years", add: 95 } ] },
         { id: "extras", label: "Extras", ask: "Want to add anything?", multi: true, options: [ { id: "clay", label: "Clay and wax", add: 60 }, { id: "headlights", label: "Clear up the headlights", add: 80 }, { id: "engine", label: "Clean the engine bay", add: 50 } ] },
       ] },
 
