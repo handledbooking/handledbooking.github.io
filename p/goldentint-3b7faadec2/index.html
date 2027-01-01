@@ -473,8 +473,8 @@ function priceOf(id,pre){var q=P.quoteItem(SVC[id],answersFor(SVC[id],pre),S?S.b
 function shadeQ(s){return (s.questions||[]).filter(function(q){return q.id=="shade"})[0]}
 function vlt(q,id){var o=q.options.filter(function(o){return o.id==id})[0];return o?parseInt(o.label,10):100}
 /* How much of the lit interior shows through the glass: 100 = no film. The photo itself is the darkest film. */
-function glassOpacity(v){return Math.max(0,Math.min(.9,Math.pow(v/100,.88)*.9-.055)).toFixed(3)}
-function shadeView(v,label){var x=B.shadePreview;return '<div class="view"><svg viewBox="'+x.view+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(x.alt||"Shade preview")+'"><image href="'+x.photo+'" width="'+x.size[0]+'" height="'+x.size[1]+'"/><g class="glass" style="opacity:'+glassOpacity(v)+'"><g transform="'+(x.transform||"")+'"><clipPath id="gl'+(++shadeView.n)+'"><path d="'+x.glass+'"/></clipPath><g clip-path="url(#gl'+shadeView.n+')">'+x.inside.replace(/ID/g,"in"+shadeView.n)+'</g></g></g></svg><span class="badge">'+esc(label)+'</span><span class="sim">Simulated preview</span></div>'}
+function glassOpacity(v){if(B.shadePreview.film)return Math.max(0,1-v/100*1.03).toFixed(3);return Math.max(0,Math.min(.9,Math.pow(v/100,.88)*.9-.055)).toFixed(3)}
+function shadeView(v,label){var x=B.shadePreview;return '<div class="view"><svg viewBox="'+x.view+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(x.alt||"Shade preview")+'"><image href="'+x.photo+'" width="'+x.size[0]+'" height="'+x.size[1]+'"/>'+'<g class="glass" style="opacity:'+glassOpacity(v)+'"><g transform="'+(x.transform||"")+'"><clipPath id="gl'+(++shadeView.n)+'"><path d="'+x.glass+'"/></clipPath><g clip-path="url(#gl'+shadeView.n+')">'+(x.film?'<path d="'+x.glass+'" fill="#05070a"/>':x.inside.replace(/ID/g,"in"+shadeView.n))+'</g></g></g></svg><span class="badge">'+esc(label)+'</span><span class="sim">Simulated preview</span></div>'}
 shadeView.n=0;
 function setGlass(root,v,label){var g=root&&root.querySelector(".glass");if(!g)return;g.style.opacity=glassOpacity(v);root.querySelector(".badge").textContent=label}
 var LK={svc:null,shade:null};

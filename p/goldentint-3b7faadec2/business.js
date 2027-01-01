@@ -61,13 +61,7 @@ globalThis.BUSINESS = {
     { "service": "ceramic", "question": "extras", "option": "strip", "name": "Add a ceramic sun strip", "note": "Cuts the glare across the top of your windshield." },
     { "service": "carbon", "question": "extras", "option": "strip", "name": "Add a carbon sun strip", "note": "Cuts the glare across the top of your windshield." }
   ],
-  "shadePreview": {
-    "photo": "photos/teslaw.jpg", "size": [1536, 1152], "view": "40 196 1010 590", "alt": "White Tesla in the Golden Tint shop with the chosen shade on its side windows",
-    "sub": "Tap a shade and watch the side windows change. That's a real car in the Golden Tint shop.",
-    "transform": "translate(120 225) scale(.33333)",
-    "glass": "M300 208C360 178 470 132 715 108L645 545C500 516 330 482 245 456L290 214ZM112 314C160 280 230 240 284 219L238 453L190 450C140 415 118 360 112 314ZM780 105C900 98 1040 130 1130 170C1250 226 1360 336 1452 437L1454 600C1430 520 1400 498 1350 500C1290 508 1230 522 1190 535C1145 552 1130 590 1121 622L735 556ZM1464 456C1520 520 1580 610 1622 682L1470 672Z",
-    "inside": "<defs><linearGradient id='ID' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8e9793'/><stop offset='.42' stop-color='#c3cbc7'/><stop offset='.6' stop-color='#8b9491'/><stop offset='1' stop-color='#4a5150'/></linearGradient></defs><rect x='90' y='80' width='1560' height='640' fill='url(#ID)'/><path d='M90 80H1650V170C1200 150 700 150 90 250Z' fill='#4b5250'/><path d='M690 90H760L735 560H650Z' fill='#2b2f2f'/><path d='M1010 130L1040 130L1080 470L1040 470Z' fill='#343938'/><path d='M400 300q8-42 60-40t58 46l-4 48q-2 20-52 18t-60-20zM350 396q40-34 110-30t118 40l24 170H320z' fill='#23282a'/><path d='M858 258q10-46 66-43t62 50l-6 52q-3 22-56 20t-64-24zM800 366q46-38 124-32t126 48l34 260H760z' fill='#1d2224'/><path d='M1180 470q70-60 150 0l18 60H1170z' fill='#262b2c'/><path d='M1090 512a62 78 0 1 1 124 0a62 78 0 1 1-124 0zm16 0a46 62 0 1 0 92 0a46 62 0 1 0-92 0z' fill='#1b1f20'/>"
-  },
+  "shadePreview": {"photo": "photos/tint-car.jpg", "size": [1600, 1067], "view": "440 400 960 558", "alt": "Mustang with the chosen shade on its side windows", "film": true, "sub": "Tap a shade and watch the windows change.", "glass": "M679 669L1000 659L1060 654L1120 649L1150 645Q1166 642 1176 634L1187 619Q1186 616 1180 614L1165 609L1130 598L1090 588L1050 579L1010 572L980 567L940 564L900 562L850 562L810 566L770 573L730 585L700 597L675 610L661 620Q670 624 674 640Z"},
   "films": {
     "title": ["Carbon or", "ceramic?"], "sub": "Both come with a 10-year limited warranty against fading, peeling, cracking and turning purple.",
     "cards": [
