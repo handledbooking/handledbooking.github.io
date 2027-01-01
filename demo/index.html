@@ -15,8 +15,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="photos/neon.jpg">
-<meta name="theme-color" content="#0B0D11">
+<link rel="preload" as="image" href="photos/studio.jpg">
+<meta name="theme-color" content="#070A0F">
 <meta name="robots" content="noindex, nofollow"><!-- hidden from Google while it's a preview: set searchEngines: true in business.js at launch -->
 <link rel="icon" href="photos/favicon.svg">
 <!-- Motion (motion.js) hides the hero for a moment so it can animate in. If the motion files never load, it shows anyway after 3 seconds. -->
@@ -271,6 +271,29 @@ footer{padding-bottom:calc(28px + var(--badge,0px))}
 .ping{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);padding:16px;background:#0f0e12}
 .ping .q{margin-top:0}.ping div:last-child{background:#26252a;border-radius:16px 16px 16px 4px;padding:12px 14px;white-space:pre-line;font-size:14.5px;max-width:420px}
 
+/* showcase look (business.js heroStyle: "showcase"): the whole car stays in view, and wide sections fill the page */
+.show .hero{background:var(--bg)}
+.show .hero:after{display:none}
+.show .hero .bg{opacity:1;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(0deg,transparent,#000 34%);mask-image:linear-gradient(0deg,transparent,#000 34%)}
+.show .hero .wrap{padding-bottom:44px}
+.show .svc:before{background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 96%,transparent) 0%,color-mix(in srgb,var(--bg) 82%,transparent) 44%,transparent 82%)}
+.show .svc .ph{opacity:1}
+.show .svc .ico{background:color-mix(in srgb,var(--bg) 72%,transparent)}
+@media(max-width:899px){.show .hero .bg{inset:0 0 auto;height:62vw;max-height:400px}.show .hero .wrap{padding-top:min(54vw,350px)}}
+@media(min-width:900px){
+ .show .hero .bg{inset:0 0 0 auto;width:min(62vw,1140px);background-size:cover;background-position:72% 50%;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(0deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(0deg,transparent,#000 26%);-webkit-mask-composite:source-in;mask-composite:intersect}
+ .show .hero p{max-width:34ch}
+ .show .card{max-width:940px}
+ .show .grid{grid-template-columns:repeat(4,1fr)}
+ .show .svc{min-height:184px}
+ .show #faq-sec .wrap{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+ .show .faq{margin-top:0;max-width:none}
+ .show .loc:only-child{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr}
+ .show .loc:only-child .img{height:100%;min-height:260px}
+ .show .loc:only-child .in{padding:34px}
+}
+
 /* motion (motion.js): smooth scrolling, entrances, spotlight, shine */
 html.lenis,html.lenis body{height:auto}
 .lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
@@ -297,7 +320,7 @@ html.lenis,html.lenis body{height:auto}
 </div></header>
 
 <main>
-<div class="hero"><div class="bg" id="hero-bg" style="background-image:url('photos/neon.jpg')"></div><div class="wrap">
+<div class="hero"><div class="bg" id="hero-bg" style="background-image:url('photos/studio.jpg')"></div><div class="wrap">
   <div class="eyebrow" id="eyebrow">Your City · Sample shop</div>
   <h1 id="headline">Your car.<span>Your price.</span></h1>
   <p id="intro">Detailing, wraps, paint protection, ceramic coating and tint. Choose what you want, see the price and book a time in about two minutes.</p>
@@ -418,6 +441,7 @@ function mob(){return !!LOC[S.loc].mobile}
 function listJoin(l){return l.length<2?(l[0]||""):l.slice(0,-1).join(", ")+" or "+l[l.length-1]}
 function sm(p){return String(p||"").replace(/^photos\//,"photos/sm/")}
 (function brand(){var c=B.colors||{},r=document.documentElement.style;
+ if(B.heroStyle=="showcase")document.documentElement.classList.add("show");
  [["bg","--bg"],["card","--card"],["card2","--card2"],["line","--line"],["pink","--pink"],["red","--red"],["text","--text"],["muted","--muted"],["btnText","--btn"]].forEach(function(x){if(c[x[0]])r.setProperty(x[1],c[x[0]])});
  $("#logo-img").src=B.logo;$("#foot-logo").src=B.logo;$("#foot-logo").alt=B.name;
  $("#call").href="tel:"+B.phone;$("#call").innerHTML=ic("phone")+'<span>'+B.phoneDisplay+'</span>';
